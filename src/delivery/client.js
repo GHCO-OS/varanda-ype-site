@@ -72,10 +72,10 @@ export function initDelivery(win = window) {
     const link = win.document.createElement('a');
     link.className = 'router-choice router-direct';
     link.href = 'https://wa.me/551933254906?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20marmita.';
-    link.textContent = 'Pedir no WhatsApp do Expresso · 9h às 14h';
+    link.textContent = 'Pedir por texto ou áudio no WhatsApp · 9h às 14h';
     const note = win.document.createElement('p');
     note.className = 'router-note';
-    note.textContent = 'Pedidos e antecipações pelo WhatsApp das 9h às 14h. Entregas a partir das 11h.';
+    note.textContent = 'Escreva ou mande áudio: atendemos pelo WhatsApp do Expresso das 9h às 14h. Entregas a partir das 11h.';
     const options = root.querySelector('.router-options');
     options.prepend(link);
     options.after(note);
