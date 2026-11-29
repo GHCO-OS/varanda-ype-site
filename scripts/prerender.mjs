@@ -110,6 +110,15 @@ const pages = [
     preload: { href: "/promos/happy-hour-varanda-ype.png" },
   },
   {
+    route: "/horarios",
+    file: path.join("horarios", "index.html"),
+    title: "Horários Varanda Ypê | Restaurante, marmitaria e delivery",
+    description: "Horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery no Jardim Aurélia.",
+    canonical: "https://varandaype.com/horarios/",
+    image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
+    preload: { href: "/horarios/horarios-varanda-ype-semana.png" },
+  },
+  {
     route: "/marmitaria",
     file: path.join("marmitaria", "index.html"),
     title: "Marmitaria | Opções do dia a dia | Varanda Ypê",

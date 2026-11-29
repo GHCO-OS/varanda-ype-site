@@ -75,7 +75,7 @@ export function initDelivery(win = window) {
     link.textContent = 'Pedir por texto ou áudio no WhatsApp · 9h às 14h';
     const note = win.document.createElement('p');
     note.className = 'router-note';
-    note.textContent = 'Escreva ou mande áudio: atendemos pelo WhatsApp do Expresso das 9h às 14h. Entregas a partir das 11h.';
+    note.textContent = 'Marmitaria: todos os dias, das 11h às 14h30. O delivery segue as faixas de horário do dia; confira a disponibilidade no canal escolhido.';
     const options = root.querySelector('.router-options');
     options.prepend(link);
     options.after(note);

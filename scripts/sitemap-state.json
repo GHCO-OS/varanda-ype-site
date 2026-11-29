@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "2cc90d6aeb56ac4bfbc3c903b65b4f90b4eacbbab842f56f062d7cbed6fe1578",
-    "lastmod": "2026-11-28"
+    "hash": "7bc53c9ae0366dadb5cc263ef85ce5802649c7a7335a541409cfdc1d40540718",
+    "lastmod": "2026-11-29"
   },
   "/menu/": {
     "hash": "f8bba2217c5ef81356561310863531a4f775dc34c64372331c646a09f7ee8e98",
@@ -20,20 +20,20 @@
     "lastmod": "2026-11-16"
   },
   "/restaurante-jardim-aurelia/": {
-    "hash": "874e3d2a7be4f83d2bd077c892b492374d783fe8ba059fa668c1e2b01e9759c9",
-    "lastmod": "2026-11-16"
+    "hash": "7662033f1794e4e3885b91429fcec181c4540f34cc80ddfa4d9e318e98f97d1c",
+    "lastmod": "2026-11-29"
   },
   "/almoco-jardim-aurelia/": {
-    "hash": "66ca43ab5573917f9c486ed935eb1252491f9c2efcbc1b6392c039d13f545a5b",
-    "lastmod": "2026-11-16"
+    "hash": "55a92620fd141522fb6f757e3deb0c42bd8e99abb6ba1d6304a91759b17b6408",
+    "lastmod": "2026-11-29"
   },
   "/restaurante-com-espaco-kids-campinas/": {
     "hash": "7b3a398f0b4f527a2d967045c75cdeb2cae4ac856c5effc64e71d9420af50bd4",
     "lastmod": "2026-11-16"
   },
   "/porcoes-chopp-jardim-aurelia/": {
-    "hash": "559b6353dfbac100e2f6fbaafbe049c9ec07b6c11a493ec607357cf9b4829f4c",
-    "lastmod": "2026-11-16"
+    "hash": "4a78e0b9e1416a0677019894a680b0ceb2ec05f5880052c9c81778cd1d9e9f96",
+    "lastmod": "2026-11-29"
   },
   "/pratos-executivos-campinas/": {
     "hash": "ed1c4dd030c3adcc36adb941b6eeac8b2aa751fb311a12dcd7a21b3dadc313d9",
@@ -44,8 +44,8 @@
     "lastmod": "2026-11-12"
   },
   "/jantinha-campinas/": {
-    "hash": "aacca1679f86a941ea1301a76de18de0e360e728c837048d0f40b73eab466a2b",
-    "lastmod": "2026-11-12"
+    "hash": "dd02f7910586c931b804e18196bda8b6143841684b44e8abfca4dab64543c084",
+    "lastmod": "2026-11-29"
   },
   "/pratos-familia-campinas/": {
     "hash": "8ef17c5040a76f90215933c74eb2f87dc9ca7cc8b7d4fb33f4c9e421c3d8663d",
@@ -88,8 +88,8 @@
     "lastmod": "2026-11-16"
   },
   "/delivery/marmitas/": {
-    "hash": "1a58eb5567836523c21a72c3f185862d5baac8cac0565fd6354eff551600f2ee",
-    "lastmod": "2026-11-28"
+    "hash": "071ea5696a4a6c7dcdd417cd428cddecf01df9f5a936bc6fb432a69d2cd3319a",
+    "lastmod": "2026-11-29"
   },
   "/vagas/": {
     "hash": "e46341f3f497df66b5e82bf25b833faf536673dbc265b1bc54dcee8a4c1e2da4",
@@ -98,5 +98,9 @@
   "/happy-hour/": {
     "hash": "0c9722b3f222f49304bbe2df769eed7e6c911ee2c6b20659c4e3c0c2990ec42b",
     "lastmod": "2026-11-28"
+  },
+  "/horarios/": {
+    "hash": "510d67f07bfe15bbd829fbb5a761208e28f3fb1067d2eebd6f318dcecfef6d3b",
+    "lastmod": "2026-11-29"
   }
 }

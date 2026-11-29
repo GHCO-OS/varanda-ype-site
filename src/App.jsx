@@ -269,7 +269,7 @@ export const productPages = [
       ],
     ],
     faqs: [
-      ["Quando tem jantinha no Varanda Ypê?", "A jantinha e os espetinhos são opções do período noturno. O jantar presencial funciona de segunda a sábado, das 18h às 23h."],
+      ["Quando tem jantinha no Varanda Ypê?", "A jantinha e os espetinhos são opções do período noturno. O jantar presencial funciona de quarta a sábado, das 18h às 22h30."],
       ["O que vem na Jantinha Expressa?", "A Jantinha Expressa vem com 2 espetos, arroz, feijão, farofa e vinagrete ou saladinha."],
       ["Quanto custa a Jantinha Expressa?", "A Jantinha Expressa custa R$ 35,90."],
       ["Onde fica o Varanda Ypê?", "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas."],
@@ -491,7 +491,7 @@ const discoveryPages = [
     ],
     faqs: [
       ["Onde fica o Varanda Ypê?", "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas."],
-      ["O restaurante serve almoço e jantar?", "Sim. Há atendimento presencial no almoço aos sábados e domingos e jantar de segunda a sábado. A marmitaria e rotisseria atende todos os dias no almoço."],
+      ["O restaurante serve almoço e jantar?", "Sim. O almoço presencial acontece aos sábados e domingos, das 11h às 15h. O jantar presencial funciona às quartas, quintas, sextas e sábados, das 18h às 22h30. A marmitaria atende todos os dias no almoço."],
       ["Como consultar o cardápio?", "O cardápio completo está disponível no site, com pratos, porções, espetinhos e bebidas."],
     ],
   },
@@ -504,10 +504,10 @@ const discoveryPages = [
     imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",
     sections: [
       ["Almoço bem servido", "O cardápio reúne carnes grelhadas, frango, peixe, massas, risotos e acompanhamentos brasileiros. Consulte os itens e preços atuais antes de vir ou pedir."],
-      ["Presencial e marmitaria", "O almoço presencial acontece aos sábados e domingos, das 11h às 15h. A marmitaria e rotisseria funciona todos os dias, das 11h às 14h30, sujeita à disponibilidade do dia."],
+      ["Presencial e marmitaria", "O almoço presencial acontece aos sábados e domingos, das 11h às 15h. A marmitaria funciona todos os dias, das 11h às 14h30, sujeita à disponibilidade do dia."],
       ["Almoço para equipes", "Empresas e grupos podem conversar com a equipe sobre quantidade, data, retirada ou entrega. Pedidos maiores devem ser combinados com antecedência."],
     ],
-    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria e rotisseria atende todos os dias, das 11h às 14h30. Confirme os itens disponíveis no dia."], ["O Varanda Ypê atende empresas?", "Sim. A casa recebe consultas para refeições de equipes, reuniões e pedidos em volume."]],
+    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria atende todos os dias, das 11h às 14h30. Confirme os itens disponíveis no dia."], ["O Varanda Ypê atende empresas?", "Sim. A casa recebe consultas para refeições de equipes, reuniões e pedidos em volume."]],
   },
   {
     slug: "restaurante-com-espaco-kids-campinas",
@@ -562,10 +562,10 @@ const discoveryPages = [
     imageAlt: "Porção de calabresa com fritas do Varanda Ypê",
     sections: [
       ["Porções para compartilhar", "O cardápio inclui fritas, mandioca, calabresa, torresmo, iscas, linguiça e outras opções para dividir. Preços e disponibilidade podem ser consultados no cardápio online."],
-      ["Espetinhos no jantar", "À noite, a casa serve espetinhos clássicos e especiais, além de pratos, lanches e acompanhamentos. O jantar presencial funciona de segunda a sábado, das 18h às 23h."],
+      ["Espetinhos no jantar", "À noite, a casa serve espetinhos clássicos e especiais, além de pratos, lanches e acompanhamentos. O jantar presencial funciona de quarta a sábado, das 18h às 22h30."],
       ["Bebidas para acompanhar", "Chopp, cervejas, refrigerantes, sucos e drinks completam a experiência de boteco brasileiro no Jardim Aurélia."],
     ],
-    faqs: [["Quando são servidos os espetinhos?", "Os espetinhos são servidos no período noturno."], ["Qual é o horário do jantar?", "De segunda a sábado, das 18h às 23h."], ["O cardápio de porções está online?", "Sim. O site apresenta as porções, tamanhos e preços para consulta."]],
+    faqs: [["Quando são servidos os espetinhos?", "Os espetinhos são servidos no período noturno, de quarta a sábado."], ["Qual é o horário do jantar?", "Quarta, quinta, sexta e sábado, das 18h às 22h30."], ["O cardápio de porções está online?", "Sim. O site apresenta as porções, tamanhos e preços para consulta."]],
   },
 ];
 
@@ -821,9 +821,10 @@ const whatHouseHasCards = [
 ];
 
 const visitHours = [
-  ["Jantar", "Segunda a sábado, 18h às 23h"],
-  ["Almoço", "Sábado e domingo, 11h às 15h"],
+  ["Almoço presencial", "Sábado e domingo, 11h às 15h"],
+  ["Jantar presencial", "Quarta, quinta, sexta e sábado, 18h às 22h30"],
   ["Marmitaria / rotisseria", "Todos os dias, 11h às 14h30"],
+  ["Delivery", "Segunda: 11h–14h · Terça a quinta: 11h–14h30 e 18h–22h · Sexta e sábado: 11h–14h30 e 18h–22h30 · Domingo: 11h–15h"],
 ];
 
 const visitAddress = "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP";
@@ -1725,6 +1726,9 @@ export function HomePage() {
               <a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer">
                 Ver no mapa
               </a>
+              <a className="button button-secondary-onlight" href="/horarios/">
+                Ver semana completa
+              </a>
               <a
                 className="button button-delivery-hot"
                 href={whatsappUrl}
@@ -1807,9 +1811,10 @@ export function HomePage() {
           </div>
           <div>
             <h3>Horários</h3>
-            <p>Presencial: jantar, segunda a sábado, 18h às 23h.</p>
+            <p>Presencial: jantar, quarta a sábado, 18h às 22h30.</p>
             <p>Presencial: almoço, sábado e domingo, 11h às 15h.</p>
             <p>Marmitaria / rotisseria: todos os dias, 11h às 14h30.</p>
+            <p>Delivery: consulte a faixa do dia na página de horários.</p>
           </div>
         </div>
       </footer>
@@ -2091,6 +2096,26 @@ export function RotisseriaPage() {
   );
 }
 
+export function HorariosPage() {
+  const pageUrl = "https://varandaype.com/horarios/";
+  const rows = [
+    ["Almoço presencial", "Sábado e domingo", "11h às 15h"],
+    ["Jantar presencial", "Quarta, quinta, sexta e sábado", "18h às 22h30"],
+    ["Marmitaria", "Todos os dias", "11h às 14h30"],
+    ["Delivery · segunda", "Segunda-feira", "11h às 14h"],
+    ["Delivery · terça a quinta", "Terça a quinta-feira", "11h às 14h30 · 18h às 22h"],
+    ["Delivery · sexta e sábado", "Sexta e sábado", "11h às 14h30 · 18h às 22h30"],
+    ["Delivery · domingo", "Domingo", "11h às 15h"],
+  ];
+  const schema = { "@context": "https://schema.org", "@type": "WebPage", name: "Horários do Varanda Ypê | Restaurante, marmitaria e delivery", description: "Consulte os horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery.", url: pageUrl, image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png", about: { "@type": "Restaurant", name: "Varanda Ypê", address: { "@type": "PostalAddress", streetAddress: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" } } };
+  return <main className="hours-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <header className="menu-page-header"><a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/menu/">Cardápio</a><a className="delivery-header-button" href="/delivery/">Pedir</a></header>
+    <section className="hours-hero"><div className="section-inner"><nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Horários</span></nav><p className="section-label">Funcionamento da casa</p><h1>Horários claros para você se programar</h1><p>Veja quando funciona o atendimento presencial, a marmitaria e o delivery do Varanda Ypê no Jardim Aurélia.</p></div></section>
+    <section className="hours-content"><div className="section-inner"><div className="hours-table" role="list">{rows.map(([service, days, time]) => <article key={service} role="listitem"><div><span className="hours-service">{service}</span><small>{days}</small></div><strong>{time}</strong></article>)}</div><p className="hours-note"><strong>Como funciona:</strong> os horários do salão, da marmitaria e do delivery são diferentes. Itens, retirada e disponibilidade podem variar conforme o dia; confirme no canal de pedido antes de sair.</p><div className="hours-actions"><a className="button button-primary" href="/delivery/">Ver canais de delivery</a><a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "hours_page" })}>Como chegar</a></div><figure className="hours-art"><Img src="/horarios/horarios-varanda-ype-semana.png" alt="Arte com os horários semanais do Varanda Ypê" width={1080} height={1920} /><figcaption>Horários da casa — consulte a página para informações atualizadas.</figcaption></figure></div></section>
+  </main>;
+}
+
 export function HappyHourPage() {
   const pageUrl = "https://varandaype.com/happy-hour/";
   const shareImage = "https://varandaype.com/promos/happy-hour-varanda-ype.png";
@@ -2181,6 +2206,8 @@ function App({ initialPath } = {}) {
     page = <RotisseriaPage />;
   } else if (route === "/happy-hour") {
     page = <HappyHourPage />;
+  } else if (route === "/horarios") {
+    page = <HorariosPage />;
   } else if (route === "/marmitaria") {
     page = <MarmitariaPage />;
   } else {
