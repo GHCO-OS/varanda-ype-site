@@ -1623,6 +1623,13 @@ export function HomePage() {
               >
                 Pedir delivery
               </a>
+              <a
+                className="button button-secondary home-happy-hour-button"
+                href="/happy-hour/"
+                onClick={() => trackEvent("happy_hour_click", { location: "hero" })}
+              >
+                Happy Hour · qua e qui
+              </a>
             </div>
             <a
               className="hero-reserve-link"
