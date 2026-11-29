@@ -101,6 +101,15 @@ const pages = [
     image: "https://varandaype.com/rotisseria/rotisseria-assados-varanda-ype.jpg",
   },
   {
+    route: "/happy-hour",
+    file: path.join("happy-hour", "index.html"),
+    title: "Happy Hour em Campinas | Quarta e quinta no Varanda Ypê",
+    description: "Happy Hour do Varanda Ypê no Jardim Aurélia, Campinas: quarta e quinta, das 18h às 21h, com Amstel, drinques e espetinhos.",
+    canonical: "https://varandaype.com/happy-hour/",
+    image: "https://varandaype.com/promos/happy-hour-varanda-ype.png",
+    preload: { href: "/promos/happy-hour-varanda-ype.png" },
+  },
+  {
     route: "/marmitaria",
     file: path.join("marmitaria", "index.html"),
     title: "Marmitaria | Opções do dia a dia | Varanda Ypê",

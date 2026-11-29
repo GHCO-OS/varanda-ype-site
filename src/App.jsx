@@ -2084,6 +2084,64 @@ export function RotisseriaPage() {
   );
 }
 
+export function HappyHourPage() {
+  const pageUrl = "https://varandaype.com/happy-hour/";
+  const shareImage = "https://varandaype.com/promos/happy-hour-varanda-ype.png";
+  const faq = [
+    ["Quando acontece o Happy Hour do Varanda Ypê?", "Toda quarta e quinta-feira, das 18h às 21h."],
+    ["Quais são as bebidas em destaque?", "Amstel 600 ml e drinques como Caipirinha de limão, Double Gin e Tequila Tropical, conforme a oferta vigente."],
+    ["O Happy Hour tem espetinhos?", "Sim. Os espetinhos clássicos estão anunciados a partir de R$ 10,00, conforme disponibilidade."],
+    ["Onde fica o Varanda Ypê?", "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas/SP."],
+  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Happy Hour em Campinas | Varanda Ypê",
+    description: "Happy Hour do Varanda Ypê em Campinas: quarta e quinta, das 18h às 21h, com Amstel, drinques e espetinhos no Jardim Aurélia.",
+    url: pageUrl,
+    image: shareImage,
+    about: { "@type": "Restaurant", name: "Varanda Ypê", address: { "@type": "PostalAddress", streetAddress: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" } },
+  };
+  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
+  return (
+    <main className="happy-hour-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <header className="menu-page-header happy-hour-header">
+        <a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a>
+        <a className="header-cta" href="/menu/">Cardápio</a>
+        <a className="delivery-header-button" href="/delivery/">Pedir</a>
+      </header>
+      <section className="happy-hour-hero">
+        <div className="happy-hour-hero-copy">
+          <nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Happy Hour</span></nav>
+          <p className="happy-kicker">Quarta e quinta · 18h às 21h</p>
+          <h1>Happy <em>Hour</em></h1>
+          <p className="happy-subtitle">Chegou a hora do brinde na Varanda.</p>
+          <p className="happy-intro">Drinks, cerveja gelada e espetinhos para começar a noite no Jardim Aurélia, em Campinas.</p>
+          <div className="happy-actions"><a className="button button-primary" href="/menu/#espetinhos">Ver cardápio</a><a className="button button-secondary" href={reserveWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "happy_hour", cta_position: "hero" })}>Reservar pelo WhatsApp</a></div>
+        </div>
+        <div className="happy-hour-art-wrap"><Img src="/promos/happy-hour-varanda-ype.png" alt="Happy Hour do Varanda Ypê com bebidas e espetinhos" width={1080} height={1920} priority /></div>
+      </section>
+      <section className="happy-offers" aria-labelledby="happy-offers-title">
+        <div className="section-inner"><p className="section-label">Ofertas da casa</p><h2 id="happy-offers-title">Brindes para dividir</h2>
+          <div className="happy-offer-grid">
+            <article className="happy-offer-card"><span className="happy-brand-mark amstel-mark">AMSTEL</span><h3>Amstel 600 ml</h3><strong>R$ 9,90</strong><p>Cerveja gelada para abrir a noite.</p></article>
+            <article className="happy-offer-card"><span className="happy-brand-mark lime-mark">DRINKS</span><h3>Caipirinha de limão</h3><strong>R$ 9,90</strong><p>Clássica, cítrica e refrescante.</p></article>
+            <article className="happy-offer-card"><span className="happy-brand-mark gin-mark">DOUBLE GIN</span><h3>Gin em dose dupla</h3><strong>R$ 28,90</strong><p>Gin, Baly ou tônica e fruta.</p></article>
+            <article className="happy-offer-card"><span className="happy-brand-mark tequila-mark">TEQUILA</span><h3>Tequila Tropical</h3><strong>R$ 14,00</strong><p>Tequila, fruta e Baly.</p></article>
+          </div>
+          <div className="happy-skewer-callout"><span aria-hidden="true">🍢</span><div><strong>Espetinhos clássicos</strong><b>a partir de R$ 10,00</b></div></div>
+          <p className="happy-note">Ofertas válidas às quartas e quintas, das 18h às 21h, conforme disponibilidade. Beba com moderação. Venda proibida para menores de 18 anos.</p>
+        </div>
+      </section>
+      <section className="happy-visit"><div className="section-inner"><div><p className="section-label">Vem para a Varanda</p><h2>Seu happy hour começa aqui.</h2><p>Chame a turma, escolha seu drink e aproveite o clima de boteco com comida de verdade.</p></div><a className="button button-primary" href={directionsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "happy_hour" })}>Como chegar</a></div></section>
+      <section className="happy-faq"><div className="section-inner"><p className="section-label">Dúvidas frequentes</p><h2>Antes de sair</h2><div className="faq-grid">{faq.map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></div></section>
+      <div className="section-inner"><DiscoveryLinks currentSlug="happy-hour" /></div>
+    </main>
+  );
+}
+
 function App({ initialPath } = {}) {
   const currentPath =
     initialPath || (typeof window === "undefined" ? "/" : window.location.pathname);
@@ -2114,6 +2172,8 @@ function App({ initialPath } = {}) {
     page = <CookiesPage />;
   } else if (route === "/rotisseria") {
     page = <RotisseriaPage />;
+  } else if (route === "/happy-hour") {
+    page = <HappyHourPage />;
   } else if (route === "/marmitaria") {
     page = <MarmitariaPage />;
   } else {

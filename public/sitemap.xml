@@ -143,6 +143,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://varandaype.com/happy-hour/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://varandaype.com/promos/happy-hour-varanda-ype.png</image:loc>
+      <image:title>Happy Hour do Varanda Ypê em Campinas</image:title>
+      <image:caption>Ofertas de Happy Hour às quartas e quintas, das 18h às 21h, no Jardim Aurélia.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://varandaype.com/marmitaria/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
