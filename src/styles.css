@@ -513,6 +513,11 @@ nav a,
     0 20px 46px rgba(201, 168, 76, 0.3);
 }
 
+/* Specificity note: `.order-channel-card .channel-badge` (not just
+   `.channel-badge`) so this wins over `.order-channel-card span`'s muted
+   68%-opacity text color — that mismatch dropped the badge to 3.31:1 on its
+   gold background, failing WCAG AA. */
+.order-channel-card .channel-badge,
 .channel-badge {
   position: absolute;
   top: -11px;
@@ -1011,7 +1016,9 @@ nav a,
 }
 
 .order-panel-head > span {
-  color: var(--terracotta);
+  /* Darker than --terracotta: the brand shade is 4.07:1 on white, just under
+     the 4.5:1 WCAG AA floor for this small bold label. */
+  color: #ab4c28;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 0.78rem;
   font-weight: 900;
@@ -1084,7 +1091,9 @@ nav a,
 
 .order-channel-ifood em {
   color: #fff;
-  background: var(--delivery-red);
+  /* --delivery-red is only 4.46:1 with white text, just under WCAG AA's
+     4.5:1 for this small bold label; the darker brand variant clears it. */
+  background: var(--delivery-red-dark);
 }
 
 .order-channel-ninetynine em {

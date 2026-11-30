@@ -813,11 +813,11 @@ const orderBenefits = [
 // bento layout: "featured" is the full-width opening banner, "wide" is a
 // full-width closing banner, plain entries are the 3-across row between them.
 const whatHouseHasCards = [
-  { title: "Costela Varandeira", image: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg", size: "featured" },
-  { title: "Grelhados e executivos", image: "/pratos/frango-risoto-varanda-ype-campinas.jpg" },
-  { title: "Espaço kids", image: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.jpg" },
+  { title: "Costela Varandeira", image: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg", smImage: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.jpg", size: "featured" },
+  { title: "Grelhados e executivos", image: "/pratos/frango-risoto-varanda-ype-campinas.jpg", smImage: "/pratos/frango-risoto-varanda-ype-campinas-sm.jpg" },
+  { title: "Espaço kids", image: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.jpg", smImage: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas-sm.jpg" },
   { title: "Jantinha com espetinhos", image: "/pratos/jantinha-2-espetos-varanda-ype-campinas.jpg" },
-  { title: "Chopp e porções", image: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.jpg", size: "wide" },
+  { title: "Chopp e porções", image: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.jpg", smImage: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas-sm.jpg", size: "wide" },
 ];
 
 const visitHours = [
@@ -1676,14 +1676,14 @@ export function HomePage() {
             <h2>A casa por quem já experimentou</h2>
           </Reveal>
           <div className="gallery-grid">
-            {whatHouseHasCards.map(({ title, image, size }, index) => (
+            {whatHouseHasCards.map(({ title, image, smImage, size }, index) => (
               <Reveal
                 as="article"
                 className={`gallery-card${size ? ` gallery-card-${size}` : ""}`}
                 key={title}
                 delay={Math.min(index, 4) * 60}
               >
-                <Img src={image} alt={title} width={size ? 640 : 320} height={size === "featured" ? 640 : 320} />
+                <Img src={image} smSrc={smImage} alt={title} width={size ? 640 : 320} height={size === "featured" ? 640 : 320} />
                 <div className="gallery-card-caption">
                   <h3>{title}</h3>
                 </div>

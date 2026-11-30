@@ -14,7 +14,7 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
     assert.ok(!html.includes('/assets/index-')); assert.ok(!html.includes('fonts.googleapis.com'));
     assert.ok(!html.includes('{{delivery:'));
     for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.equal(JSON.parse(match[1])['@type'],'CollectionPage');
-    for(const id of operations[op]?.destinations || []) assert.ok(html.includes(destinations[id].url));
+    for(const id of operations[op]?.destinations || []) assert.ok(html.includes(destinations[id].url.replace(/&/g,'&amp;')));
   }
   assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<4096);
 });
@@ -30,11 +30,14 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // tem" with real photography only, dead stock-photo arrays removed), and the
   // 2026-11-06 nav cleanup (drop Empresas/Pedido online/Contato, add Marmitaria) plus
   // the footer commercial email, and the 2026-11-12 hero CTA rename ("Pedir delivery")
-  // plus the "ou reserve sua mesa pelo WhatsApp" secondary link.
+  // plus the "ou reserve sua mesa pelo WhatsApp" secondary link, and the
+  // 2026-11-30 responsive -sm photos for the 3 "O que a casa tem" bento cards
+  // PageSpeed flagged as oversized on mobile (espaço kids, Chopp/porções,
+  // Grelhados e executivos).
   assert.ok(section(after).includes('<a href="/vagas/">Vagas</a>'));
   const preserved = section(after).replace('            <a href="/vagas/">Vagas</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'3d71a82e8538c77e90aa6e9aff769e0088fe4472fc903e12aa14983739475755');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'2ccd962ae796e5f0c2c7dd98ef6f7f43b0f39508c79c2fb6efb55146348c7974');
 });

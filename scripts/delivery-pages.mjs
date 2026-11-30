@@ -10,7 +10,13 @@ for (const file of ['_redirects', 'ifood/index.html']) {
 }
 await build({ configFile: false, publicDir: false, build: { outDir: 'dist', emptyOutDir: false, lib: { entry: 'src/delivery/client.js', formats: ['es'], fileName: () => 'delivery-assets/client.js' }, minify: true } });
 await fs.mkdir('dist/delivery-assets', { recursive: true });
-await fs.copyFile('src/delivery/router.css', 'dist/delivery-assets/router.css');
+const routerCss = await fs.readFile('src/delivery/router.css', 'utf8');
+// Still published as a file: DeliveryRouter.jsx fetches it via <link> for
+// client-side SPA navigation into /delivery/ (no full reload, so it isn't
+// render-blocking there). The static pages below inline it instead, since
+// it's tiny (3.6 KiB) and was otherwise one more render-blocking request on
+// a fresh page load.
+await fs.writeFile('dist/delivery-assets/router.css', routerCss);
 for (const operation of ['hub', ...Object.keys(operations)]) {
   const meta = deliveryMetadata(operation);
   let head = template.slice(0, template.indexOf('</head>'));
@@ -22,7 +28,7 @@ for (const operation of ['hub', ...Object.keys(operations)]) {
   for (const [key, value] of Object.entries({ description: meta.description, 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'og:type': 'website', 'twitter:title': meta.title, 'twitter:description': meta.description })) {
     head = head.replace(new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="[^"]*"\\s*/>`), `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}" />`);
   }
-  const html = `${head}<link rel="stylesheet" href="/delivery-assets/router.css" /><script type="module" src="/delivery-assets/client.js"></script></head><body>${deliveryMarkup(operation)}</body></html>`;
+  const html = `${head}<style>${routerCss}</style><script type="module" src="/delivery-assets/client.js"></script></head><body>${deliveryMarkup(operation)}</body></html>`;
   const dir = operation === 'hub' ? 'dist/delivery' : path.join('dist/delivery', operation);
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), html);
