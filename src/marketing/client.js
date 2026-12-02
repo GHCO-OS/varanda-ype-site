@@ -1,6 +1,7 @@
 import { cleanParam, intents, validPlatform } from '../../shared/marketing-config.js';
 import { assignExperiment } from './experiment.js';
 import { readConsent, saveConsent } from './consent.js';
+import { mountConsentBanner } from './consent-banner.js';
 import { createMarketingTracking } from './tracking.js';
 
 function observeOnce(win, selector, callback) {
@@ -65,6 +66,13 @@ export function initMarketingLanding(win = window) {
     panel.querySelector('[data-consent-save]').addEventListener('click', () => apply(Object.fromEntries(['analytics', 'advertising', 'personalization'].map(key => [key, panel.querySelector(`[name="${key}"]`).checked]))));
     panel.querySelector('[data-consent-all]').addEventListener('click', () => apply({ analytics: true, advertising: true, personalization: true }));
   }
+
+  mountConsentBanner(win, saved => {
+    tracker.setConsent(saved);
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({ event: saved.analytics || saved.advertising || saved.personalization ? 'consent_accept' : 'consent_reject', site: 'varanda_ype', consent_analytics: saved.analytics, consent_advertising: saved.advertising, consent_personalization: saved.personalization });
+    if (panel) for (const key of ['analytics', 'advertising', 'personalization']) panel.querySelector(`[name="${key}"]`).checked = saved[key];
+  });
 
   const experimentId = cleanParam(new URLSearchParams(win.location.search).get('experiment'), 64);
   if (experimentId) {

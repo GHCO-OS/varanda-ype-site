@@ -1,5 +1,6 @@
 import { createDeliveryTracking } from './tracking.js';
 import { getDirectOrderMessage, isDirectOrderAvailable } from '../../shared/delivery-hours.js';
+import { mountConsentBanner } from '../marketing/consent-banner.js';
 
 const LEAD_DISMISSED = 'vy_lead_dialog_dismissed';
 
@@ -137,6 +138,13 @@ export function initDelivery(win = window) {
     refreshLinks();
     status.textContent = value === 'granted' ? 'Preferência salva: medição e anúncios permitidos.' : 'Preferência salva: medição e anúncios rejeitados.';
   }));
+  mountConsentBanner(win, saved => {
+    const allowed = saved.analytics && saved.advertising;
+    tracker.setConsent({ analytics: saved.analytics, ads: saved.advertising });
+    tracker.emit(allowed ? 'consent_accept' : 'consent_reject');
+    tracker.state();
+    refreshLinks();
+  });
   setupLeadDialog(win, root, tracker);
   if (import.meta.env.DEV) {
     const debug = root.querySelector('[data-debug]');
