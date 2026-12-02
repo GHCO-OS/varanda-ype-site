@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "./Reveal.jsx";
 import { AmbienceGallery } from "./AmbienceGallery.jsx";
 import { MarmitariaPage } from "./Marmitaria.jsx";
@@ -9,6 +9,7 @@ import { hasConsentChoice, saveConsent } from './marketing/consent.js';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
+import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
 
 // Serves WebP with an image fallback via <picture>, ships explicit width/height so
 // the browser reserves space before the image loads (no layout shift), and
@@ -653,36 +654,314 @@ function TallyEmbed({ src, title }) {
   );
 }
 
-function VacanciesEmbed() {
+const JOTFORM_FALLBACK_URL = "https://form.jotform.com/262856749417068";
+
+const jobApplicationInitialState = {
+  nome_primeiro: "", nome_ultimo: "", whatsapp: "",
+  nascimento_dia: "", nascimento_mes: "", nascimento_ano: "",
+  cpf: "", bairro: "",
+  funcoes_interesse: [], experiencia_previa: "", areas_experiencia: [], areas_experiencia_outro: "",
+  tempo_experiencia: "", horario_preferencia: "", dias_disponibilidade: [], modalidade_trabalho: "",
+  condicoes_compativeis: "", expectativa_remuneracao: "", data_inicio_disponibilidade: "",
+  inicio_disponibilidade_dia: "", inicio_disponibilidade_mes: "", inicio_disponibilidade_ano: "",
+  consent_veracidade: false, consent_whatsapp: false,
+};
+
+const jobApplicationErrorInfo = {
+  nome_required: { field: "nome_primeiro", message: "Informe seu nome completo." },
+  whatsapp_required: { field: "whatsapp", message: "Informe um WhatsApp para contato." },
+  invalid_whatsapp: { field: "whatsapp", message: "Confira o número do WhatsApp (DDD + número)." },
+  invalid_birthdate: { field: "nascimento_dia", message: "Confira a data de nascimento informada." },
+  cpf_required: { field: "cpf", message: "Informe seu CPF." },
+  invalid_cpf: { field: "cpf", message: "CPF inválido — confira os números." },
+  bairro_required: { field: "bairro", message: "Informe o bairro onde mora." },
+  funcoes_required: { field: "funcoes_interesse", message: "Selecione ao menos uma função de interesse." },
+  invalid_funcoes: { field: "funcoes_interesse", message: "Selecione ao menos uma função de interesse." },
+  invalid_experiencia_previa: { field: "experiencia_previa", message: "Responda se você já trabalhou nessas áreas." },
+  areas_experiencia_required: { field: "areas_experiencia", message: "Selecione em quais áreas você já trabalhou." },
+  invalid_areas_experiencia: { field: "areas_experiencia", message: "Selecione em quais áreas você já trabalhou." },
+  areas_experiencia_outro_required: { field: "areas_experiencia_outro", message: "Conte rapidamente qual outra área." },
+  invalid_tempo_experiencia: { field: "tempo_experiencia", message: "Selecione o tempo de experiência." },
+  invalid_horario: { field: "horario_preferencia", message: "Selecione sua preferência de horário." },
+  dias_required: { field: "dias_disponibilidade", message: "Selecione ao menos um dia de disponibilidade." },
+  invalid_dias: { field: "dias_disponibilidade", message: "Selecione ao menos um dia de disponibilidade." },
+  invalid_modalidade: { field: "modalidade_trabalho", message: "Selecione a modalidade de trabalho." },
+  invalid_condicoes: { field: "condicoes_compativeis", message: "Responda se as condições são compatíveis." },
+  invalid_inicio: { field: "data_inicio_disponibilidade", message: "Responda quando você poderia começar." },
+  data_inicio_required: { field: "inicio_disponibilidade_dia", message: "Informe a data em que poderia começar." },
+  consent_required: { field: "consent_veracidade", message: "É preciso aceitar as duas confirmações abaixo para enviar." },
+  spam_detected: { field: null, message: "Não foi possível enviar agora. Aguarde alguns segundos e tente novamente." },
+};
+const jobApplicationFallbackErrorInfo = { field: null, message: "Não foi possível enviar. Recarregue a página e tente novamente." };
+
+const jobApplicationMonths = [
+  ["1", "Janeiro"], ["2", "Fevereiro"], ["3", "Março"], ["4", "Abril"], ["5", "Maio"], ["6", "Junho"],
+  ["7", "Julho"], ["8", "Agosto"], ["9", "Setembro"], ["10", "Outubro"], ["11", "Novembro"], ["12", "Dezembro"],
+];
+const jobApplicationDays = Array.from({ length: 31 }, (_, index) => String(index + 1));
+const jobApplicationResumeTypes = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png"];
+
+function ChipGroup({ legend, name, options, selected, onToggle, multi = false }) {
+  return (
+    <div className="careers-form-field">
+      <span className="careers-form-label" id={`${name}-label`}>{legend}</span>
+      <div className="careers-form-chip-group" role={multi ? "group" : "radiogroup"} aria-labelledby={`${name}-label`}>
+        {options.map((option) => {
+          const checked = multi ? selected.includes(option) : selected === option;
+          return (
+            <label key={option} className="careers-form-chip">
+              <input type={multi ? "checkbox" : "radio"} name={name} value={option} checked={checked} onChange={() => onToggle(option)} />
+              <span>{option}</span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function DateFields({ legend, dayName, monthName, yearName, dayValue, monthValue, yearValue, onChange, minYear, maxYear }) {
+  const years = [];
+  for (let year = maxYear; year >= minYear; year--) years.push(String(year));
+  return (
+    <div className="careers-form-field">
+      <span className="careers-form-label">{legend}</span>
+      <div className="careers-form-date-group">
+        <select id={`job-${dayName}`} value={dayValue} onChange={(event) => onChange(dayName, event.target.value)} aria-label="Dia">
+          <option value="">Dia</option>
+          {jobApplicationDays.map((day) => <option key={day} value={day}>{day}</option>)}
+        </select>
+        <select value={monthValue} onChange={(event) => onChange(monthName, event.target.value)} aria-label="Mês">
+          <option value="">Mês</option>
+          {jobApplicationMonths.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+        <select value={yearValue} onChange={(event) => onChange(yearName, event.target.value)} aria-label="Ano">
+          <option value="">Ano</option>
+          {years.map((year) => <option key={year} value={year}>{year}</option>)}
+        </select>
+      </div>
+    </div>
+  );
+}
+
+function JobApplicationForm() {
+  const [form, setForm] = useState(jobApplicationInitialState);
+  const [resume, setResume] = useState(null);
+  const [resumeError, setResumeError] = useState("");
+  const [error, setError] = useState(null);
+  const [status, setStatus] = useState("idle");
+  const startTimeRef = useRef(null);
+  const honeypotRef = useRef(null);
+  const currentYear = new Date().getFullYear();
+
   useEffect(() => {
-    const scriptUrl = "https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js";
-    const initialize = () => {
-      if (typeof window.jotformEmbedHandler === "function") {
-        window.jotformEmbedHandler("iframe[id='JotFormIFrame-262856749417068']", "https://form.jotform.com/");
-      }
-    };
-    let script = document.querySelector(`script[src="${scriptUrl}"]`);
-    if (!script) {
-      script = document.createElement("script");
-      script.src = scriptUrl;
-      script.async = true;
-      document.body.appendChild(script);
-    }
-    script.addEventListener("load", initialize);
-    initialize();
-    return () => script.removeEventListener("load", initialize);
+    startTimeRef.current = Date.now();
   }, []);
 
+  const setField = (name, value) => setForm((prev) => ({ ...prev, [name]: value }));
+  const toggleArrayField = (name, value) => setForm((prev) => {
+    const current = prev[name];
+    return { ...prev, [name]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value] };
+  });
+  const handleExperienciaPrevia = (value) => setForm((prev) => ({
+    ...prev,
+    experiencia_previa: value,
+    ...(value !== "Sim" ? { areas_experiencia: [], areas_experiencia_outro: "" } : {}),
+  }));
+  const handleInicio = (value) => setForm((prev) => ({
+    ...prev,
+    data_inicio_disponibilidade: value,
+    ...(value !== "A partir de uma data" ? { inicio_disponibilidade_dia: "", inicio_disponibilidade_mes: "", inicio_disponibilidade_ano: "" } : {}),
+  }));
+
+  const handleResumeChange = (event) => {
+    const file = event.target.files?.[0] || null;
+    if (!file) { setResume(null); setResumeError(""); return; }
+    if (file.size > 5 * 1024 * 1024) { setResumeError("O arquivo deve ter até 5 MB."); event.target.value = ""; return; }
+    if (!jobApplicationResumeTypes.includes(file.type)) { setResumeError("Envie um PDF, Word ou imagem (JPG/PNG)."); event.target.value = ""; return; }
+    setResumeError("");
+    setResume(file);
+  };
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (status === "submitting") return;
+    const elapsedSeconds = startTimeRef.current ? (Date.now() - startTimeRef.current) / 1000 : 0;
+    const payload = { ...form, website: honeypotRef.current?.value || "", time_to_submit: elapsedSeconds };
+    try {
+      validateJobApplication(payload);
+    } catch (err) {
+      const info = jobApplicationErrorInfo[err.message] || jobApplicationFallbackErrorInfo;
+      setError(info);
+      if (info.field) document.getElementById(`job-${info.field}`)?.focus();
+      return;
+    }
+    setError(null);
+    setStatus("submitting");
+    const body = new FormData();
+    for (const [key, value] of Object.entries(form)) {
+      if (Array.isArray(value)) value.forEach((item) => body.append(key, item));
+      else if (typeof value === "boolean") { if (value) body.append(key, "true"); }
+      else if (value) body.append(key, value);
+    }
+    body.append("website", honeypotRef.current?.value || "");
+    body.append("time_to_submit", String(elapsedSeconds));
+    if (resume) body.append("resume", resume, resume.name);
+
+    fetch("/api/job-application", { method: "POST", body })
+      .then(async (response) => {
+        const data = await response.json().catch(() => null);
+        if (response.ok && data?.ok) {
+          setStatus("success");
+          trackEvent("careers_form_submit", { location: "vagas" });
+        } else {
+          setStatus("error");
+        }
+      })
+      .catch(() => setStatus("error"));
+  }
+
+  if (status === "success") {
+    return (
+      <div className="careers-form-success">
+        <h3>Candidatura enviada!</h3>
+        <p>
+          Recebemos seus dados e vamos analisar o perfil. Se houver compatibilidade
+          com uma vaga, entramos em contato pelo WhatsApp informado.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <iframe
-      id="JotFormIFrame-262856749417068"
-      title="Contratações - VY"
-      src="https://form.jotform.com/262856749417068"
-      width="100%"
-      height="539"
-      loading="lazy"
-      allow="fullscreen"
-    />
+    <form className="careers-form" onSubmit={handleSubmit} noValidate>
+      <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="careers-form-honeypot" />
+
+      <fieldset className="careers-form-section">
+        <h3>Dados pessoais</h3>
+        <div className="careers-form-row">
+          <label className="careers-form-field">
+            <span className="careers-form-label">Nome</span>
+            <input id="job-nome_primeiro" type="text" value={form.nome_primeiro} onChange={(event) => setField("nome_primeiro", event.target.value)} autoComplete="given-name" />
+          </label>
+          <label className="careers-form-field">
+            <span className="careers-form-label">Sobrenome</span>
+            <input id="job-nome_ultimo" type="text" value={form.nome_ultimo} onChange={(event) => setField("nome_ultimo", event.target.value)} autoComplete="family-name" />
+          </label>
+        </div>
+        <label className="careers-form-field">
+          <span className="careers-form-label">WhatsApp</span>
+          <input id="job-whatsapp" type="tel" inputMode="tel" placeholder="(19) 99999-9999" value={form.whatsapp} onChange={(event) => setField("whatsapp", event.target.value)} autoComplete="tel" />
+        </label>
+        <DateFields
+          legend="Data de nascimento"
+          dayName="nascimento_dia" monthName="nascimento_mes" yearName="nascimento_ano"
+          dayValue={form.nascimento_dia} monthValue={form.nascimento_mes} yearValue={form.nascimento_ano}
+          onChange={setField}
+          minYear={currentYear - 80} maxYear={currentYear - 14}
+        />
+        <label className="careers-form-field">
+          <span className="careers-form-label">CPF</span>
+          <input id="job-cpf" type="text" inputMode="numeric" placeholder="000.000.000-00" value={form.cpf} onChange={(event) => setField("cpf", event.target.value)} />
+        </label>
+        <label className="careers-form-field">
+          <span className="careers-form-label">Bairro onde mora</span>
+          <input id="job-bairro" type="text" value={form.bairro} onChange={(event) => setField("bairro", event.target.value)} />
+        </label>
+      </fieldset>
+
+      <fieldset className="careers-form-section">
+        <h3>Experiência</h3>
+        <ChipGroup legend="Em qual(is) função(ões) você tem interesse?" name="funcoes_interesse" multi options={jobApplicationOptions.funcoesInteresse} selected={form.funcoes_interesse} onToggle={(value) => toggleArrayField("funcoes_interesse", value)} />
+        <ChipGroup legend="Você já trabalhou profissionalmente em alguma das áreas escolhidas?" name="experiencia_previa" options={jobApplicationOptions.experienciaPrevia} selected={form.experiencia_previa} onToggle={handleExperienciaPrevia} />
+        {form.experiencia_previa === "Sim" && (
+          <div className="careers-form-conditional">
+            <ChipGroup legend="Em quais áreas você já trabalhou?" name="areas_experiencia" multi options={jobApplicationOptions.areasExperiencia} selected={form.areas_experiencia} onToggle={(value) => toggleArrayField("areas_experiencia", value)} />
+            {form.areas_experiencia.includes("Outro") && (
+              <label className="careers-form-field">
+                <span className="careers-form-label">Qual outra área?</span>
+                <input id="job-areas_experiencia_outro" type="text" value={form.areas_experiencia_outro} onChange={(event) => setField("areas_experiencia_outro", event.target.value)} />
+              </label>
+            )}
+          </div>
+        )}
+        <label className="careers-form-field">
+          <span className="careers-form-label">Tempo aproximado de experiência</span>
+          <select id="job-tempo_experiencia" value={form.tempo_experiencia} onChange={(event) => setField("tempo_experiencia", event.target.value)}>
+            <option value="">Selecione</option>
+            {jobApplicationOptions.tempoExperiencia.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset className="careers-form-section">
+        <h3>Disponibilidade e preferências</h3>
+        <ChipGroup legend="Qual sua preferência de horário?" name="horario_preferencia" options={jobApplicationOptions.horario} selected={form.horario_preferencia} onToggle={(value) => setField("horario_preferencia", value)} />
+        <ChipGroup legend="Quais dias você normalmente tem disponibilidade?" name="dias_disponibilidade" multi options={jobApplicationOptions.diasSemana} selected={form.dias_disponibilidade} onToggle={(value) => toggleArrayField("dias_disponibilidade", value)} />
+        <ChipGroup legend="Qual modalidade de trabalho você procura?" name="modalidade_trabalho" options={jobApplicationOptions.modalidade} selected={form.modalidade_trabalho} onToggle={(value) => setField("modalidade_trabalho", value)} />
+        <ChipGroup legend="As condições apresentadas são compatíveis com o que você procura?" name="condicoes_compativeis" options={jobApplicationOptions.condicoesCompativeis} selected={form.condicoes_compativeis} onToggle={(value) => setField("condicoes_compativeis", value)} />
+        <label className="careers-form-field">
+          <span className="careers-form-label">Qual sua expectativa ou observação sobre remuneração?</span>
+          <textarea id="job-expectativa_remuneracao" placeholder="insira proposta de recebimento por diária ou CLT" value={form.expectativa_remuneracao} onChange={(event) => setField("expectativa_remuneracao", event.target.value)} />
+        </label>
+        <ChipGroup legend="Quando você poderia começar?" name="data_inicio_disponibilidade" options={jobApplicationOptions.inicioDisponibilidade} selected={form.data_inicio_disponibilidade} onToggle={handleInicio} />
+        {form.data_inicio_disponibilidade === "A partir de uma data" && (
+          <div className="careers-form-conditional">
+            <DateFields
+              legend="Qual data?"
+              dayName="inicio_disponibilidade_dia" monthName="inicio_disponibilidade_mes" yearName="inicio_disponibilidade_ano"
+              dayValue={form.inicio_disponibilidade_dia} monthValue={form.inicio_disponibilidade_mes} yearValue={form.inicio_disponibilidade_ano}
+              onChange={setField}
+              minYear={currentYear} maxYear={currentYear + 1}
+            />
+          </div>
+        )}
+      </fieldset>
+
+      <fieldset className="careers-form-section">
+        <h3>Currículo</h3>
+        <div className="careers-form-dropzone">
+          <label className="careers-form-dropzone-button">
+            <input type="file" accept=".pdf,.doc,.docx,image/jpeg,image/png" onChange={handleResumeChange} />
+            {resume ? "Trocar arquivo" : "Anexar currículo (opcional)"}
+          </label>
+          {resume && (
+            <div className="careers-form-dropzone-file">
+              <span>{resume.name}</span>
+              <button type="button" onClick={() => setResume(null)}>Remover</button>
+            </div>
+          )}
+          {resumeError && <p className="careers-form-error">{resumeError}</p>}
+        </div>
+      </fieldset>
+
+      <fieldset className="careers-form-section">
+        <h3>Confirmação</h3>
+        <label className="careers-form-consent">
+          <input id="job-consent_veracidade" type="checkbox" checked={form.consent_veracidade} onChange={(event) => setField("consent_veracidade", event.target.checked)} />
+          <span>{jobApplicationConsent.veracidade}</span>
+        </label>
+        <label className="careers-form-consent">
+          <input id="job-consent_whatsapp" type="checkbox" checked={form.consent_whatsapp} onChange={(event) => setField("consent_whatsapp", event.target.checked)} />
+          <span>{jobApplicationConsent.whatsapp}</span>
+        </label>
+
+        {error && <p className="careers-form-error careers-form-error-summary">{error.message}</p>}
+        {status === "error" && (
+          <p className="careers-form-error careers-form-error-summary">
+            Não foi possível enviar sua candidatura agora.{" "}
+            <a href={JOTFORM_FALLBACK_URL} target="_blank" rel="noreferrer" className="careers-fallback" onClick={() => trackEvent("careers_form_click", { location: "fallback_error" })}>
+              Abra o formulário em outra aba
+            </a>{" "}
+            para não perder sua candidatura.
+          </p>
+        )}
+
+        <button type="submit" className="button button-primary careers-form-submit" disabled={status === "submitting"}>
+          {status === "submitting" ? "Enviando..." : "Enviar candidatura"}
+        </button>
+      </fieldset>
+    </form>
   );
 }
 
@@ -704,13 +983,14 @@ function CareersPage({ vacancies = false }) {
           <nav className="breadcrumbs" aria-label="Navegação estrutural">
             <a href="/">Início</a>
             <span>›</span>
-            <span>Trabalhe Conosco</span>
+            <span>{vacancies ? "Vagas" : "Trabalhe Conosco"}</span>
           </nav>
-          <p className="section-label">Trabalhe Conosco</p>
+          <p className="section-label">{vacancies ? "Vagas" : "Trabalhe Conosco"}</p>
           <h1>Venha fazer parte do Varanda Ypê</h1>
           <p>
-            Cadastre seu interesse para oportunidades no restaurante, atendimento,
-            cozinha, salão, delivery e operação da casa.
+            {vacancies
+              ? "Preencha o formulário abaixo com atenção para se candidatar às nossas oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa."
+              : "Cadastre seu interesse para oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa."}
           </p>
         </div>
       </section>
@@ -730,20 +1010,24 @@ function CareersPage({ vacancies = false }) {
               <span>Delivery</span>
             </div>
           </div>
-          <div className="careers-embed">
-            {vacancies ? (
-              <VacanciesEmbed />
-            ) : <TallyEmbed src={careersFormUrl} title="Trabalhe Conosco — Varanda Ypê" />}
-            <a
-              className="careers-fallback"
-              href={vacancies ? "https://form.jotform.com/262856749417068" : "https://tally.so/r/A7E8Ql"}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("careers_form_click", { location: "fallback" })}
-            >
-              Abrir formulário em outra aba
-            </a>
-          </div>
+          {vacancies ? (
+            <div className="careers-embed careers-embed-native">
+              <JobApplicationForm />
+            </div>
+          ) : (
+            <div className="careers-embed">
+              <TallyEmbed src={careersFormUrl} title="Trabalhe Conosco — Varanda Ypê" />
+              <a
+                className="careers-fallback"
+                href="https://tally.so/r/A7E8Ql"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("careers_form_click", { location: "fallback" })}
+              >
+                Abrir formulário em outra aba
+              </a>
+            </div>
+          )}
         </Reveal>
       </section>
     </main>
