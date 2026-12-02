@@ -135,8 +135,6 @@ function CookieConsent() {
     if (!hasConsentChoice(window)) setVisible(true);
   }, []);
 
-  if (!visible) return null;
-
   function decide(value) {
     const saved = saveConsent(value, window);
     trackEvent(saved.analytics || saved.advertising ? "consent_accept" : "consent_reject", {
@@ -149,7 +147,9 @@ function CookieConsent() {
   }
 
   return (
-    <div className="cookie-consent" role="dialog" aria-live="polite" aria-label="Cookies">
+    <div className={visible ? "cookie-consent" : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
+      {!visible ? <button type="button" onClick={() => setVisible(true)}>Controle de dados</button> : <>
+      <p>Permitir análise e publicidade para melhorar sua experiência?</p>
       <div className="cookie-consent-actions">
         <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
           Rejeitar
@@ -158,6 +158,7 @@ function CookieConsent() {
           Aceitar
         </button>
       </div>
+      </>}
     </div>
   );
 }

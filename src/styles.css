@@ -3779,6 +3779,9 @@ h2 {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26);
   border: 1px solid rgba(8, 39, 19, 0.14);
 }
+.cookie-consent p { margin: 0 0 8px; font-size: .82rem; }
+.cookie-consent-control { position: fixed; left: 12px; bottom: 12px; z-index: 69; }
+.cookie-consent-control button { padding: 6px 10px; border: 1px solid rgba(8,39,19,.25); border-radius: 999px; background: var(--cream-soft); color: var(--green-deep); font-size: .7rem; cursor: pointer; }
 
 .cookie-consent-actions {
   display: flex;
@@ -3817,6 +3820,7 @@ h2 {
     padding: 6px;
     border-radius: 999px;
   }
+  .cookie-consent-control { bottom: calc(76px + env(safe-area-inset-bottom)); }
 
   .cookie-consent-actions {
     gap: 6px;
