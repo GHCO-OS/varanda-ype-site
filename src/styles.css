@@ -2506,11 +2506,32 @@ input:focus-visible,
   pointer-events: none;
 }
 
+/* Animated gold ring via a double background (padding-box fill + border-box
+   gradient), not an absolutely-positioned pseudo-element: the inset-based
+   pseudo approach rendered as a huge unclipped diagonal band on some mobile
+   WebKit builds. This technique clips to the border itself by construction,
+   so there's no oversized box that can escape the button's bounds. */
+@property --vacancy-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .vacancy-button-glow {
   z-index: 1;
-  isolation: isolate;
   color: var(--cream-soft);
-  background: var(--green-deep);
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--green-deep), var(--green-deep)) padding-box,
+    conic-gradient(
+        from var(--vacancy-glow-angle),
+        var(--gold) 0%,
+        var(--gold) 42%,
+        #fff8df 50%,
+        var(--gold) 58%,
+        var(--gold) 100%
+      )
+      border-box;
   box-shadow: 0 14px 32px rgba(8, 39, 19, 0.28);
   transition: transform 0.2s ease;
 }
@@ -2524,41 +2545,15 @@ input:focus-visible,
   opacity: 1;
 }
 
-.vacancy-button-glow::before,
-.vacancy-button-glow::after {
-  content: "";
-  position: absolute;
-  border-radius: inherit;
-}
-
-.vacancy-button-glow::before {
-  inset: -3px;
-  z-index: -2;
-  background: conic-gradient(
-    from 0deg,
-    var(--gold) 0%,
-    var(--gold) 42%,
-    #fff8df 50%,
-    var(--gold) 58%,
-    var(--gold) 100%
-  );
-}
-
-.vacancy-button-glow::after {
-  inset: 3px;
-  z-index: -1;
-  background: var(--green-deep);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .vacancy-button-glow::before {
+  .vacancy-button-glow {
     animation: vacancy-glow-spin 3s linear infinite;
   }
 }
 
 @keyframes vacancy-glow-spin {
   to {
-    transform: rotate(360deg);
+    --vacancy-glow-angle: 360deg;
   }
 }
 
