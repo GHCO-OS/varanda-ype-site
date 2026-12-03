@@ -656,6 +656,8 @@ function TallyEmbed({ src, title }) {
 
 const JOTFORM_FALLBACK_URL = "https://form.jotform.com/262856749417068";
 
+const ESPETINHO_JOTFORM_URL = "https://form.jotform.com/263366500348053";
+
 const jobApplicationInitialState = {
   nome_primeiro: "", nome_ultimo: "", whatsapp: "",
   nascimento_dia: "", nascimento_mes: "", nascimento_ano: "",
@@ -989,7 +991,7 @@ function CareersPage({ vacancies = false }) {
           <h1>Venha fazer parte do Varanda Ypê</h1>
           <p>
             {vacancies
-              ? "Preencha o formulário abaixo com atenção para se candidatar às nossas oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa."
+              ? "Veja abaixo as vagas abertas no momento e candidate-se pelo formulário de triagem."
               : "Cadastre seu interesse para oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa."}
           </p>
         </div>
@@ -997,22 +999,38 @@ function CareersPage({ vacancies = false }) {
       <section className="careers-section section-cream">
         <Reveal className="section-inner careers-layout">
           <div className="careers-copy">
-            <p className="section-label">Cadastro de interesse</p>
-            <h2>Preencha seus dados com atenção</h2>
+            <p className="section-label">{vacancies ? "Vagas abertas" : "Cadastro de interesse"}</p>
+            <h2>{vacancies ? "Essas são as vagas do momento" : "Preencha seus dados com atenção"}</h2>
             <p>
-              Usamos este cadastro para conhecer candidatos e organizar contatos
-              quando houver vagas compatíveis com o perfil informado.
+              {vacancies
+                ? "Atualizamos esta lista sempre que uma função abre ou fecha. Clique na vaga disponível para preencher a triagem."
+                : "Usamos este cadastro para conhecer candidatos e organizar contatos quando houver vagas compatíveis com o perfil informado."}
             </p>
-            <div className="careers-points" aria-label="Áreas de interesse">
-              <span>Salão</span>
-              <span>Cozinha</span>
-              <span>Atendimento</span>
-              <span>Delivery</span>
-            </div>
+            {!vacancies && (
+              <div className="careers-points" aria-label="Áreas de interesse">
+                <span>Salão</span>
+                <span>Cozinha</span>
+                <span>Atendimento</span>
+                <span>Delivery</span>
+              </div>
+            )}
           </div>
           {vacancies ? (
-            <div className="careers-embed careers-embed-native">
-              <JobApplicationForm />
+            <div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
+              <div className="vacancy-button vacancy-button-disabled" aria-disabled="true">
+                <strong>Cozinha / Atendimento</strong>
+                <span className="vacancy-button-tag">Sem vagas no momento</span>
+              </div>
+              <a
+                className="vacancy-button vacancy-button-glow"
+                href={ESPETINHO_JOTFORM_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("careers_form_click", { location: "vaga_assador_espetinho" })}
+              >
+                <span className="vacancy-button-tag">Vaga aberta</span>
+                <strong>Assador de Espetinho</strong>
+              </a>
             </div>
           ) : (
             <div className="careers-embed">
