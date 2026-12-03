@@ -2508,6 +2508,7 @@ input:focus-visible,
 
 .vacancy-button-glow {
   z-index: 1;
+  isolation: isolate;
   color: var(--cream-soft);
   background: var(--green-deep);
   box-shadow: 0 14px 32px rgba(8, 39, 19, 0.28);
@@ -2531,10 +2532,16 @@ input:focus-visible,
 }
 
 .vacancy-button-glow::before {
-  inset: -3px;
+  inset: -2px;
   z-index: -2;
-  background: conic-gradient(from 0deg, transparent 0 65%, var(--gold) 80%, #fff3cf 88%, var(--gold) 96%, transparent 100%);
-  filter: blur(1px);
+  background: conic-gradient(
+    from 0deg,
+    #fff3cf 0deg,
+    var(--gold) 16deg,
+    rgba(201, 168, 76, 0.35) 34deg,
+    transparent 55deg,
+    transparent 360deg
+  );
 }
 
 .vacancy-button-glow::after {
