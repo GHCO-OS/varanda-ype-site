@@ -2532,20 +2532,20 @@ input:focus-visible,
 }
 
 .vacancy-button-glow::before {
-  inset: -2px;
+  inset: -3px;
   z-index: -2;
   background: conic-gradient(
     from 0deg,
-    #fff3cf 0deg,
-    var(--gold) 16deg,
-    rgba(201, 168, 76, 0.35) 34deg,
-    transparent 55deg,
-    transparent 360deg
+    var(--gold) 0%,
+    var(--gold) 42%,
+    #fff8df 50%,
+    var(--gold) 58%,
+    var(--gold) 100%
   );
 }
 
 .vacancy-button-glow::after {
-  inset: 0;
+  inset: 3px;
   z-index: -1;
   background: var(--green-deep);
 }
