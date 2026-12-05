@@ -10,6 +10,11 @@ import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
 import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
+import {
+  natalWhatsappUrl, natalOrderInfo, natalCeias, natalCeiaAddon,
+  natalAssadosBovinos, natalChorizo, natalAvesSuinos, natalAvesSuinosPorPeca,
+  natalGuarnicoesQuentes, natalGuarnicoesFrias, natalMassasRisotos, natalSobremesas, natalFaqs,
+} from '../shared/natal-data.js';
 
 // Serves WebP with an image fallback via <picture>, ships explicit width/height so
 // the browser reserves space before the image loads (no layout shift), and
@@ -64,7 +69,7 @@ function PaymentMethods() {
 // Phone-only bottom bar (CSS shows it ≤640px and hides the floating bubble there):
 // the three things a visitor on a phone usually wants, always one thumb away.
 function MobileActionBar({ route }) {
-  const whatsappHref = route === "/rotisseria" ? rotisseriaWhatsappUrl : whatsappFloatingUrl;
+  const whatsappHref = route === "/rotisseria" ? rotisseriaWhatsappUrl : route === "/natal" ? natalWhatsappUrl : whatsappFloatingUrl;
   const deliveryHref = route === "/marmitaria" ? "/delivery/marmitas/" : "/delivery/";
   return (
     <nav className="mobile-action-bar" aria-label="Ações rápidas">
@@ -109,7 +114,7 @@ function FloatingWhatsapp({ route }) {
   return (
     <a
       className="floating-whatsapp"
-      href={route === "/rotisseria" ? rotisseriaWhatsappUrl : whatsappFloatingUrl}
+      href={route === "/rotisseria" ? rotisseriaWhatsappUrl : route === "/natal" ? natalWhatsappUrl : whatsappFloatingUrl}
       target="_blank"
       rel="noreferrer"
       aria-label="Falar no WhatsApp"
@@ -1613,6 +1618,7 @@ function DiscoveryLinks({ currentSlug }) {
           <a href={`/${page.slug}/`} key={page.slug}>{page.eyebrow}</a>
         ))}
         {currentSlug !== "rotisseria" && <a href="/rotisseria/">Rotisseria &amp; Assados</a>}
+        {currentSlug !== "natal" && <a href="/natal/">Ceia de Natal</a>}
         <a href="/menu/">Ver cardápio completo</a>
       </div>
     </nav>
@@ -1880,6 +1886,7 @@ export function HomePage() {
             <span>Varanda Ypê</span>
           </a>
           <nav id="primary-nav" className={menuOpen ? "nav-open" : ""} onClick={() => setMenuOpen(false)}>
+            <a className="nav-natal-highlight" href="/natal/">Natal</a>
             <a href="/menu/">Cardápio</a>
             <a href="/rotisseria/">Rotisseria</a>
             <a href="/marmitaria/">Marmitaria</a>
@@ -1967,6 +1974,26 @@ export function HomePage() {
                 height={700}
                 priority
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="natal-promo-banner" aria-labelledby="natal-promo-title">
+        <div className="section-inner natal-promo-grid">
+          <Img
+            src="/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png"
+            alt="Costela bovina assada no bafo, destaque da Ceia de Natal do Varanda Ypê"
+            width={320}
+            height={267}
+          />
+          <div>
+            <p className="section-label">Encomendas abertas até 21 de dezembro</p>
+            <h2 id="natal-promo-title">A Ceia de Natal 2026 já está no cardápio</h2>
+            <p>Costela, cupim, frango assado, massas, risotos e sobremesas prontos para a sua mesa. Reserve a sua e retire no dia 24, direto na casa.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="/natal/" onClick={() => trackEvent("natal_menu_click", { location: "home_banner" })}>Ver cardápio de Natal</a>
+              <a className="button button-secondary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "natal", destination_id: "whatsapp_natal", cta_position: "home_banner", location: "home_banner" })}>Encomendar pelo WhatsApp</a>
             </div>
           </div>
         </div>
@@ -2399,6 +2426,332 @@ export function RotisseriaPage() {
   );
 }
 
+function NatalWeightCard({ name, desc, image, prices }) {
+  return (
+    <article className="natal-item-card">
+      <Img src={`/natal/${image}.png`} alt={name} width={320} height={252} />
+      <h3>{name}</h3>
+      <p>{desc}</p>
+      <div className="natal-item-weights">
+        {["250 g", "500 g", "1 kg"].map((label, index) => (
+          <div key={label}>
+            <span>{label}</span>
+            <strong>R$ {prices[index]}</strong>
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function NatalSingleCard({ name, desc, image, price, unit }) {
+  return (
+    <article className="natal-item-card natal-item-card-single">
+      <Img src={`/natal/${image}.png`} alt={name} width={320} height={252} />
+      <h3>{name}</h3>
+      <p>{desc}</p>
+      <p className="natal-item-price">R$ {price} <span>{unit}</span></p>
+    </article>
+  );
+}
+
+function NatalGuarnicaoCard({ name, desc, image, price }) {
+  return (
+    <article className="natal-guarnicao-card">
+      <Img src={`/natal/${image}.png`} alt={name} width={180} height={142} />
+      <div>
+        <h4>{name}</h4>
+        <p>{desc}</p>
+        <strong>R$ {price} <span>/ 500 g</span></strong>
+      </div>
+    </article>
+  );
+}
+
+export function NatalPage() {
+  const pageUrl = "https://varandaype.com/natal/";
+  const shareImageUrl = "https://varandaype.com/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png";
+  const priceToNumber = (value) => value.replace(",", ".");
+  const weightMenuItems = (items) =>
+    items.flatMap((item) =>
+      ["250 g", "500 g", "1 kg"].map((size, index) => ({
+        "@type": "MenuItem",
+        name: `${item.name} - ${size}`,
+        offers: { "@type": "Offer", price: priceToNumber(item.prices[index]), priceCurrency: "BRL" },
+      })),
+    );
+  const singleMenuItems = (items) =>
+    items.map((item) => ({
+      "@type": "MenuItem",
+      name: item.name,
+      offers: { "@type": "Offer", price: priceToNumber(item.price), priceCurrency: "BRL" },
+    }));
+  const menuSchema = {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: "Ceia de Natal 2026 Varanda Ypê",
+    url: pageUrl,
+    inLanguage: "pt-BR",
+    hasMenuSection: [
+      {
+        "@type": "MenuSection",
+        name: "Ceias prontas",
+        hasMenuItem: natalCeias.flatMap((ceia) =>
+          ceia.options.map((option) => ({
+            "@type": "MenuItem",
+            name: `${ceia.name} - ${option.label}`,
+            offers: { "@type": "Offer", price: priceToNumber(option.price), priceCurrency: "BRL" },
+          })),
+        ),
+      },
+      {
+        "@type": "MenuSection",
+        name: "Assados bovinos",
+        hasMenuItem: [...weightMenuItems(natalAssadosBovinos), ...singleMenuItems([natalChorizo])],
+      },
+      {
+        "@type": "MenuSection",
+        name: "Aves e suínos",
+        hasMenuItem: [...weightMenuItems(natalAvesSuinos), ...singleMenuItems(natalAvesSuinosPorPeca)],
+      },
+      {
+        "@type": "MenuSection",
+        name: "Guarnições",
+        hasMenuItem: singleMenuItems([...natalGuarnicoesQuentes, ...natalGuarnicoesFrias]),
+      },
+      {
+        "@type": "MenuSection",
+        name: "Massas & risotos",
+        hasMenuItem: singleMenuItems(natalMassasRisotos),
+      },
+      {
+        "@type": "MenuSection",
+        name: "Sobremesas",
+        hasMenuItem: singleMenuItems(natalSobremesas),
+      },
+    ],
+  };
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Ceia de Natal 2026 | Varanda Ypê",
+    description: "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, massas, risotos e sobremesas. Encomendas até 21 de dezembro, retirada no dia 24.",
+    url: pageUrl,
+    image: shareImageUrl,
+    isPartOf: { "@type": "WebSite", name: "Varanda Ypê", url: "https://varandaype.com/" },
+    about: {
+      "@type": "FoodEstablishment",
+      name: "Varanda Ypê",
+      address: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP",
+    },
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: natalFaqs.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+  const trackWhatsapp = (position) => () =>
+    trackEvent("whatsapp_click", {
+      operation: "natal",
+      partner: "whatsapp",
+      destination_id: "whatsapp_natal",
+      cta_position: position,
+      location: "natal_page",
+    });
+
+  return (
+    <main className="satellite-page product-page natal-page">
+      <header className="menu-page-header">
+        <a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê">
+          <Img src="/logo-icon-96.png" alt="" width={52} height={52} priority />
+          <span>Varanda Ypê</span>
+        </a>
+        <a className="header-cta" href="/menu/">Cardápio</a>
+        <a className="delivery-header-button" href="/delivery/">Delivery</a>
+      </header>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <section className="satellite-hero product-hero natal-hero">
+        <div className="section-inner satellite-hero-grid">
+          <div>
+            <nav className="breadcrumbs" aria-label="Navegação estrutural">
+              <a href="/">Início</a>
+              <span>›</span>
+              <span>Ceia de Natal</span>
+            </nav>
+            <p className="section-label">Um brinde ao Natal das famílias</p>
+            <h1>Ceia de Natal 2026</h1>
+            <p>Tudo pronto, é só servir: ceias completas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas para a mesa da sua família.</p>
+            <div className="natal-quickfacts" aria-label="Prazos da encomenda">
+              <div><strong>Pedidos até</strong><span>21 de dezembro</span></div>
+              <div><strong>Retirada</strong><span>24 de dezembro, 11h às 16h</span></div>
+              <div><strong>Sinal</strong><span>50% acima de R$ 100</span></div>
+            </div>
+            <div className="hero-actions">
+              <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("hero")}>Encomendar pelo WhatsApp</a>
+              <a className="button button-secondary" href="#ceias">Ver cardápio</a>
+            </div>
+          </div>
+          <Img src="/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png" alt="Costela bovina assada no bafo, destaque da Ceia de Natal do Varanda Ypê" width={640} height={535} priority />
+        </div>
+      </section>
+      <nav className="natal-jump rotisseria-jump" aria-label="Nesta página">
+        <div className="section-inner">
+          <a href="#ceias">Ceias prontas</a>
+          <a href="#assados-bovinos">Assados bovinos</a>
+          <a href="#aves-suinos">Aves e suínos</a>
+          <a href="#guarnicoes">Guarnições</a>
+          <a href="#massas-risotos">Massas &amp; risotos</a>
+          <a href="#sobremesas">Sobremesas</a>
+          <a href="#como-encomendar">Como encomendar</a>
+        </div>
+      </nav>
+
+      <section className="satellite-content section-cream" id="ceias" aria-labelledby="ceias-title">
+        <div className="section-inner">
+          <p className="section-label">Tudo pronto, é só servir</p>
+          <h2 id="ceias-title">As ceias</h2>
+          <p className="rotisseria-lead">Escolha a carne principal: costela desossada ou cupim. Sobremesas são opcionais e vendidas separadamente.</p>
+          <div className="natal-ceias-grid">
+            {natalCeias.map((ceia) => (
+              <article className="natal-ceia-card" key={ceia.name}>
+                <h3>{ceia.name}</h3>
+                <p className="natal-ceia-serves">{ceia.serves}</p>
+                <p>{ceia.desc}</p>
+                <div className="natal-ceia-options">
+                  {ceia.options.map((option) => (
+                    <div key={option.label}>
+                      <span>{option.label}</span>
+                      <strong>R$ {option.price}</strong>
+                    </div>
+                  ))}
+                </div>
+                <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp(ceia.name)}>Encomendar {ceia.name}</a>
+              </article>
+            ))}
+          </div>
+          <p className="rotisseria-note">{natalCeiaAddon.name}: <strong>R$ {natalCeiaAddon.price}</strong>. Nossas ceias já acompanham refrigerante; para complementar sua mesa, você também pode adicionar outras bebidas.</p>
+        </div>
+      </section>
+
+      <section className="satellite-content" id="assados-bovinos" aria-labelledby="assados-bovinos-title">
+        <div className="section-inner">
+          <p className="section-label">Para o centro da mesa</p>
+          <h2 id="assados-bovinos-title">Assados bovinos</h2>
+          <p className="rotisseria-lead">Vendidos por peso pronto.</p>
+          <div className="natal-item-grid">
+            {natalAssadosBovinos.map((item) => <NatalWeightCard key={item.name} {...item} />)}
+            <NatalSingleCard {...natalChorizo} />
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-content section-cream" id="aves-suinos" aria-labelledby="aves-suinos-title">
+        <div className="section-inner">
+          <p className="section-label">Para variar a mesa</p>
+          <h2 id="aves-suinos-title">Aves e suínos</h2>
+          <p className="rotisseria-lead">Vendidos por peso pronto, com frango inteiro e linguiça fina por peça.</p>
+          <div className="natal-item-grid">
+            {natalAvesSuinos.map((item) => <NatalWeightCard key={item.name} {...item} />)}
+            {natalAvesSuinosPorPeca.map((item) => <NatalSingleCard key={item.name} {...item} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-content" id="guarnicoes" aria-labelledby="guarnicoes-title">
+        <div className="section-inner">
+          <p className="section-label">Para acompanhar</p>
+          <h2 id="guarnicoes-title">Guarnições</h2>
+          <p className="rotisseria-lead">Todas em embalagem de 500 g.</p>
+          <h3 className="natal-guarnicao-subtitle">Quentes</h3>
+          <div className="natal-guarnicao-grid">
+            {natalGuarnicoesQuentes.map((item) => <NatalGuarnicaoCard key={item.name} {...item} />)}
+          </div>
+          <h3 className="natal-guarnicao-subtitle">Frias</h3>
+          <div className="natal-guarnicao-grid">
+            {natalGuarnicoesFrias.map((item) => <NatalGuarnicaoCard key={item.name} {...item} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-content section-cream" id="massas-risotos" aria-labelledby="massas-risotos-title">
+        <div className="section-inner">
+          <p className="section-label">Sob encomenda antecipada</p>
+          <h2 id="massas-risotos-title">Massas &amp; risotos</h2>
+          <div className="natal-item-grid">
+            {natalMassasRisotos.map((item) => <NatalSingleCard key={item.name} {...item} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-content" id="sobremesas" aria-labelledby="sobremesas-title">
+        <div className="section-inner">
+          <p className="section-label">O final feliz</p>
+          <h2 id="sobremesas-title">Sobremesas</h2>
+          <p className="rotisseria-lead">Selecionadas para completar a ceia. Entregues na embalagem de origem.</p>
+          <div className="natal-item-grid">
+            {natalSobremesas.map((item) => <NatalSingleCard key={item.name} {...item} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-content section-green natal-steps-section" id="como-encomendar" aria-labelledby="como-encomendar-title">
+        <div className="section-inner natal-steps-grid">
+          <div>
+            <p className="section-label">Garanta a sua</p>
+            <h2 id="como-encomendar-title">Como encomendar</h2>
+            <div className="natal-steps">
+              <article>
+                <strong>1</strong>
+                <div><h3>Pedidos até</h3><p>21 de dezembro de 2026, segunda-feira.</p></div>
+              </article>
+              <article>
+                <strong>2</strong>
+                <div><h3>Retirada</h3><p>24 de dezembro de 2026, quinta-feira, das 11h às 16h.</p></div>
+              </article>
+              <article>
+                <strong>3</strong>
+                <div><h3>Sinal</h3><p>50% para pedidos acima de R$ 100,00.</p></div>
+              </article>
+              <article>
+                <strong>4</strong>
+                <div><h3>WhatsApp</h3><p>(19) 3199-1971</p></div>
+              </article>
+            </div>
+            <p className="natal-steps-note">Para alterações ou cancelamentos, entre em contato com nossa equipe. As solicitações são tratadas conforme as condições informadas no pedido e a legislação aplicável. Encomendas sujeitas à confirmação de disponibilidade e horário de retirada.</p>
+            <p className="natal-steps-address">{natalOrderInfo.endereco}</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("como_encomendar")}>Encomendar pelo WhatsApp</a>
+            </div>
+          </div>
+          <Img src="/natal/mascote-varanda-ype-natal-2026.png" alt="Mascote do Varanda Ypê, capivara cozinheira, desejando um feliz Natal" width={320} height={348} />
+        </div>
+      </section>
+
+      <section className="satellite-faq" id="duvidas">
+        <div className="section-inner">
+          <p className="section-label">Dúvidas frequentes</p>
+          <h2>Antes de encomendar</h2>
+          <div className="faq-grid">
+            {natalFaqs.map(([question, answer]) => (
+              <article key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div className="section-inner"><DiscoveryLinks currentSlug="natal" /></div>
+    </main>
+  );
+}
+
 export function HorariosPage() {
   const pageUrl = "https://varandaype.com/horarios/";
   const rows = [
@@ -2513,6 +2866,8 @@ function App({ initialPath } = {}) {
     page = <HorariosPage />;
   } else if (route === "/marmitaria") {
     page = <MarmitariaPage />;
+  } else if (route === "/natal") {
+    page = <NatalPage />;
   } else {
     const productPage = productPages.find((item) => route === `/${item.slug}`);
     const discoveryPage = discoveryPages.find((item) => route === `/${item.slug}`);

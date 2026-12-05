@@ -119,6 +119,16 @@ const pages = [
     preload: { href: "/horarios/horarios-varanda-ype-semana.png" },
   },
   {
+    route: "/natal",
+    file: path.join("natal", "index.html"),
+    title: "Ceia de Natal 2026 | Varanda Ypê",
+    description:
+      "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas. Encomendas até 21 de dezembro, retirada no dia 24.",
+    canonical: "https://varandaype.com/natal/",
+    preload: { href: "/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.webp" },
+    image: "https://varandaype.com/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png",
+  },
+  {
     route: "/marmitaria",
     file: path.join("marmitaria", "index.html"),
     title: "Marmitaria | Opções do dia a dia | Varanda Ypê",

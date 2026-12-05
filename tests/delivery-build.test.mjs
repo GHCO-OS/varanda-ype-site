@@ -33,11 +33,12 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // plus the "ou reserve sua mesa pelo WhatsApp" secondary link, and the
   // 2026-11-30 responsive -sm photos for the 3 "O que a casa tem" bento cards
   // PageSpeed flagged as oversized on mobile (espaço kids, Chopp/porções,
-  // Grelhados e executivos).
+  // Grelhados e executivos), and the 2026-12-05 "Ceia de Natal" launch (nav link,
+  // and the natal-promo-banner section linking to /natal/).
   assert.ok(section(after).includes('<a href="/vagas/">Vagas</a>'));
   const preserved = section(after).replace('            <a href="/vagas/">Vagas</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'2ccd962ae796e5f0c2c7dd98ef6f7f43b0f39508c79c2fb6efb55146348c7974');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'a9e6d7e0cb785e7dddb74494518e10b04c579266d5f5d8573dbad9b77e30b0eb');
 });
