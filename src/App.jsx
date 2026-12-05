@@ -2618,6 +2618,7 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">Tudo pronto, é só servir</p>
           <h2 id="ceias-title">As ceias</h2>
+          <p className="natal-steps-note">Imagens ilustrativas, apenas para referência. Vale a descrição de cada item.</p>
           <p className="rotisseria-lead">Escolha a carne principal: costela desossada ou cupim. Sobremesas são opcionais e vendidas separadamente.</p>
           <div className="natal-ceias-grid">
             {natalCeias.map((ceia) => (
