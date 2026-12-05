@@ -79,7 +79,7 @@ function isValidDate(day, month, year, { allowFuture = true, allowPast = true, m
   return true;
 }
 
-export function validateJobApplication(input, now = Date.now()) {
+export function validateJobApplication(input, _now = Date.now()) {
   if (!input || Array.isArray(input) || typeof input !== 'object') throw new Error('object_required');
   if (Object.keys(input).some(key => !allowedFields.has(key))) throw new Error('unknown_field');
 

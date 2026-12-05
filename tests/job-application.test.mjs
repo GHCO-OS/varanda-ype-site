@@ -88,7 +88,7 @@ test('unknown fields and non-object input are rejected', () => {
   assert.throws(() => validateJobApplication([]), /object_required/);
 });
 
-function multipartRequest(fields, { origin = 'https://varandaype.com', method = 'POST', contentType = 'multipart/form-data; boundary=x' } = {}) {
+function multipartRequest(fields, { origin = 'https://varandaype.com', method = 'POST' } = {}) {
   const body = new FormData();
   for (const [key, value] of Object.entries(fields)) {
     for (const item of Array.isArray(value) ? value : [value]) if (item != null) body.append(key, item);
