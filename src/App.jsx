@@ -11,7 +11,7 @@ import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseri
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
 import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
 import {
-  natalWhatsappUrl, natalOrderInfo, natalCeias, natalCeiaAddon,
+  natalWhatsappUrl, natalWhatsappCatalogUrl, natalOrderInfo, natalCeias, natalCeiaAddon,
   natalAssadosBovinos, natalChorizo, natalAvesSuinos, natalAvesSuinosPorPeca,
   natalGuarnicoesQuentes, natalGuarnicoesFrias, natalMassasRisotos, natalSobremesas, natalFaqs,
 } from '../shared/natal-data.js';
@@ -2455,7 +2455,7 @@ function NatalSingleCard({ name, desc, image, price, unit }) {
   );
 }
 
-function NatalGuarnicaoCard({ name, desc, image, price }) {
+function NatalGuarnicaoCard({ name, desc, image, price, illustrative }) {
   return (
     <article className="natal-guarnicao-card">
       <Img src={`/natal/${image}.png`} alt={name} width={180} height={142} />
@@ -2463,6 +2463,7 @@ function NatalGuarnicaoCard({ name, desc, image, price }) {
         <h4>{name}</h4>
         <p>{desc}</p>
         <strong>R$ {price} <span>/ 500 g</span></strong>
+        {illustrative && <small>Foto ilustrativa. Vale a descrição do prato.</small>}
       </div>
     </article>
   );
@@ -2594,6 +2595,7 @@ export function NatalPage() {
             </div>
             <div className="hero-actions">
               <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("hero")}>Encomendar pelo WhatsApp</a>
+              <a className="button button-secondary" href={natalWhatsappCatalogUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("catalogo_hero")}>Ver cardápio no WhatsApp</a>
               <a className="button button-secondary" href="#ceias">Ver cardápio</a>
             </div>
           </div>
@@ -2727,6 +2729,7 @@ export function NatalPage() {
             <p className="natal-steps-address">{natalOrderInfo.endereco}</p>
             <div className="hero-actions">
               <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("como_encomendar")}>Encomendar pelo WhatsApp</a>
+              <a className="button button-secondary" href={natalWhatsappCatalogUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("catalogo_como_encomendar")}>Ver cardápio no WhatsApp</a>
             </div>
           </div>
           <Img src="/natal/mascote-varanda-ype-natal-2026.png" alt="Mascote do Varanda Ypê, capivara cozinheira, desejando um feliz Natal" width={320} height={348} />

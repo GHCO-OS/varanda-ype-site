@@ -4,6 +4,8 @@
 export const natalWhatsappUrl =
   "https://wa.me/551931991971?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Ceia%20de%20Natal.";
 
+export const natalWhatsappCatalogUrl = "https://wa.me/p/29542203712085175/551931991971";
+
 export const natalOrderInfo = {
   prazo: "21 de dezembro de 2026, segunda-feira",
   retirada: "24 de dezembro de 2026, quinta-feira, das 11h às 16h",
@@ -112,7 +114,7 @@ export const natalAvesSuinosPorPeca = [
 export const natalGuarnicoesQuentes = [
   { name: "Arroz à grega", price: "28,90", desc: "Soltinho, com seleta de legumes.", image: "arroz-a-grega-varanda-ype-natal-2026" },
   { name: "Arroz carreteiro", price: "44,90", desc: "Carne-seca e cheiro-verde, no tempero da casa.", image: "arroz-carreteiro-varanda-ype-natal-2026" },
-  { name: "Arroz biro-biro", price: "34,90", desc: "Ovo mexido, bacon e batata palha.", image: "arroz-biro-biro-varanda-ype-natal-2026" },
+  { name: "Arroz biro-biro", price: "34,90", desc: "Ovo mexido, bacon e batata palha.", image: "arroz-biro-biro-varanda-ype-natal-2026", illustrative: true },
   { name: "Feijão tropeiro", price: "39,90", desc: "Fradinho, bacon, calabresa, farofa, couve e torresmo.", image: "feijao-tropeiro-varanda-ype-natal-2026" },
 ];
 
