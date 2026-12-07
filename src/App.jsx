@@ -233,7 +233,7 @@ export const productPages = [
     title: "Pratos executivos no Jardim Aurélia",
     intro:
       "Almoço bem servido em Campinas com pratos executivos, grelhados, massas, risotos e acompanhamentos brasileiros no Varanda Ypê.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     imageAlt: "Prato executivo servido no Varanda Ypê em Campinas",
     menuAnchor: "/menu/#la-carte",
     orderLabel: "Ver executivos",
@@ -305,7 +305,7 @@ export const productPages = [
     title: "Grelhados no Jardim Aurélia, em Campinas",
     intro:
       "Carnes, frango e peixe grelhados com acompanhamentos brasileiros, em pratos executivos para almoço, salão e delivery no Varanda Ypê.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     imageAlt: "Chorizo grelhado com acompanhamentos no Varanda Ypê em Campinas",
     keywords:
       "grelhados Campinas, carnes grelhadas Jardim Aurélia, prato executivo Campinas, chorizo grelhado, fraldinha grelhada, almoço Jardim Aurélia",
@@ -377,7 +377,7 @@ export const productPages = [
     title: "Marmitas no Jardim Aurélia",
     intro:
       "Marmitaria e rotisseria todos os dias no almoço, com comida brasileira para rotina, retirada, delivery e pedidos sob consulta.",
-    image: "/pratos/risoto-cuiabano.png",
+    image: "/pratos/risoto-cuiabano.webp",
     imageAlt: "Prato de almoço do Varanda Ypê para marmitas no Jardim Aurélia",
     menuAnchor: "/menu/",
     orderLabel: "Ver cardápio",
@@ -410,7 +410,7 @@ export const productPages = [
     title: "Carnes por kg em Campinas",
     intro:
       "Carnes assadas e grelhadas para encomendas, almoço de família, empresas e refeições em volume sob consulta no Varanda Ypê.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     imageAlt: "Carne grelhada do Varanda Ypê para pedidos por kg",
     menuAnchor: "/empresa/",
     orderLabel: "Consultar pedido",
@@ -443,8 +443,8 @@ export const productPages = [
     title: "Chef Elisângela e a cozinha do Varanda Ypê",
     intro:
       "A assinatura da cozinha do Varanda Ypê passa por comida brasileira, pratos bem servidos e receitas pensadas para almoço, jantar e mesa de família.",
-    image: "/logo-varanda-icon.png",
-    imageAlt: "Marca do Varanda Ypê, restaurante de comida brasileira em Campinas",
+    image: "/pratos/fraldinha.webp",
+    imageAlt: "Fraldinha assada com chimichurri, prato da cozinha da Chef Elisângela no Varanda Ypê em Campinas",
     menuAnchor: "/menu/",
     orderLabel: "Conhecer cardápio",
     metaTitle: "Chef Elisângela | Varanda Ypê Campinas",
@@ -479,7 +479,7 @@ const discoveryPages = [
     title: "Encontre o Varanda Ypê nos apps e nas buscas",
     intro:
       "Procure por Varanda Ypê - Marmitas, Executivos & Grelhados no iFood e no 99Food. Em mapas e buscas locais, procure também por Varanda Ypê ou Varanda Ype em Campinas.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     imageAlt: "Prato executivo do Varanda Ypê disponível para pedido em Campinas",
     sections: [
       [
@@ -506,7 +506,7 @@ const discoveryPages = [
     eyebrow: "Restaurante no Jardim Aurélia",
     title: "Comida brasileira no Jardim Aurélia, em Campinas",
     intro: "O Varanda Ypê reúne almoço, jantar, porções, espetinhos e bebidas na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, no Jardim Aurélia.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     imageAlt: "Prato executivo do restaurante Varanda Ypê no Jardim Aurélia",
     sections: [
       ["Uma casa para diferentes momentos", "Durante o almoço, a casa serve pratos bem acompanhados e opções para a rotina. À noite, espetinhos, porções e chopp deixam a mesa mais descontraída para famílias e grupos de amigos."],
@@ -524,7 +524,7 @@ const discoveryPages = [
     eyebrow: "Almoço no Jardim Aurélia",
     title: "Pratos para o almoço no Jardim Aurélia",
     intro: "Executivos, grelhados, massas, risotos e opções para a família no almoço do Varanda Ypê, em Campinas.",
-    image: "/pratos/fraldinha.png",
+    image: "/pratos/fraldinha.webp",
     imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",
     sections: [
       ["Almoço bem servido", "O cardápio reúne carnes grelhadas, frango, peixe, massas, risotos e acompanhamentos brasileiros. Consulte os itens e preços atuais antes de vir ou pedir."],
@@ -539,7 +539,7 @@ const discoveryPages = [
     title: "Restaurante com espaço kids reformado no Jardim Aurélia",
     intro:
       "No Varanda Ypê, pais, mães, avós e crianças encontram comida brasileira, conforto e um espaço kids reformado e revisado em 2026 para a família aproveitar com tranquilidade.",
-    image: "/ambiente/espaco-kids-restaurante-varanda-ype-campinas.png",
+    image: "/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp",
     imageAlt:
       "Espaço kids com brinquedão colorido do restaurante familiar Varanda Ypê no Jardim Aurélia em Campinas",
     keywords:
@@ -582,7 +582,7 @@ const discoveryPages = [
     eyebrow: "Boteco no Jardim Aurélia",
     title: "Porções, espetinhos e chopp no Jardim Aurélia",
     intro: "Para jantar, petiscar e dividir a mesa: porções de boteco, espetinhos e bebidas no Varanda Ypê.",
-    image: "/porcoes/calabresa-com-fritas.png",
+    image: "/porcoes/calabresa-com-fritas.webp",
     imageAlt: "Porção de calabresa com fritas do Varanda Ypê",
     sections: [
       ["Porções para compartilhar", "O cardápio inclui fritas, mandioca, calabresa, torresmo, iscas, linguiça e outras opções para dividir. Preços e disponibilidade podem ser consultados no cardápio online."],
@@ -837,7 +837,7 @@ function JobApplicationForm() {
         const data = await response.json().catch(() => null);
         if (response.ok && data?.ok) {
           setStatus("success");
-          trackEvent("careers_form_submit", { location: "vagas" });
+          trackEvent("careers_form_submit", { location: "trabalhe-conosco" });
         } else {
           setStatus("error");
         }
@@ -989,7 +989,7 @@ function JobApplicationForm() {
   );
 }
 
-function CareersPage({ vacancies = false }) {
+function CareersPage() {
   return (
     <main className="satellite-page careers-page">
       <header className="menu-page-header">
@@ -1007,28 +1007,24 @@ function CareersPage({ vacancies = false }) {
           <nav className="breadcrumbs" aria-label="Navegação estrutural">
             <a href="/">Início</a>
             <span>›</span>
-            <span>{vacancies ? "Vagas" : "Trabalhe Conosco"}</span>
+            <span>Trabalhe Conosco</span>
           </nav>
-          <p className="section-label">{vacancies ? "Vagas" : "Trabalhe Conosco"}</p>
+          <p className="section-label">Trabalhe Conosco</p>
           <h1>Venha fazer parte do Varanda Ypê</h1>
           <p>
-            {vacancies
-              ? "Veja abaixo as vagas abertas no momento e candidate-se pelo formulário de triagem."
-              : "Cadastre seu interesse para oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa."}
+            Cadastre seu interesse para oportunidades no restaurante, atendimento, cozinha, salão, delivery e operação da casa. Veja abaixo as vagas abertas no momento.
           </p>
         </div>
       </section>
       <section className="careers-section section-cream">
         <Reveal className="section-inner careers-layout">
           <div className="careers-copy">
-            <p className="section-label">{vacancies ? "Vagas abertas" : "Cadastro de interesse"}</p>
-            <h2>{vacancies ? "Essas são as vagas do momento" : "Preencha seus dados com atenção"}</h2>
+            <p className="section-label">Vagas abertas e cadastro de interesse</p>
+            <h2>Veja as vagas do momento e cadastre-se</h2>
             <p>
-              {vacancies
-                ? "Atualizamos esta lista sempre que uma função abre ou fecha. Clique na vaga disponível para preencher a triagem."
-                : "Usamos este cadastro para conhecer candidatos e organizar contatos quando houver vagas compatíveis com o perfil informado."}
+              Atualizamos esta lista sempre que uma função abre ou fecha. Clique na vaga disponível para preencher a triagem — ou cadastre seu interesse para oportunidades futuras.
             </p>
-            {!vacancies && (
+            {true && (
               <div className="careers-points" aria-label="Áreas de interesse">
                 <span>Salão</span>
                 <span>Cozinha</span>
@@ -1037,8 +1033,8 @@ function CareersPage({ vacancies = false }) {
               </div>
             )}
           </div>
-          {vacancies ? (
-            <div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
+          <>
+<div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
               <div className="vacancy-button vacancy-button-disabled" aria-disabled="true">
                 <strong>Cozinha / Atendimento</strong>
                 <span className="vacancy-button-tag">Sem vagas no momento</span>
@@ -1054,8 +1050,7 @@ function CareersPage({ vacancies = false }) {
                 <strong>Assador de Espetinho</strong>
               </a>
             </div>
-          ) : (
-            <div className="careers-embed">
+<div className="careers-embed">
               <TallyEmbed src={careersFormUrl} title="Trabalhe Conosco — Varanda Ypê" />
               <a
                 className="careers-fallback"
@@ -1067,7 +1062,7 @@ function CareersPage({ vacancies = false }) {
                 Abrir formulário em outra aba
               </a>
             </div>
-          )}
+</>
         </Reveal>
       </section>
     </main>
@@ -1085,7 +1080,7 @@ const deliveryOptions = [
     note: "Canal exclusivo da marmitaria",
     description:
       "Loja só de marmitas no 99Food, com o cardápio da marmitaria Varanda Ypê e entrega no almoço.",
-    image: "/pratos/risoto-cuiabano.png",
+    image: "/pratos/risoto-cuiabano.webp",
     url: ninetyNineFoodMarmitariaUrl,
     tone: "ninetynine",
     cta: "Pedir marmita no 99Food",
@@ -1097,7 +1092,7 @@ const deliveryOptions = [
     store: "Varanda Ypê",
     note: "Marmitas, executivos e grelhados",
     description: "Peça a linha Varanda Ypê pelo cardápio oficial do iFood.",
-    image: "/pratos/chorizo.png",
+    image: "/pratos/chorizo.webp",
     url: ifoodUrl,
     tone: "ifood",
     cta: "Pedir no iFood",
@@ -1108,7 +1103,7 @@ const deliveryOptions = [
     store: "Varanda Ypê",
     note: "Marmitas, executivos e grelhados",
     description: "Encontre o cardápio Varanda Ypê também no 99Food.",
-    image: "/pratos/fraldinha.png",
+    image: "/pratos/fraldinha.webp",
     url: ninetyNineFoodPrimaryUrl,
     tone: "ninetynine",
     cta: "Pedir no 99Food",
@@ -1194,9 +1189,7 @@ function MenuItem({ item, sectionId }) {
         {image ? (
           <Img src={image} alt={item.name} width={180} height={180} />
         ) : (
-          <div className="menu-item-placeholder" aria-hidden="true">
-            <Img src="/logo-icon-96.png" alt="" width={58} height={58} />
-          </div>
+          <div className="menu-item-placeholder" aria-hidden="true" />
         )}
         {item.sundayOnly ? (
           <a
@@ -1552,7 +1545,7 @@ export function CompanyPage() {
           </div>
           <div className="company-plate">
             <Img
-              src="/pratos/fraldinha.png"
+              src="/pratos/fraldinha.webp"
               smSrc="/pratos/fraldinha-sm.png"
               alt="Fraldinha servida no Varanda Ypê"
               width={420}
@@ -1773,6 +1766,16 @@ export function ProductPage({ page }) {
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://varandaype.com/" },
+      { "@type": "ListItem", position: 2, name: "Cardápio", item: "https://varandaype.com/menu/" },
+      { "@type": "ListItem", position: 3, name: page.eyebrow, item: pageUrl },
+    ],
+  };
+
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -1797,6 +1800,7 @@ export function ProductPage({ page }) {
     about: {
       "@type": "FoodEstablishment",
       name: "Varanda Ypê",
+      sameAs: [googleBusinessUrl, ifoodUrl, ninetyNineFoodPrimaryUrl, expressoUrl],
       address: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP",
     },
     ...(page.priceValue
@@ -1830,6 +1834,7 @@ export function ProductPage({ page }) {
       </header>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <section className="satellite-hero product-hero">
         <div className="section-inner satellite-hero-grid">
           <div>
@@ -1907,7 +1912,7 @@ export function HomePage() {
             <a href="/menu/">Cardápio</a>
             <a href="/rotisseria/">Rotisseria</a>
             <a href="/marmitaria/">Marmitaria</a>
-            <a href="/vagas/">Vagas</a>
+            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
             <a href="/delivery/">Delivery</a>
           </nav>
           <button
@@ -2042,7 +2047,7 @@ export function HomePage() {
         <Reveal className="section-inner experience-grid">
           <div className="round-photo">
             <Img
-              src="/pratos/fraldinha.png"
+              src="/pratos/fraldinha.webp"
               smSrc="/pratos/fraldinha-sm.png"
               alt="Fraldinha servida no Varanda Ypê"
               width={600}
@@ -2788,7 +2793,11 @@ export function HorariosPage() {
     ["Delivery · sexta e sábado", "Sexta e sábado", "11h às 14h30 · 18h às 22h30"],
     ["Delivery · domingo", "Domingo", "11h às 15h"],
   ];
-  const schema = { "@context": "https://schema.org", "@type": "WebPage", name: "Horários do Varanda Ypê | Restaurante, marmitaria e delivery", description: "Consulte os horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery.", url: pageUrl, image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png", about: { "@type": "Restaurant", name: "Varanda Ypê", address: { "@type": "PostalAddress", streetAddress: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" } } };
+  const schema = { "@context": "https://schema.org", "@type": "WebPage", name: "Horários do Varanda Ypê | Restaurante, marmitaria e delivery", description: "Consulte os horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery.", url: pageUrl, image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png", about: { "@type": "Restaurant", name: "Varanda Ypê", address: { "@type": "PostalAddress", streetAddress: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "11:00", "closes": "15:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:30" }
+      ] } };
   return <main className="hours-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <header className="menu-page-header"><a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/menu/">Cardápio</a><a className="delivery-header-button" href="/delivery/">Pedir</a></header>
@@ -2875,8 +2884,6 @@ function App({ initialPath } = {}) {
     page = <MenuPage />;
   } else if (route === "/empresa") {
     page = <CompanyPage />;
-  } else if (route === "/vagas") {
-    page = <CareersPage vacancies />;
   } else if (route === "/trabalhe-conosco") {
     page = <CareersPage />;
   } else if (route === "/privacidade") {
@@ -2907,7 +2914,7 @@ function App({ initialPath } = {}) {
     <>
       <MarketingTracker route={route || "/"} />
       {route === "" && <WhatsAppChannelBanner />}
-      {!["/trabalhe-conosco", "/vagas"].includes(route) && <QualityReviewBanner />}
+      {route !== "/trabalhe-conosco" && <QualityReviewBanner />}
       {route === "/natal" && <CookieConsent inline />}
       {page}
       {route !== "/natal" && <CookieConsent />}

@@ -24,8 +24,10 @@ for (const platform of [null, ...platformKeys]) {
   for (const [key, value] of Object.entries({ 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'og:type': 'website', 'twitter:title': meta.title, 'twitter:description': meta.description })) {
     head = head.replace(new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="[^"]*"\\s*/>`), `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}" />`);
   }
-  head = head.replace(/<meta\s+property="og:image"[^>]*>/, '<meta property="og:image" content="https://varandaype.com/pratos/chorizo.webp" />')
-    .replace(/<meta\s+name="twitter:image"[^>]*>/, '<meta name="twitter:image" content="https://varandaype.com/pratos/chorizo.webp" />');
+  head = head.replace(/<meta\s+property="og:image:(?:width|height|alt)"[^>]*>/g, '')
+    .replace(/<meta\s+name="twitter:image:alt"[^>]*>/g, '')
+    .replace(/<meta\s+property="og:image"[^>]*>/, '<meta property="og:image" content="https://varandaype.com/pratos/chorizo.webp" /><meta property="og:image:width" content="600" /><meta property="og:image:height" content="600" /><meta property="og:image:alt" content="Chorizo grelhado com acompanhamentos no Varanda Ypê em Campinas" />')
+    .replace(/<meta\s+name="twitter:image"[^>]*>/, '<meta name="twitter:image" content="https://varandaype.com/pratos/chorizo.webp" /><meta name="twitter:image:alt" content="Chorizo grelhado com acompanhamentos no Varanda Ypê em Campinas" />');
   const defaultIntent = intents.default;
   head += `<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-600-900.woff2" crossorigin /><link rel="preload" as="image" href="${defaultIntent.hero}" fetchpriority="high" /><link rel="stylesheet" href="/marketing-assets/landing.css" /><script type="module" src="/marketing-assets/client.js"></script>`;
   const html = `${head}</head><body>${marketingMarkup(platform)}</body></html>`;

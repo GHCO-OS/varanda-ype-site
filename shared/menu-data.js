@@ -2,14 +2,14 @@
 // its JSON-LD (buildMenuSchema in src/App.jsx) and the unified search index (shared/search.js).
 
 export const menuItemImages = {
-  "Fraldinha Assada": "/pratos/fraldinha.png",
-  "Risoto Cuiabano": "/pratos/risoto-cuiabano.png",
-  "Talharim 4Q": "/pratos/talharim.png",
-  "Calabresa com fritas": "/porcoes/calabresa-com-fritas.png",
-  "Fritas clássica": "/porcoes/fritas-500g.png",
-  "Isca de mignon": "/porcoes/isca-cordao-mignon.png",
-  "Jantinha Expressa": "/pratos/jantinha-2-espetos-varanda-ype-campinas.jpg",
-  "Costela Cuiabar": "/pratos/costela-cuiabar-varanda-ype-campinas.jpg",
+  "Fraldinha Assada": "/pratos/fraldinha.webp",
+  "Risoto Cuiabano": "/pratos/risoto-cuiabano.webp",
+  "Talharim 4Q": "/pratos/talharim.webp",
+  "Calabresa com fritas": "/porcoes/calabresa-com-fritas.webp",
+  "Fritas clássica": "/porcoes/fritas-500g.webp",
+  "Isca de mignon": "/porcoes/isca-cordao-mignon.webp",
+  "Jantinha Expressa": "/pratos/jantinha-2-espetos-varanda-ype-campinas.webp",
+  "Costela Cuiabar": "/pratos/costela-cuiabar-varanda-ype-campinas.webp",
 };
 export const fullMenuSections = [
   {
