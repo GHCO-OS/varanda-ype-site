@@ -28,6 +28,11 @@ for (const operation of ['hub', ...Object.keys(operations)]) {
   for (const [key, value] of Object.entries({ description: meta.description, 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'og:type': 'website', 'twitter:title': meta.title, 'twitter:description': meta.description })) {
     head = head.replace(new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="[^"]*"\\s*/>`), `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}" />`);
   }
+  head = head
+    .replace(/<meta\s+property="og:image:(?:width|height|alt)"[^>]*>/g, "")
+    .replace(/<meta\s+name="twitter:image:alt"[^>]*>/g, "")
+    .replace(/<meta\s+property="og:image"[^>]*>/, `<meta property="og:image" content="${meta.image}" /><meta property="og:image:width" content="${meta.imageWidth}" /><meta property="og:image:height" content="${meta.imageHeight}" /><meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}" />`)
+    .replace(/<meta\s+name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${meta.image}" /><meta name="twitter:image:alt" content="${escapeHtml(meta.imageAlt)}" />`);
   const html = `${head}<style>${routerCss}</style><script type="module" src="/delivery-assets/client.js"></script></head><body>${deliveryMarkup(operation)}</body></html>`;
   const dir = operation === 'hub' ? 'dist/delivery' : path.join('dist/delivery', operation);
   await fs.mkdir(dir, { recursive: true });

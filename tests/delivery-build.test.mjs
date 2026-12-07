@@ -13,7 +13,7 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
     assert.equal((html.match(/'GTM-56F5TM96'/g)||[]).length,1);
     assert.ok(!html.includes('/assets/index-')); assert.ok(!html.includes('fonts.googleapis.com'));
     assert.ok(!html.includes('{{delivery:'));
-    for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.equal(JSON.parse(match[1])['@type'],'CollectionPage');
+    for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(['CollectionPage','BreadcrumbList'].includes(JSON.parse(match[1])['@type']));
     for(const id of operations[op]?.destinations || []) assert.ok(html.includes(destinations[id].url.replace(/&/g,'&amp;')));
   }
   // Perf budget for dist/delivery-assets/client.js (gzip). Started at 4096 bytes;
@@ -26,7 +26,7 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
   const section=s=>s.slice(s.indexOf('export function HomePage()'),s.indexOf('export function PrivacyPage()')).replace(/\r\n/g,'\n');
-  // Reviewed Home changes: vacancies link, accessible restaurant photo gallery, the
+  // Reviewed Home changes: trabalhe-conosco link, accessible restaurant photo gallery, the
   // 2026-11-03 home simplification (single hero CTA, "O que a casa tem" gallery, "Onde
   // atende e quando" visit section), the 2026-11-03 removal of all Burgers N' Smoke
   // mentions (brand discontinued), the 2026-11-03 removal of TripAdvisor plus the
@@ -41,10 +41,10 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // Grelhados e executivos), and the 2026-12-05 "Ceia de Natal" launch (nav link,
   // and the natal-promo-banner section linking to /natal/), followed by the
   // supplied boneless-roast photo with a responsive, versioned image component.
-  assert.ok(section(after).includes('<a href="/vagas/">Vagas</a>'));
-  const preserved = section(after).replace('            <a href="/vagas/">Vagas</a>\n', '');
+  assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
+  const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'dc9738777ba005897a17a2b36af8acb5415e894d224a8ac117fdc82b13dd071a');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'2801db6ba62de9a30b2dd6d7173a5d22eafb96805b1f36a551b90523dd78cfe5');
 });

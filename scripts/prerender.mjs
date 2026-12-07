@@ -17,6 +17,8 @@ const pages = [
     description:
       "Restaurante Varanda Ypê no Jardim Aurélia, Campinas. Reserve sua mesa para almoço, jantar e encontros em família. Espaço kids, delivery e marmitaria.",
     canonical: "https://varandaype.com/",
+    image: "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
+    imageAlt: "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas",
     preload: {
       srcset: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.webp 420w, /pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp 600w",
       sizes: "(max-width: 640px) 420px, 600px",
@@ -29,6 +31,8 @@ const pages = [
     description:
       "Cardápio do Varanda Ypê em Campinas com marmitas, pratos executivos, grelhados, espetinhos, porções, bebidas e opções kids.",
     canonical: "https://varandaype.com/menu/",
+    image: "https://varandaype.com/pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp",
+    imageAlt: "Prato família com costela e picanha do Varanda Ypê em Campinas",
   },
   {
     route: "/empresa",
@@ -37,6 +41,8 @@ const pages = [
     description:
       "Pedidos para empresas no Varanda Ypê em Campinas: almoço para equipes, reuniões, volume sob consulta, pratos executivos, porções e chopp.",
     canonical: "https://varandaype.com/empresa/",
+    image: "https://varandaype.com/pratos/fraldinha.webp",
+    imageAlt: "Fraldinha servida no Varanda Ypê em Campinas",
     preload: {
       srcset: "/pratos/fraldinha-sm.webp 420w, /pratos/fraldinha.webp 600w",
       sizes: "(max-width: 640px) 420px, 600px",
@@ -57,6 +63,8 @@ const pages = [
     description:
       "Encontre Varanda Ypê - Marmitas, Executivos & Grelhados no iFood e 99Food. Delivery em Campinas, Jardim Aurélia, cardápio e pedidos online.",
     canonical: "https://varandaype.com/delivery-varanda-ype-campinas/",
+    image: "https://varandaype.com/pratos/chorizo.webp",
+    imageAlt: "Prato executivo do Varanda Ypê disponível para pedido em Campinas",
     preload: { href: "/pratos/chorizo.webp" },
     image: "https://varandaype.com/pratos/chorizo.webp",
   },
@@ -65,6 +73,8 @@ const pages = [
     title: "Restaurante no Jardim Aurélia, Campinas | Varanda Ypê",
     description: "Restaurante no Jardim Aurélia, em Campinas, com comida brasileira, almoço, jantar, porções, espetinhos, espaço kids e delivery.",
     canonical: "https://varandaype.com/restaurante-jardim-aurelia/",
+    image: "https://varandaype.com/pratos/chorizo.webp",
+    imageAlt: "Prato executivo do restaurante Varanda Ypê no Jardim Aurélia",
     preload: { href: "/pratos/chorizo.webp" },
   },
   {
@@ -72,6 +82,8 @@ const pages = [
     title: "Almoço no Jardim Aurélia, Campinas | Varanda Ypê",
     description: "Almoço no Jardim Aurélia com grelhados, massas, risotos, pratos para a família, marmitaria e atendimento para empresas.",
     canonical: "https://varandaype.com/almoco-jardim-aurelia/",
+    image: "https://varandaype.com/pratos/fraldinha.webp",
+    imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",
     preload: { href: "/pratos/fraldinha.webp" },
     image: "https://varandaype.com/pratos/fraldinha.webp",
   },
@@ -80,6 +92,8 @@ const pages = [
     title: "Restaurante com espaço kids reformado em Campinas | Varanda Ypê",
     description: "Restaurante com espaço kids no Jardim Aurélia, em Campinas. Brinquedão reformado em 2026, comida brasileira, pratos kids, almoço, jantar e ambiente familiar.",
     canonical: "https://varandaype.com/restaurante-com-espaco-kids-campinas/",
+    image: "https://varandaype.com/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp",
+    imageAlt: "Espaço kids com brinquedão colorido do restaurante familiar Varanda Ypê no Jardim Aurélia em Campinas",
     preload: { href: "/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp" },
     image: "https://varandaype.com/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp",
   },
@@ -88,8 +102,9 @@ const pages = [
     title: "Porções e chopp no Jardim Aurélia | Varanda Ypê",
     description: "Porções, espetinhos, chopp e bebidas no Jardim Aurélia, em Campinas. Consulte o cardápio e venha jantar no Varanda Ypê.",
     canonical: "https://varandaype.com/porcoes-chopp-jardim-aurelia/",
+    image: "https://varandaype.com/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.webp",
+    imageAlt: "Chopp e porções no bar do Varanda Ypê em Campinas",
     preload: { href: "/porcoes/calabresa-com-fritas.webp" },
-    image: "https://varandaype.com/porcoes/calabresa-com-fritas.webp",
   },
   {
     route: "/rotisseria",
@@ -98,6 +113,8 @@ const pages = [
     description:
       "Rotisseria &amp; Assados do Varanda Ypê: cupim, costela, lombo recheado, frango assado e acompanhamentos por peso. Domingos, das 11h às 15h, delivery e retirada em Campinas.",
     canonical: "https://varandaype.com/rotisseria/",
+    image: "https://varandaype.com/rotisseria/rotisseria-assados-varanda-ype.jpg",
+    imageAlt: "Frango assado da Rotisseria & Assados do Varanda Ypê",
     preload: { href: "/rotisseria/frango-assado-hd.webp" },
     image: "https://varandaype.com/rotisseria/rotisseria-assados-varanda-ype.jpg",
   },
@@ -108,6 +125,8 @@ const pages = [
     description: "Happy Hour do Varanda Ypê no Jardim Aurélia, Campinas: quarta e quinta, das 18h às 21h, com Amstel, drinques e espetinhos.",
     canonical: "https://varandaype.com/happy-hour/",
     image: "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png",
+    imageAlt: "Happy Hour do Varanda Ypê às quartas e quintas, das 18h às 21h, com bebidas e espetinhos",
+    image: "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png",
     preload: { href: "/promos/happy-hour-qua-qui-varanda-ype.webp" },
   },
   {
@@ -117,16 +136,19 @@ const pages = [
     description: "Horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery no Jardim Aurélia.",
     canonical: "https://varandaype.com/horarios/",
     image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
+    imageAlt: "Arte com os horários semanais do Varanda Ypê",
+    image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
   },
   {
     route: "/natal",
     file: path.join("natal", "index.html"),
-    title: "Ceia de Natal 2026 | Varanda Ypê",
+    title: "Ceia de Natal 2026 em Campinas | Varanda Ypê",
     description:
-      "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas. Encomendas até 21 de dezembro, retirada no dia 24.",
+      "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, aves, suínos e sobremesas. Encomendas até 21 de dezembro.",
     canonical: "https://varandaype.com/natal/",
     preload: { srcset: natalCostelaPhoto.srcSet, sizes: natalCostelaPhoto.sizes },
-    image: `https://varandaype.com${natalCostelaPhoto.src}`,
+    image: "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp",
+    imageAlt: "Costela sem osso assada, referência do cardápio de Natal do Varanda Ypê",
   },
   {
     route: "/marmitaria",
@@ -135,6 +157,8 @@ const pages = [
     description:
       "Conheça as opções da marmitaria Varanda Ypê em Campinas: cupim, parmegiana, feijoada, carnes de panela e muito mais. Cardápio do dia pelo WhatsApp.",
     canonical: "https://varandaype.com/marmitaria/",
+    image: "https://varandaype.com/pratos/risoto-cuiabano.webp",
+    imageAlt: "Risoto cuiabano servido no Varanda Ypê em Campinas",
     preload: { href: "/marmitaria/cupim.webp" },
   },
   {
@@ -144,6 +168,8 @@ const pages = [
     description:
       "Como o Varanda Ypê trata os dados de quem visita o site e fala com a casa: navegação, formulários, ferramentas de terceiros, cookies e direitos previstos na LGPD.",
     canonical: "https://varandaype.com/privacidade/",
+    image: "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
+    imageAlt: "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas",
   },
   {
     route: "/cookies",
@@ -151,13 +177,8 @@ const pages = [
     title: "Política de Cookies | Varanda Ypê",
     description: "Como o Varanda Ypê usa cookies necessários, de análise, publicidade e personalização, com escolhas claras de consentimento.",
     canonical: "https://varandaype.com/cookies/",
-  },
-  {
-    route: "/vagas",
-    file: path.join("vagas", "index.html"),
-    title: "Vagas e Trabalhe Conosco em Campinas | Varanda Ypê",
-    description: "Cadastre seu interesse nas oportunidades do Varanda Ypê em Campinas: cozinha, salão, atendimento e delivery. Envie seus dados pelo formulário de vagas.",
-    canonical: "https://varandaype.com/vagas/",
+    image: "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
+    imageAlt: "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas",
   },
   {
     route: "/trabalhe-conosco",
@@ -166,10 +187,37 @@ const pages = [
     description:
       "Cadastre seu interesse para oportunidades no Varanda Ypê em Campinas: salão, cozinha, atendimento, delivery e operação do restaurante.",
     canonical: "https://varandaype.com/trabalhe-conosco/",
+    image: "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
+    imageAlt: "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas",
   },
 ];
 
 const SITE = "https://varandaype.com";
+const OG_DEFAULT_IMAGE = "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp";
+const OG_DEFAULT_ALT = "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas";
+// Real dimensions of the OG images (measured from the files). Never declare
+// 1200x630 for a photo that is not 1200x630 — scrapers ignore wrong values.
+const OG_IMAGE_DIMS = {
+  "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp": [1280, 960],
+  "https://varandaype.com/pratos/chorizo.webp": [600, 600],
+  "https://varandaype.com/pratos/chorizo.jpg": [600, 600],
+  "https://varandaype.com/pratos/fraldinha.webp": [600, 600],
+  "https://varandaype.com/pratos/risoto-cuiabano.webp": [600, 600],
+  "https://varandaype.com/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp": [1400, 1050],
+  "https://varandaype.com/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.webp": [1280, 960],
+  "https://varandaype.com/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.webp": [1280, 960],
+  "https://varandaype.com/pratos/jantinha-2-espetos-varanda-ype-campinas.webp": [960, 1280],
+  "https://varandaype.com/pratos/jantinha-2-espetos-varanda-ype-campinas.jpg": [960, 1280],
+  "https://varandaype.com/pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp": [960, 1280],
+  "https://varandaype.com/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg": [960, 1280],
+  "https://varandaype.com/pratos/frango-risoto-varanda-ype-campinas.webp": [1024, 1280],
+  "https://varandaype.com/pratos/frango-risoto-varanda-ype-campinas.jpg": [1024, 1280],
+  "https://varandaype.com/rotisseria/rotisseria-assados-varanda-ype.jpg": [1200, 630],
+  "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png": [941, 1672],
+  "https://varandaype.com/horarios/horarios-varanda-ype-semana.png": [1080, 1920],
+  "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp": [1200, 800],
+  "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.png": [1200, 800],
+};
 
 function absImage(src) {
   if (!src) return null;
@@ -187,6 +235,7 @@ function pageForProduct(product) {
     description: product.metaDescription || product.intro,
     canonical: `https://varandaype.com/${product.slug}/`,
     image: absImage(product.image),
+    imageAlt: product.imageAlt,
     preload: webp ? { href: webp } : null,
   };
 }
@@ -225,17 +274,29 @@ function applyHead(html, page) {
       `<meta property="og:url" content="${page.canonical}" />`,
     );
 
-  if (page.image) {
-    out = out
-      .replace(
-        /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/s,
-        `<meta property="og:image" content="${page.image}" />`,
-      )
-      .replace(
-        /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/s,
-        `<meta name="twitter:image" content="${page.image}" />`,
-      );
-  }
+  // Every page gets a complete, single-line OG image block: scrapers that
+  // parse the raw HTML (and the earlier multiline <meta> tags) missed the
+  // image on several pages. Width/height are the file's real dimensions.
+  const ogImage = page.image || OG_DEFAULT_IMAGE;
+  const ogImageAlt = page.imageAlt || OG_DEFAULT_ALT;
+  const ogImageDims = OG_IMAGE_DIMS[ogImage];
+  const ogImageTags =
+    `<meta property="og:image" content="${ogImage}" />` +
+    (ogImageDims
+      ? `\n    <meta property="og:image:width" content="${ogImageDims[0]}" />\n    <meta property="og:image:height" content="${ogImageDims[1]}" />`
+      : "") +
+    `\n    <meta property="og:image:alt" content="${ogImageAlt}" />`;
+  out = out
+    .replace(/<meta\s+property="og:image:(?:width|height|alt)"[^>]*\/>/g, "")
+    .replace(/<meta\s+name="twitter:image:alt"[^>]*\/>/g, "")
+    .replace(
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/s,
+      ogImageTags,
+    )
+    .replace(
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/s,
+      `<meta name="twitter:image" content="${ogImage}" />\n    <meta name="twitter:image:alt" content="${ogImageAlt}" />`,
+    );
 
   if (page.preload) {
     out = out.replace("</head>", `  ${preloadTag(page.preload)}\n  </head>`);

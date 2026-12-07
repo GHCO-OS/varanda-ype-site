@@ -1,14 +1,41 @@
 import { destinations, operations, deliveryPath } from '../../shared/delivery.js';
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const deliveryMeta = {
+  hub: {
+    title: 'Delivery Varanda Ypê Campinas | iFood, 99Food e pedido direto',
+    description: 'Delivery do Varanda Ypê no Jardim Aurélia, em Campinas: marmitas, executivos e grelhados no iFood, 99Food ou pedido direto.',
+    image: 'https://varandaype.com/pratos/chorizo.webp',
+    imageAlt: 'Chorizo grelhado com acompanhamentos no Varanda Ypê em Campinas',
+    imageWidth: 600,
+    imageHeight: 600,
+  },
+  restaurante: {
+    title: 'Restaurante Varanda Ypê | Delivery em Campinas',
+    description: 'Peça do restaurante Varanda Ypê em Campinas: executivos, grelhados e porções no iFood, 99Food ou pedido direto.',
+    image: 'https://varandaype.com/pratos/chorizo.webp',
+    imageAlt: 'Chorizo grelhado com acompanhamentos no Varanda Ypê em Campinas',
+    imageWidth: 600,
+    imageHeight: 600,
+  },
+  marmitas: {
+    title: 'Marmitas em Campinas | Varanda Ypê | Delivery',
+    description: 'Marmitas e marmitex de comida caseira em Campinas. Marmitaria todos os dias, das 11h às 14h30, no Jardim Aurélia.',
+    image: 'https://varandaype.com/pratos/risoto-cuiabano.webp',
+    imageAlt: 'Risoto cuiabano servido no Varanda Ypê em Campinas',
+    imageWidth: 600,
+    imageHeight: 600,
+  },
+};
 export function deliveryMetadata(operation = 'hub') {
-  const item = operations[operation];
-  return { title: item ? `${item.name} | Delivery` : 'Delivery | Varanda Ypê', description: item ? `${item.headline} ${item.description}` : 'Escolha Restaurante ou Marmitaria e peça pelos canais oficiais.', canonical: `https://varandaype.com${deliveryPath(operation)}` };
+  const meta = deliveryMeta[operation] || deliveryMeta.hub;
+  return { ...meta, canonical: `https://varandaype.com${deliveryPath(operation)}` };
 }
 export function deliveryMarkup(operation = 'hub') {
   const item = operations[operation];
   if (!item && operation !== 'hub') throw new Error('Unknown operation');
   const meta = deliveryMetadata(operation);
-  const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, url: meta.canonical, description: meta.description, inLanguage: 'pt-BR' };
+  const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, url: meta.canonical, description: meta.description, image: meta.image, inLanguage: 'pt-BR' };
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: 'https://varandaype.com/' }, { '@type': 'ListItem', position: 2, name: 'Delivery', item: 'https://varandaype.com/delivery/' }, ...(item ? [{ '@type': 'ListItem', position: 3, name: item.name, item: meta.canonical }] : [])] };
   return `<main class="router-shell" data-delivery-operation="${operation}">
     <a class="router-back" href="${item ? '/delivery/' : '/'}">← ${item ? 'Outras operações' : 'Voltar ao site'}</a>
     <header><p class="router-brand">${escapeHtml(item?.name || 'Varanda Ypê · Delivery')}</p><h1>${escapeHtml(item?.headline || 'O que você vai pedir hoje?')}</h1><p>${escapeHtml(item?.description || 'Escolha a operação para ver os canais de pedido.')}</p></header>
@@ -33,5 +60,6 @@ export function deliveryMarkup(operation = 'hub') {
     </dialog>
     <pre data-debug hidden></pre>
     <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>
   </main>`;
 }

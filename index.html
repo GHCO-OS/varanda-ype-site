@@ -3,26 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Restaurante Varanda Ypê no Jardim Aurélia, Campinas. Reserve sua mesa para almoço, jantar e encontros em família. Espaço kids, delivery e marmitaria."
-    />
+    <meta name="description" content="Restaurante Varanda Ypê no Jardim Aurélia, Campinas. Reserve sua mesa para almoço, jantar e encontros em família. Espaço kids, delivery e marmitaria." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="theme-color" content="#ea1d2c" />
+    <meta name="theme-color" content="#0e351b" />
     <link rel="canonical" href="https://varandaype.com/" />
     <meta property="og:type" content="restaurant.restaurant" />
     <meta property="og:site_name" content="Varanda Ypê" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Varanda Ypê | Restaurante no Jardim Aurélia, Campinas" />
-    <meta
-      property="og:description"
-      content="Comida brasileira, ambiente familiar e espaço kids no Jardim Aurélia. Reserve sua mesa ou consulte delivery e marmitaria."
-    />
+    <meta property="og:description" content="Restaurante Varanda Ypê no Jardim Aurélia, Campinas. Reserve sua mesa para almoço, jantar e encontros em família. Espaço kids, delivery e marmitaria." />
     <meta property="og:url" content="https://varandaype.com/" />
-    <meta
-      property="og:image"
-      content="https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp"
-    />
+    <meta property="og:image" content="https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="960" />
+    <meta property="og:image:alt" content="Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas" />
     <link rel="icon" type="image/png" href="/logo-icon-96.png" />
     <link rel="apple-touch-icon" href="/logo-icon-96.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -30,6 +24,7 @@
     <meta name="twitter:title" content="Varanda Ypê | Restaurante no Jardim Aurélia" />
     <meta name="twitter:description" content="Comida brasileira, ambiente familiar, espaço kids, reservas, delivery e marmitaria em Campinas." />
     <meta name="twitter:image" content="https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp" />
+    <meta name="twitter:image:alt" content="Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -66,7 +61,6 @@
         "url": "https://varandaype.com/",
         "description": "Restaurante de comida brasileira no Jardim Aurélia, em Campinas, para almoço, jantar e encontros em família, com espaço kids, reservas, delivery e marmitaria.",
         "image": [
-          "https://varandaype.com/logo-icon-96.png",
           "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
           "https://varandaype.com/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.webp",
           "https://varandaype.com/ambiente/restaurante-familiar-circulacao-ar-varanda-ype-campinas.webp"
@@ -117,26 +111,26 @@
           "https://open.spotify.com/user/31xybucv7sgbpfapyybyzu7s3ozu",
           "https://whatsapp.com/channel/0029VbAcHLXFSAsxCt6lly0a",
           "https://share.google/pxyfGTy3KNNdToPxk",
-          "{{delivery:ifood_restaurante}}",
-          "{{delivery:food99_restaurante}}",
-          "{{delivery:food99_marmitas}}",
-          "{{delivery:expresso_varanda}}"
+          "https://www.ifood.com.br/delivery/link-cardapio/sitemercado/2ba9a14c-3df9-4725-8b6b-1294c2c1b156",
+          "https://oia.99app.com/dlp9/C94oJv?area=BR",
+          "https://oia.99app.com/dlp9/ceXoR0?area=BR",
+          "https://pedido.brendi.com.br/varandaype/"
         ],
         "potentialAction": [
           {
             "@type": "OrderAction",
             "name": "Pedir Varanda Ypê - Marmitas, Executivos & Grelhados no iFood",
-            "target": "{{delivery:ifood_restaurante}}"
+            "target": "https://www.ifood.com.br/delivery/link-cardapio/sitemercado/2ba9a14c-3df9-4725-8b6b-1294c2c1b156"
           },
           {
             "@type": "OrderAction",
             "name": "Pedir Varanda Ypê - Marmitas, Executivos & Grelhados no 99Food",
-            "target": "{{delivery:food99_restaurante}}"
+            "target": "https://oia.99app.com/dlp9/C94oJv?area=BR"
           },
           {
             "@type": "OrderAction",
             "name": "Pedir direto no Expresso Varanda Ypê",
-            "target": "{{delivery:expresso_varanda}}"
+            "target": "https://pedido.brendi.com.br/varandaype/"
           },
           {
             "@type": "ReserveAction",
@@ -174,6 +168,18 @@
               "opens": "11:00",
               "closes": "14:30"
             }
+          },
+          {
+            "@type": "FoodEstablishment",
+            "name": "Delivery Varanda Ypê",
+            "openingHoursSpecification": [
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "11:00", "closes": "14:00" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "14:30" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "18:00", "closes": "22:00" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "14:30" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "18:00", "closes": "22:30" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:00" }
+            ]
           }
         ]
       }

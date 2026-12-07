@@ -64,7 +64,7 @@ try {
   for (const pathname of await sitemap(main, '/sitemap.xml')) await checkPage(main, pathname);
   for (const pathname of await sitemap(news, '/news/sitemap-0.xml')) await checkPage(news, pathname);
 
-  for (const pathname of ['/', '/menu/', '/natal/', '/vagas/', '/marmitaria/']) {
+  for (const pathname of ['/', '/menu/', '/natal/', '/trabalhe-conosco/', '/marmitaria/']) {
     let release;
     const held = new Promise(resolve => { release = resolve; });
     await page.route('**/assets/index-*.js', async route => { await held; await route.continue(); });
