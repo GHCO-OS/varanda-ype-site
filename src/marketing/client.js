@@ -3,6 +3,7 @@ import { assignExperiment } from './experiment.js';
 import { readConsent, saveConsent } from './consent.js';
 import { mountConsentBanner } from './consent-banner.js';
 import { createMarketingTracking } from './tracking.js';
+import { initMetaPixel, trackMetaViewContent } from '../../shared/meta-pixel.js';
 
 function observeOnce(win, selector, callback) {
   const elements = [...win.document.querySelectorAll(selector)];
@@ -33,6 +34,11 @@ export function initMarketingLanding(win = window) {
   }
 
   tracker.emit('page_view');
+  // Meta Pixel: as páginas /pedir/ são HTML estático (sem main.jsx/App),
+  // então o pixel é inicializado aqui. ViewContent alimenta as audiências
+  // de site; o PageView já foi disparado pelo init do pixel.
+  initMetaPixel(win);
+  trackMetaViewContent(win.location.pathname, win);
   tracker.emit('landing_view');
   if (state.is_returning) tracker.emit('return_visit');
   if (platform) tracker.emit('platform_view');

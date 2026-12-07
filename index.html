@@ -225,6 +225,18 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-56F5TM96');</script>
     <!-- End Google Tag Manager -->
+    <!-- Meta Pixel — Garcia & Co 2026 (1385099743118536). Só o loader oficial
+         aqui, sem init: a inicialização (init + PageView) acontece em
+         shared/meta-pixel.js, somente após consentimento de publicidade
+         (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies). Se o GTM
+         passar a carregar o pixel, a guarda em shared/meta-pixel.js detecta
+         o ID já inicializado e não re-inicializa (sem PageView duplicado).
+         O <noscript> abaixo é o comportamento padrão da Meta para
+         visitantes sem JavaScript. -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1385099743118536&ev=PageView&noscript=1" /></noscript>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->

@@ -1,0 +1,313 @@
+// Meta Pixel — Garcia & Co 2026 (dataset "Garcia & Co 2026").
+//
+// O site institucional não disparava nada para a Meta: o pixel só vivia no
+// Brendi (pedido.brendi.com.br). Este módulo instala o MESMO pixel aqui, para
+// as audiências de site (Visitantes/Menu/Natal/Delivery 30d) começarem a
+// popular. Não crie outro pixel e não gere token CAPI: o Brendi já tem CAPI.
+//
+// Como funciona:
+// - O loader oficial (stub fbq) vive no <head> de index.html, SEM init —
+//   a inicialização acontece aqui, somente após consentimento de
+//   publicidade (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies).
+// - Se o GTM passar a carregar o pixel depois, a guarda abaixo detecta que
+//   o ID já foi inicializado e não re-inicializa (sem PageView duplicado).
+// - Cliques em WhatsApp (Lead) e em canais de pedido (InitiateCheckout) são
+//   capturados por UM listener delegado no documento — cobre também âncoras
+//   sem onClick e links criados dinamicamente (ex.: WhatsApp da marmitaria).
+//   Não espalhe chamadas fbq pelo código; use onWhatsAppClick/onOrderClick.
+// - Purchase NÃO é disparado aqui: a compra acontece no Brendi/iFood/99,
+//   fora do site.
+//
+// Node-safe: tudo que toca window/document é guardado, para os testes
+// (node:test) e o prerender (renderToString) não quebrarem.
+
+export const META_PIXEL_ID = '1385099743118536';
+export const META_PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
+export const META_PIXEL_NO_SCRIPT_URL =
+  `https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`;
+
+const DEDUPE_WINDOW_MS = 1500;
+
+const INTENT_LABELS = {
+  reserva: 'Reserva de mesa',
+  pedido: 'Pedido',
+  natal: 'Ceia de Natal',
+  empresa: 'Pedido para empresa',
+  rotisseria: 'Rotisseria',
+  marmitas: 'Marmitas',
+  'happy-hour': 'Happy hour',
+  delivery: 'Delivery',
+  contato: 'Contato',
+};
+
+const ORDER_PROVIDERS = [
+  { match: 'brendi', provider: 'Brendi', channel: 'brendi' },
+  { match: 'ifood', provider: 'iFood', channel: 'ifood' },
+  { match: '99app', provider: '99Food', channel: '99food' },
+];
+
+function getWin(win) {
+  if (win) return win;
+  if (typeof window !== 'undefined') return window;
+  return null;
+}
+
+function readStorage(win, key) {
+  try {
+    return win?.localStorage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Verdadeiro somente quando o visitante aceitou publicidade (LGPD). */
+export function hasAdvertisingConsent(win) {
+  const w = getWin(win);
+  if (!w) return false;
+  try {
+    const stored = JSON.parse(readStorage(w, 'vy_consent_v2'));
+    if (stored && stored.version === 2) return stored.advertising === true;
+  } catch {
+    /* Cai para o legado abaixo. */
+  }
+  return readStorage(w, 'vy_consent') === 'granted';
+}
+
+/** Categoria Meta (content_category) a partir da rota. */
+export function routeCategory(route) {
+  const clean = String(route || '/').replace(/\/$/, '') || '/';
+  const segment = clean.split('/').filter(Boolean)[0] || '';
+  const known = {
+    '': 'home',
+    menu: 'menu',
+    delivery: 'delivery',
+    pedir: 'delivery',
+    natal: 'natal',
+    marmitaria: 'marmitaria',
+    rotisseria: 'rotisseria',
+    'happy-hour': 'happy-hour',
+    horarios: 'horarios',
+    empresa: 'empresa',
+    'trabalhe-conosco': 'empresa',
+    'chef-elisangela': 'chef-elisangela',
+    privacidade: 'site',
+    cookies: 'site',
+  };
+  if (segment in known) return known[segment];
+  // Páginas de produto/descoberta (pratos-executivos-campinas, etc.) são
+  // variações do cardápio; rotas internas de delivery caem no 1º segmento.
+  return clean.split('/').filter(Boolean).length === 1 ? 'menu' : segment;
+}
+
+/** Intenção do clique no WhatsApp, a partir do href, do texto e da rota. */
+export function inferWhatsAppIntent(href, label, route) {
+  const text = `${href || ''} ${label || ''}`.toLowerCase();
+  try {
+    const params = new URL(href || '', 'https://varandaype.com').searchParams.get('text');
+    if (params) return inferWhatsAppIntent(decodeURIComponent(params), '', route);
+  } catch {
+    /* href relativo ou inválido: segue com o texto cru. */
+  }
+  if (/reserv/.test(text)) return 'reserva';
+  if (/empresa/.test(text)) return 'empresa';
+  if (/natal|ceia/.test(text)) return 'natal';
+  if (/marmita/.test(text)) return 'marmitas';
+  if (/rotisseria|frango assado/.test(text)) return 'rotisseria';
+  if (/happy/.test(text)) return 'happy-hour';
+  if (/pedido|pedir|card[aá]pio/.test(text)) return 'pedido';
+  const segment = String(route || '').split('/').filter(Boolean)[0] || '';
+  if (segment === 'natal') return 'natal';
+  if (segment === 'rotisseria') return 'rotisseria';
+  if (segment === 'empresa') return 'empresa';
+  if (segment === 'marmitaria') return 'marmitas';
+  if (segment === 'delivery' || segment === 'menu' || segment === 'pedir') return 'pedido';
+  return 'contato';
+}
+
+/** Canal de pedido a partir da URL de destino; null quando não é pedido. */
+export function inferOrderProvider(href) {
+  if (!href) return null;
+  const lower = String(href).toLowerCase();
+  const found = ORDER_PROVIDERS.find(({ match }) => lower.includes(match));
+  return found ? { provider: found.provider, channel: found.channel } : null;
+}
+
+function pixelAlreadyInitialized(win) {
+  if (win.__vyMetaPixelId === META_PIXEL_ID) return true;
+  try {
+    const state = typeof win.fbq?.getState === 'function' ? win.fbq.getState() : null;
+    const pixels = state?.pixels || state?.pixelIds || [];
+    if (Array.isArray(pixels) && pixels.some((p) => (p?.id ?? p) === META_PIXEL_ID)) return true;
+  } catch {
+    /* getState indisponível nesta versão do fbq: segue com a flag local. */
+  }
+  return false;
+}
+
+function ensureFbqStub(win) {
+  if (typeof win.fbq === 'function') return;
+  // Loader oficial da Meta, sem init: a inicialização é feita em
+  // initMetaPixel, após o consentimento de publicidade.
+  const fbqLoader = (f, b, e, v, n, t, s) => {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = true;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  };
+  try {
+    fbqLoader(win, win.document, 'script', META_PIXEL_SCRIPT_URL);
+  } catch {
+    /* Sem documento (prerender/teste): o stub não pode ser criado. */
+  }
+}
+
+function loadPixelScript(win) {
+  try {
+    const doc = win.document;
+    if (!doc || typeof doc.querySelector !== 'function') return;
+    if (doc.querySelector('script[src*="fbevents.js"]')) return;
+    const script = doc.createElement('script');
+    script.async = true;
+    script.src = META_PIXEL_SCRIPT_URL;
+    doc.head.appendChild(script);
+  } catch {
+    /* O stub do loader já injeta o script; falhar aqui não bloqueia nada. */
+  }
+}
+
+function recentlyTracked(win, key) {
+  const now = Date.now();
+  win.__vyMetaPixelRecent = win.__vyMetaPixelRecent || {};
+  const last = win.__vyMetaPixelRecent[key] || 0;
+  if (now - last < DEDUPE_WINDOW_MS) return true;
+  win.__vyMetaPixelRecent[key] = now;
+  return false;
+}
+
+function track(win, eventName, params) {
+  if (!win || win.__vyMetaPixelId !== META_PIXEL_ID) return false;
+  if (typeof win.fbq !== 'function') return false;
+  try {
+    win.fbq('track', eventName, params);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Lead de WhatsApp. Deduplicado por 1,5 s (onClick + listener delegado). */
+export function onWhatsAppClick(intent, location, win) {
+  const w = getWin(win);
+  if (!w) return false;
+  const normalized = INTENT_LABELS[intent] ? intent : 'contato';
+  if (recentlyTracked(w, `Lead:${normalized}:${location || ''}`)) return false;
+  return track(w, 'Lead', {
+    content_name: `WhatsApp — ${INTENT_LABELS[normalized]}`,
+    content_category: 'whatsapp',
+    value: 0,
+    currency: 'BRL',
+  });
+}
+
+/** Início de pedido num canal externo (Brendi/iFood/99Food). Não atrasa a navegação. */
+export function onOrderClick(provider, location, win) {
+  const w = getWin(win);
+  if (!w) return false;
+  const name = String(provider || 'delivery').slice(0, 64);
+  if (recentlyTracked(w, `InitiateCheckout:${name}:${location || ''}`)) return false;
+  return track(w, 'InitiateCheckout', {
+    content_name: name,
+    content_category: 'delivery',
+    value: 0,
+    currency: 'BRL',
+  });
+}
+
+/** ViewContent da rota atual (SPA). Deduplicado por rota consecutiva. */
+export function trackMetaViewContent(route, win) {
+  const w = getWin(win);
+  if (!w) return false;
+  const path = String(route || w.location?.pathname || '/');
+  if (w.__vyMetaLastViewContent === path) return false;
+  w.__vyMetaLastViewContent = path;
+  return track(w, 'ViewContent', {
+    content_name: path,
+    content_category: routeCategory(path),
+  });
+}
+
+function bindClickListeners(win) {
+  if (!win.document || win.__vyMetaPixelListenersBound) return;
+  win.__vyMetaPixelListenersBound = true;
+  win.document.addEventListener('click', (event) => {
+    const target = event?.target;
+    const anchor = typeof target?.closest === 'function' ? target.closest('a[href]') : null;
+    if (!anchor) return;
+    const href = anchor.getAttribute('href') || '';
+    const route = win.location?.pathname || '/';
+    if (href.includes('wa.me')) {
+      const intent = inferWhatsAppIntent(href, anchor.textContent || '', route);
+      onWhatsAppClick(intent, anchor.dataset?.position || route, win);
+      return;
+    }
+    const order = inferOrderProvider(href);
+    if (order) onOrderClick(order.provider, anchor.dataset?.position || route, win);
+  });
+}
+
+function bindConsentListeners(win) {
+  if (win.__vyMetaPixelConsentBound) return;
+  win.__vyMetaPixelConsentBound = true;
+  const onConsent = (event) => {
+    const detail = event?.detail;
+    const granted = detail ? detail.advertising === true : hasAdvertisingConsent(win);
+    if (granted) initMetaPixel(win);
+  };
+  // saveConsent() dispara 'vy:consent'; o banner do App.jsx dispara
+  // 'vy:consent-changed'. Os dois chegam aqui.
+  win.addEventListener('vy:consent', onConsent);
+  win.addEventListener('vy:consent-changed', onConsent);
+}
+
+/**
+ * Inicializa o pixel quando há consentimento de publicidade.
+ * Retorna 'initialized' | 'already-initialized' | 'awaiting-consent' |
+ * 'unavailable' (sem window/document: prerender, testes, SSR).
+ */
+export function initMetaPixel(win) {
+  const w = getWin(win);
+  if (!w || !w.document) return 'unavailable';
+  if (pixelAlreadyInitialized(w)) {
+    w.__vyMetaPixelId = META_PIXEL_ID;
+    bindClickListeners(w);
+    trackMetaViewContent(w.location?.pathname || '/', w);
+    return 'already-initialized';
+  }
+  if (!hasAdvertisingConsent(w)) {
+    bindConsentListeners(w);
+    return 'awaiting-consent';
+  }
+  ensureFbqStub(w);
+  loadPixelScript(w);
+  try {
+    w.fbq('init', META_PIXEL_ID);
+    w.fbq('track', 'PageView');
+  } catch {
+    return 'unavailable';
+  }
+  w.__vyMetaPixelId = META_PIXEL_ID;
+  bindClickListeners(w);
+  bindConsentListeners(w);
+  trackMetaViewContent(w.location?.pathname || '/', w);
+  return 'initialized';
+}

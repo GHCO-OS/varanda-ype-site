@@ -6,6 +6,7 @@ const DeliveryRouter = React.lazy(() => import('./delivery/DeliveryRouter.jsx'))
 const MarketingRouter = React.lazy(() => import('./marketing/MarketingRouter.jsx'));
 import { destinations } from '../shared/delivery.js';
 import { hasConsentChoice, saveConsent } from './marketing/consent.js';
+import { initMetaPixel, trackMetaViewContent } from '../shared/meta-pixel.js';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
@@ -204,6 +205,10 @@ function MarketingTracker({ route }) {
       path: route || "/",
       title: typeof document === "undefined" ? "Varanda Ypê" : document.title,
     });
+    // Meta Pixel: ViewContent a cada rota da SPA. O PageView inicial já foi
+    // disparado pelo init do pixel; trackMetaViewContent deduplica a rota
+    // consecutiva, então o load inicial não conta duas vezes.
+    trackMetaViewContent(route || "/");
   }, [route]);
 
   return null;
@@ -2865,6 +2870,10 @@ export function HappyHourPage() {
 }
 
 function App({ initialPath } = {}) {
+  // Meta Pixel: garante a inicialização também quando o App hidrata uma
+  // rota que retorna antes do MarketingTracker (/delivery, /pedir). Em
+  // prerender (sem window) initMetaPixel() é no-op.
+  if (typeof window !== "undefined") initMetaPixel();
   const currentPath =
     initialPath || (typeof window === "undefined" ? "/" : window.location.pathname);
   const route = currentPath.replace(/\/$/, "");

@@ -1,4 +1,5 @@
 import { createDeliveryTracking } from './tracking.js';
+import { initMetaPixel, trackMetaViewContent } from '../../shared/meta-pixel.js';
 import { getDirectOrderMessage, isDirectOrderAvailable } from '../../shared/delivery-hours.js';
 import { mountConsentBanner } from '../marketing/consent-banner.js';
 
@@ -113,6 +114,11 @@ export function initDelivery(win = window) {
   };
   refreshLinks();
   tracker.emit('page_view', { path: win.location.pathname, title: win.document.title });
+  // Meta Pixel: as páginas /delivery/ são HTML estático (sem main.jsx/App),
+  // então o pixel é inicializado aqui. ViewContent alimenta as audiências
+  // de Delivery (30d); o PageView já foi disparado pelo init do pixel.
+  initMetaPixel(win);
+  trackMetaViewContent(win.location.pathname, win);
   tracker.emit('delivery_hub_view');
   root.querySelectorAll('[data-destination]').forEach((link, index) => {
     link.addEventListener('click', () => { tracker.click(link.dataset.destination, index === 0 ? 'primary' : 'secondary'); });
@@ -132,6 +138,9 @@ export function initDelivery(win = window) {
       win.document.cookie = `vy_consent_state=a${Number(allowed)}d${Number(allowed)}p${Number(allowed)}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
     } catch { /* Links remain functional. */ }
     win.gtag?.('consent', 'update', { analytics_storage: value, ad_storage: value, ad_user_data: value, ad_personalization: value });
+    // Avisa o Meta Pixel (shared/meta-pixel.js escuta 'vy:consent'): sem
+    // isso, aceitar por este painel não inicializaria o pixel.
+    win.dispatchEvent(new CustomEvent('vy:consent', { detail: saved }));
     tracker.setConsent({ analytics: allowed, ads: allowed });
     tracker.emit(value === 'granted' ? 'consent_accept' : 'consent_reject');
     tracker.state();
