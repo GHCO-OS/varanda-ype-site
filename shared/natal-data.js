@@ -1,6 +1,14 @@
 // Christmas menu ("Ceia de Natal 2026") catalogue: source of truth for
 // NatalPage's sections, its JSON-LD, and the home highlight banner.
 
+export const natalCostelaPhoto = {
+  slug: "costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo",
+  src: "/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.png",
+  srcSet: "/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo-480.webp 480w, /natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo-840.webp 840w, /natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp 1200w",
+  sizes: "(max-width: 640px) 300px, 420px",
+  alt: "Costela sem osso assada, referência do cardápio de Natal do Varanda Ypê",
+};
+
 export const natalWhatsappUrl =
   "https://wa.me/551931991971?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido%20da%20Ceia%20de%20Natal.";
 
@@ -34,15 +42,13 @@ export const natalCeias = [
   },
 ];
 
-export const natalCeiaAddon = { name: "Refrigerante PET 2 L adicional", price: "19,90" };
-
 // Weight-priced items: prices correspond to ["250 g", "500 g", "1 kg"].
 export const natalAssadosBovinos = [
   {
-    name: "Costela bovina no bafo",
+    name: "Costela sem osso assada",
     desc: "Costela bovina sem osso, assada lentamente no bafo até alcançar uma textura macia e suculenta. Temperada à moda da casa.",
     prices: ["37,50", "75,00", "149,90"],
-    image: "costela-bovina-no-bafo-varanda-ype-natal-2026",
+    image: natalCostelaPhoto.slug,
   },
   {
     name: "Cupim assado no bafo",
@@ -112,37 +118,37 @@ export const natalAvesSuinosPorPeca = [
 
 // All guarnições sold in 500 g packages.
 export const natalGuarnicoesQuentes = [
-  { name: "Arroz à grega", price: "28,90", desc: "Soltinho, com seleta de legumes.", image: "arroz-a-grega-varanda-ype-natal-2026" },
-  { name: "Arroz carreteiro", price: "44,90", desc: "Carne-seca e cheiro-verde, no tempero da casa.", image: "arroz-carreteiro-varanda-ype-natal-2026" },
-  { name: "Arroz biro-biro", price: "34,90", desc: "Ovo mexido, bacon e batata palha.", image: "arroz-biro-biro-varanda-ype-natal-2026", illustrative: true },
-  { name: "Feijão tropeiro", price: "39,90", desc: "Fradinho, bacon, calabresa, farofa, couve e torresmo.", image: "feijao-tropeiro-varanda-ype-natal-2026" },
+  { name: "Arroz à grega", price: "28,90", desc: "Soltinho, com seleta de legumes.", image: "arroz-a-grega-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Arroz carreteiro", price: "44,90", desc: "Carne-seca e cheiro-verde, no tempero da casa.", image: "arroz-carreteiro-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Arroz biro-biro", price: "34,90", desc: "Arroz com ovo mexido, bacon e batata palha.", image: "arroz-biro-biro-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Feijão tropeiro", price: "39,90", desc: "Fradinho, bacon, calabresa, farofa, couve e torresmo.", image: "feijao-tropeiro-varanda-ype-natal-2026-sem-fundo" },
 ];
 
 export const natalGuarnicoesFrias = [
-  { name: "Maionese tradicional", price: "34,90", desc: "Cremosa e delicadamente temperada.", image: "maionese-tradicional-varanda-ype-natal-2026" },
-  { name: "Maionese com frango", price: "43,90", desc: "Farta e saborosa, para servir gelada.", image: "maionese-com-frango-varanda-ype-natal-2026" },
-  { name: "Salpicão de frango", price: "49,90", desc: "Cremoso e temperado com equilíbrio.", image: "salpicao-de-frango-varanda-ype-natal-2026" },
-  { name: "Salada de grão-de-bico", price: "39,90", desc: "Bem temperada, servida fria.", image: "salada-grao-de-bico-varanda-ype-natal-2026" },
-  { name: "Antepasto de berinjela", price: "39,90", desc: "No tempero da casa, para abrir a ceia.", image: "antepasto-de-berinjela-varanda-ype-natal-2026" },
+  { name: "Maionese tradicional", price: "34,90", desc: "Cremosa e delicadamente temperada.", image: "maionese-tradicional-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Maionese com frango", price: "43,90", desc: "Farta e saborosa, para servir gelada.", image: "maionese-com-frango-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Salpicão de frango", price: "49,90", desc: "Cremoso e temperado com equilíbrio.", image: "salpicao-de-frango-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Salada de grão-de-bico", price: "39,90", desc: "Bem temperada, servida fria.", image: "salada-grao-de-bico-varanda-ype-natal-2026-sem-fundo" },
+  { name: "Antepasto de berinjela", price: "39,90", desc: "No tempero da casa, para abrir a ceia.", image: "antepasto-de-berinjela-varanda-ype-natal-2026-sem-fundo" },
 ];
 
-// Encomenda antecipada: massas vendidas por porção/peso, risotos por porção.
+// Massas: 500 g. Risotos: 400 g de risoto + 150 g de carne ou peixe.
 export const natalMassasRisotos = [
-  { name: "Risoto Milanês com salmão", price: "69,90", unit: "/ porção", desc: "Arroz cremoso com temperos da casa, salmão grelhado e alcaparras.", image: "risoto-milanes-salmao-varanda-ype-natal-2026" },
-  { name: "Risoto Funghi com mignon", price: "64,90", unit: "/ porção", desc: "Risoto cremoso com cogumelos, tiras de filé-mignon e um toque de molho madeira.", image: "risoto-funghi-mignon-varanda-ype-natal-2026" },
-  { name: "Risoto de costela", price: "59,90", unit: "/ porção", desc: "Arroz cremoso com ervas frescas e costela bovina desossada, assada lentamente no bafo.", image: "risoto-de-costela-varanda-ype-natal-2026" },
-  { name: "Nhoque Ripiene com mignon", price: "59,90", unit: "/ porção", desc: "Recheado com muçarela e orégano, com molho branco e suculentas iscas de filé-mignon.", image: "nhoque-ripiene-mignon-varanda-ype-natal-2026" },
-  { name: "Talharim quatro queijos com mignon", price: "64,90", unit: "/ porção", desc: "Talharim em molho de quatro queijos, com filé-mignon grelhado.", image: "talharim-quatro-queijos-mignon-varanda-ype-natal-2026" },
+  { name: "Risoto Milanês com salmão", price: "69,90", unit: "/ porção de 550 g", desc: "Arroz cremoso com temperos da casa, salmão grelhado e alcaparras. Porção com 400 g de risoto e 150 g de salmão.", image: "risoto-milanes-salmao-varanda-ype-natal-2026" },
+  { name: "Risoto Funghi com mignon", price: "64,90", unit: "/ porção de 550 g", desc: "Risoto funghi cremoso, acompanha filé-mignon em 3 medalhões sem bacon. Porção com 400 g de risoto e 150 g de mignon. Os champignons decorativos da imagem não acompanham o prato.", image: "risoto-funghi-mignon-original-varanda-ype-natal-2026" },
+  { name: "Risoto de costela", price: "59,90", unit: "/ porção de 550 g", desc: "Arroz cremoso com ervas frescas e costela bovina desossada, assada lentamente no bafo. Porção com 400 g de risoto e 150 g de costela.", image: "risoto-de-costela-varanda-ype-natal-2026" },
+  { name: "Nhoque Ripiene com mignon", price: "59,90", unit: "/ 500 g", desc: "Recheado com muçarela e orégano, com molho branco e suculentas iscas de filé-mignon. Porção de 500 g.", image: "nhoque-ripiene-mignon-varanda-ype-natal-2026-sem-fundo-v2" },
+  { name: "Talharim quatro queijos com mignon", price: "64,90", unit: "/ 500 g", desc: "Talharim em molho de quatro queijos, com filé-mignon grelhado. Porção de 500 g.", image: "talharim-quatro-queijos-mignon-varanda-ype-natal-2026" },
   { name: "Canelone de carne à bolonhesa", price: "49,90", unit: "/ 500 g", desc: "Massa recheada com carne, molho à bolonhesa e queijo gratinado.", image: "canelone-a-bolonhesa-varanda-ype-natal-2026" },
-  { name: "Panqueca de carne", price: "29,90", unit: "/ 3 un.", desc: "Três panquecas recheadas com carne, molho de tomate e queijo.", image: "panqueca-de-carne-varanda-ype-natal-2026" },
+  { name: "Panqueca de carne", price: "29,90", unit: "/ 500 g", desc: "Três panquecas recheadas com carne, molho de tomate e queijo. Porção de 500 g.", image: "panqueca-de-carne-varanda-ype-natal-2026" },
   { name: "Lasanha à bolonhesa", price: "49,90", unit: "/ 500 g", desc: "Camadas de massa, molho à bolonhesa e queijo, gratinadas até dourar.", image: "lasanha-a-bolonhesa-varanda-ype-natal-2026" },
 ];
 
 export const natalSobremesas = [
-  { name: "Torta de morango", price: "69,90", unit: "/ torta", desc: "Para compartilhar, com apresentação delicada e sabor de sobremesa de festa.", image: "torta-de-morango-varanda-ype-natal-2026" },
-  { name: "Torta de limão", price: "69,90", unit: "/ torta", desc: "Refrescante, com equilíbrio entre doçura e acidez. Uma escolha leve e deliciosa para finalizar a ceia.", image: "torta-de-limao-varanda-ype-natal-2026" },
-  { name: "Torta de maracujá", price: "69,90", unit: "/ torta", desc: "De sabor tropical, com equilíbrio entre doçura e acidez. Uma sobremesa especial para compartilhar no Natal.", image: "torta-de-maracuja-varanda-ype-natal-2026" },
-  { name: "Pudim de leite condensado", price: "79,90", unit: "/ peça", desc: "Tamanho médio. Pudim tradicional, com textura cremosa e calda caramelizada. Um clássico para compartilhar.", image: "pudim-de-leite-condensado-varanda-ype-natal-2026" },
+  { name: "Torta de morango", price: "69,90", unit: "/ torta inteira", desc: "Para compartilhar, com apresentação delicada e sabor de sobremesa de festa. Peso médio de 1,2 kg por torta.", image: "torta-de-morango-varanda-ype-natal-2026" },
+  { name: "Torta de limão", price: "69,90", unit: "/ torta inteira", desc: "Refrescante, com equilíbrio entre doçura e acidez. Uma escolha leve e deliciosa para finalizar a ceia. Peso médio de 1,2 kg por torta.", image: "torta-de-limao-varanda-ype-natal-2026" },
+  { name: "Torta de maracujá", price: "69,90", unit: "/ torta inteira", desc: "De sabor tropical, com equilíbrio entre doçura e acidez. Uma sobremesa especial para compartilhar no Natal. Peso médio de 1,2 kg por torta.", image: "torta-de-maracuja-varanda-ype-natal-2026" },
+  { name: "Pudim de leite condensado", price: "79,90", unit: "/ pudim inteiro", desc: "Pudim tradicional, com textura cremosa e calda caramelizada. Vendido inteiro, com peso médio de 1,2 kg por peça.", image: "pudim-de-leite-condensado-varanda-ype-natal-2026" },
 ];
 
 export const natalFaqs = [

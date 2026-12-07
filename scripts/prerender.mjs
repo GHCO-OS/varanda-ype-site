@@ -3,6 +3,7 @@ import path from "node:path";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
+import { natalCostelaPhoto } from "../shared/natal-data.js";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -17,7 +18,7 @@ const pages = [
       "Restaurante Varanda Ypê no Jardim Aurélia, Campinas. Reserve sua mesa para almoço, jantar e encontros em família. Espaço kids, delivery e marmitaria.",
     canonical: "https://varandaype.com/",
     preload: {
-      srcset: "/pratos/chorizo-sm.webp 420w, /pratos/chorizo.webp 600w",
+      srcset: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.webp 420w, /pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp 600w",
       sizes: "(max-width: 640px) 420px, 600px",
     },
   },
@@ -106,8 +107,8 @@ const pages = [
     title: "Happy Hour em Campinas | Quarta e quinta no Varanda Ypê",
     description: "Happy Hour do Varanda Ypê no Jardim Aurélia, Campinas: quarta e quinta, das 18h às 21h, com Amstel, drinques e espetinhos.",
     canonical: "https://varandaype.com/happy-hour/",
-    image: "https://varandaype.com/promos/happy-hour-varanda-ype.png",
-    preload: { href: "/promos/happy-hour-varanda-ype.png" },
+    image: "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png",
+    preload: { href: "/promos/happy-hour-qua-qui-varanda-ype.webp" },
   },
   {
     route: "/horarios",
@@ -116,7 +117,6 @@ const pages = [
     description: "Horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery no Jardim Aurélia.",
     canonical: "https://varandaype.com/horarios/",
     image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
-    preload: { href: "/horarios/horarios-varanda-ype-semana.png" },
   },
   {
     route: "/natal",
@@ -125,8 +125,8 @@ const pages = [
     description:
       "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas. Encomendas até 21 de dezembro, retirada no dia 24.",
     canonical: "https://varandaype.com/natal/",
-    preload: { href: "/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.webp" },
-    image: "https://varandaype.com/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png",
+    preload: { srcset: natalCostelaPhoto.srcSet, sizes: natalCostelaPhoto.sizes },
+    image: `https://varandaype.com${natalCostelaPhoto.src}`,
   },
   {
     route: "/marmitaria",

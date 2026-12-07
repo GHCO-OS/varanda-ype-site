@@ -10,7 +10,7 @@ const app = (
   </React.StrictMode>
 );
 
-if (root.hasChildNodes() && window.location.pathname === "/") {
+if (root.hasChildNodes()) {
   hydrateRoot(root, app);
 } else {
   createRoot(root).render(app);

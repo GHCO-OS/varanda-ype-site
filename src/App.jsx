@@ -11,7 +11,7 @@ import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseri
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
 import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
 import {
-  natalWhatsappUrl, natalWhatsappCatalogUrl, natalOrderInfo, natalCeias, natalCeiaAddon,
+  natalWhatsappUrl, natalWhatsappCatalogUrl, natalOrderInfo, natalCeias, natalCostelaPhoto,
   natalAssadosBovinos, natalChorizo, natalAvesSuinos, natalAvesSuinosPorPeca,
   natalGuarnicoesQuentes, natalGuarnicoesFrias, natalMassasRisotos, natalSobremesas, natalFaqs,
 } from '../shared/natal-data.js';
@@ -41,6 +41,23 @@ function Img({ src, alt, width, height, className, priority = false, smSrc }) {
         width={width}
         height={height}
         className={className}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        {...(priority ? { fetchPriority: "high" } : {})}
+      />
+    </picture>
+  );
+}
+
+function NatalCostelaImage({ priority = false, sizes = natalCostelaPhoto.sizes }) {
+  return (
+    <picture>
+      <source type="image/webp" srcSet={natalCostelaPhoto.srcSet} sizes={sizes} />
+      <img
+        src={natalCostelaPhoto.src}
+        alt={natalCostelaPhoto.alt}
+        width={1200}
+        height={800}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         {...(priority ? { fetchPriority: "high" } : {})}
@@ -134,7 +151,7 @@ function FloatingWhatsapp({ route }) {
 // Bare accept/reject — no explanatory copy or granular picker. The full
 // Política de Cookies (/cookies/) and Privacidade (/privacidade/) pages carry
 // the explanation; this banner just needs to not be in the way.
-function CookieConsent() {
+function CookieConsent({ inline = false }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -153,7 +170,7 @@ function CookieConsent() {
   }
 
   return (
-    <div className={visible ? "cookie-consent" : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
+    <div className={visible ? `cookie-consent${inline ? " cookie-consent-inline" : ""}` : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
       {!visible ? <button type="button" onClick={() => setVisible(true)}>Controle de dados</button> : <>
       <p>Permitir análise e publicidade para melhorar sua experiência?</p>
       <div className="cookie-consent-actions">
@@ -1981,12 +1998,7 @@ export function HomePage() {
 
       <section className="natal-promo-banner" aria-labelledby="natal-promo-title">
         <div className="section-inner natal-promo-grid">
-          <Img
-            src="/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png"
-            alt="Costela bovina assada no bafo, destaque da Ceia de Natal do Varanda Ypê"
-            width={320}
-            height={267}
-          />
+          <NatalCostelaImage sizes="(max-width: 640px) 220px, 260px" />
           <div>
             <p className="section-label">Encomendas abertas até 21 de dezembro</p>
             <h2 id="natal-promo-title">A Ceia de Natal 2026 já está no cardápio</h2>
@@ -2426,11 +2438,18 @@ export function RotisseriaPage() {
   );
 }
 
+function NatalImageNotice() {
+  return <small className="natal-image-note">Imagem ilustrativa, considere a descrição do item.</small>;
+}
+
 function NatalWeightCard({ name, desc, image, prices }) {
   return (
     <article className="natal-item-card">
-      <Img src={`/natal/${image}.png`} alt={name} width={320} height={252} />
+      {image === natalCostelaPhoto.slug
+        ? <NatalCostelaImage sizes="180px" />
+        : <Img src={`/natal/${image}.png`} alt={name} width={320} height={252} />}
       <h3>{name}</h3>
+      <NatalImageNotice />
       <p>{desc}</p>
       <div className="natal-item-weights">
         {["250 g", "500 g", "1 kg"].map((label, index) => (
@@ -2449,21 +2468,22 @@ function NatalSingleCard({ name, desc, image, price, unit }) {
     <article className="natal-item-card natal-item-card-single">
       <Img src={`/natal/${image}.png`} alt={name} width={320} height={252} />
       <h3>{name}</h3>
+      <NatalImageNotice />
       <p>{desc}</p>
       <p className="natal-item-price">R$ {price} <span>{unit}</span></p>
     </article>
   );
 }
 
-function NatalGuarnicaoCard({ name, desc, image, price, illustrative }) {
+function NatalGuarnicaoCard({ name, desc, image, price }) {
   return (
     <article className="natal-guarnicao-card">
       <Img src={`/natal/${image}.png`} alt={name} width={180} height={142} />
       <div>
         <h4>{name}</h4>
+        <NatalImageNotice />
         <p>{desc}</p>
         <strong>R$ {price} <span>/ 500 g</span></strong>
-        {illustrative && <small>Foto ilustrativa. Vale a descrição do prato.</small>}
       </div>
     </article>
   );
@@ -2471,7 +2491,7 @@ function NatalGuarnicaoCard({ name, desc, image, price, illustrative }) {
 
 export function NatalPage() {
   const pageUrl = "https://varandaype.com/natal/";
-  const shareImageUrl = "https://varandaype.com/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png";
+  const shareImageUrl = `https://varandaype.com${natalCostelaPhoto.src}`;
   const priceToNumber = (value) => value.replace(",", ".");
   const weightMenuItems = (items) =>
     items.flatMap((item) =>
@@ -2484,7 +2504,8 @@ export function NatalPage() {
   const singleMenuItems = (items) =>
     items.map((item) => ({
       "@type": "MenuItem",
-      name: item.name,
+      name: `${item.name} ${item.unit || "/ 500 g"}`,
+      description: item.desc,
       offers: { "@type": "Offer", price: priceToNumber(item.price), priceCurrency: "BRL" },
     }));
   const menuSchema = {
@@ -2599,7 +2620,7 @@ export function NatalPage() {
               <a className="button button-secondary" href="#ceias">Ver cardápio</a>
             </div>
           </div>
-          <Img src="/natal/costela-bovina-no-bafo-varanda-ype-natal-2026.png" alt="Costela bovina assada no bafo, destaque da Ceia de Natal do Varanda Ypê" width={640} height={535} priority />
+          <NatalCostelaImage priority />
         </div>
       </section>
       <nav className="natal-jump rotisseria-jump" aria-label="Nesta página">
@@ -2618,12 +2639,12 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">Tudo pronto, é só servir</p>
           <h2 id="ceias-title">As ceias</h2>
-          <p className="natal-steps-note">Imagens ilustrativas, apenas para referência. Vale a descrição de cada item.</p>
           <p className="rotisseria-lead">Escolha a carne principal: costela desossada ou cupim. Sobremesas são opcionais e vendidas separadamente.</p>
           <div className="natal-ceias-grid">
             {natalCeias.map((ceia) => (
               <article className="natal-ceia-card" key={ceia.name}>
                 <h3>{ceia.name}</h3>
+                <NatalImageNotice />
                 <p className="natal-ceia-serves">{ceia.serves}</p>
                 <p>{ceia.desc}</p>
                 <div className="natal-ceia-options">
@@ -2638,7 +2659,6 @@ export function NatalPage() {
               </article>
             ))}
           </div>
-          <p className="rotisseria-note">{natalCeiaAddon.name}: <strong>R$ {natalCeiaAddon.price}</strong>. Nossas ceias já acompanham refrigerante; para complementar sua mesa, você também pode adicionar outras bebidas.</p>
         </div>
       </section>
 
@@ -2646,7 +2666,7 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">Para o centro da mesa</p>
           <h2 id="assados-bovinos-title">Assados bovinos</h2>
-          <p className="rotisseria-lead">Vendidos por peso pronto.</p>
+          <p className="rotisseria-lead">Costela, cupim e maminha vendidos por peso pronto. Chorizo vendido por peça de 500 g antes do preparo.</p>
           <div className="natal-item-grid">
             {natalAssadosBovinos.map((item) => <NatalWeightCard key={item.name} {...item} />)}
             <NatalSingleCard {...natalChorizo} />
@@ -2658,7 +2678,7 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">Para variar a mesa</p>
           <h2 id="aves-suinos-title">Aves e suínos</h2>
-          <p className="rotisseria-lead">Vendidos por peso pronto, com frango inteiro e linguiça fina por peça.</p>
+          <p className="rotisseria-lead">Medalhão, panceta, lombo e linguiça cuiabana vendidos por peso pronto. Frango inteiro por peça e linguiça fina por pacote de 500 g antes do preparo.</p>
           <div className="natal-item-grid">
             {natalAvesSuinos.map((item) => <NatalWeightCard key={item.name} {...item} />)}
             {natalAvesSuinosPorPeca.map((item) => <NatalSingleCard key={item.name} {...item} />)}
@@ -2686,6 +2706,7 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">Sob encomenda antecipada</p>
           <h2 id="massas-risotos-title">Massas &amp; risotos</h2>
+          <p className="rotisseria-lead">Massas em porções de 500 g. Risotos com 400 g de risoto mais 150 g de carne ou peixe, totalizando 550 g.</p>
           <div className="natal-item-grid">
             {natalMassasRisotos.map((item) => <NatalSingleCard key={item.name} {...item} />)}
           </div>
@@ -2696,7 +2717,7 @@ export function NatalPage() {
         <div className="section-inner">
           <p className="section-label">O final feliz</p>
           <h2 id="sobremesas-title">Sobremesas</h2>
-          <p className="rotisseria-lead">Selecionadas para completar a ceia. Entregues na embalagem de origem.</p>
+          <p className="rotisseria-lead">Tortas e pudim vendidos inteiros, com peso médio de 1,2 kg por unidade. Entregues na embalagem de origem.</p>
           <div className="natal-item-grid">
             {natalSobremesas.map((item) => <NatalSingleCard key={item.name} {...item} />)}
           </div>
@@ -2778,7 +2799,7 @@ export function HorariosPage() {
 
 export function HappyHourPage() {
   const pageUrl = "https://varandaype.com/happy-hour/";
-  const shareImage = "https://varandaype.com/promos/happy-hour-varanda-ype.png";
+  const shareImage = "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png";
   const faq = [
     ["Quando acontece o Happy Hour do Varanda Ypê?", "Toda quarta e quinta-feira, das 18h às 21h."],
     ["Quais são as bebidas em destaque?", "Amstel 600 ml e drinques como Caipirinha de limão, Double Gin e Tequila Tropical, conforme a oferta vigente."],
@@ -2813,7 +2834,7 @@ export function HappyHourPage() {
           <p className="happy-intro">Drinks, cerveja gelada e espetinhos para começar a noite no Jardim Aurélia, em Campinas.</p>
           <div className="happy-actions"><a className="button button-primary" href="/menu/#espetinhos">Ver cardápio</a><a className="button button-secondary" href={reserveWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "happy_hour", cta_position: "hero" })}>Reservar pelo WhatsApp</a></div>
         </div>
-        <div className="happy-hour-art-wrap"><Img src="/promos/happy-hour-varanda-ype.png" alt="Happy Hour do Varanda Ypê com bebidas e espetinhos" width={1080} height={1920} priority /></div>
+        <div className="happy-hour-art-wrap"><Img src="/promos/happy-hour-qua-qui-varanda-ype.png" alt="Happy Hour do Varanda Ypê às quartas e quintas, das 18h às 21h, com bebidas e espetinhos" width={941} height={1672} priority /></div>
       </section>
       <section className="happy-offers" aria-labelledby="happy-offers-title">
         <div className="section-inner"><p className="section-label">Ofertas da casa</p><h2 id="happy-offers-title">Brindes para dividir</h2>
@@ -2887,8 +2908,9 @@ function App({ initialPath } = {}) {
       <MarketingTracker route={route || "/"} />
       {route === "" && <WhatsAppChannelBanner />}
       {!["/trabalhe-conosco", "/vagas"].includes(route) && <QualityReviewBanner />}
+      {route === "/natal" && <CookieConsent inline />}
       {page}
-      <CookieConsent />
+      {route !== "/natal" && <CookieConsent />}
       <FloatingWhatsapp route={route} />
       <MobileActionBar route={route} />
     </>
