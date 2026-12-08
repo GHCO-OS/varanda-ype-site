@@ -6,6 +6,7 @@ const DeliveryRouter = React.lazy(() => import('./delivery/DeliveryRouter.jsx'))
 const MarketingRouter = React.lazy(() => import('./marketing/MarketingRouter.jsx'));
 import { destinations } from '../shared/delivery.js';
 import { hasConsentChoice, saveConsent } from './marketing/consent.js';
+import { sendConsentDecision, sendPageviewAggregate } from '../shared/stats.js';
 import { initMetaPixel, trackMetaViewContent } from '../shared/meta-pixel.js';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
@@ -149,11 +150,18 @@ function FloatingWhatsapp({ route }) {
 }
 
 // Consent Mode: the index.html inline script denies optional storage by default.
-// Bare accept/reject — no explanatory copy or granular picker. The full
-// Política de Cookies (/cookies/) and Privacidade (/privacidade/) pages carry
-// the explanation; this banner just needs to not be in the way.
+// Banner em português simples, fonte grande (público 40+) e sem dark pattern:
+// "Aceitar tudo" e "Só o necessário" têm o mesmo tamanho, peso e destaque —
+// a escolha é do visitante, não do design. "Personalizar" abre as três
+// categorias (análise, publicidade, personalização) para escolha separada.
+// A decisão é contada de forma agregada e anônima (shared/stats.js) para
+// medir a taxa de aceite sem identificar quem recusou; o evento
+// consent_accept do dataLayer só existe quando há aceite, e o
+// consent_reject é descartado pelo GTM quando a análise está negada.
 function CookieConsent({ inline = false }) {
   const [visible, setVisible] = useState(false);
+  const [customizing, setCustomizing] = useState(false);
+  const [prefs, setPrefs] = useState({ analytics: true, advertising: true, personalization: false });
 
   useEffect(() => {
     if (!hasConsentChoice(window)) setVisible(true);
@@ -166,22 +174,46 @@ function CookieConsent({ inline = false }) {
       consent_advertising: saved.advertising,
       consent_personalization: saved.personalization,
     });
+    sendConsentDecision(saved, window);
     window.dispatchEvent(new CustomEvent('vy:consent-changed', { detail: saved }));
     setVisible(false);
+  }
+
+  function togglePref(key) {
+    setPrefs((current) => ({ ...current, [key]: !current[key] }));
   }
 
   return (
     <div className={visible ? `cookie-consent${inline ? " cookie-consent-inline" : ""}` : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
       {!visible ? <button type="button" onClick={() => setVisible(true)}>Controle de dados</button> : <>
-      <p>Permitir análise e publicidade para melhorar sua experiência?</p>
-      <div className="cookie-consent-actions">
-        <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
-          Rejeitar
-        </button>
-        <button type="button" className="cookie-accept" onClick={() => decide({ analytics: true, advertising: true, personalization: true })}>
-          Aceitar
-        </button>
-      </div>
+      <p className="cookie-consent-title">Seus dados, sua escolha</p>
+      <p className="cookie-consent-text">Usamos cookies para lembrar o que você escolheu, entender quantas pessoas visitam o site e mostrar nossos anúncios no Instagram e no Facebook. Nada disso acontece sem a sua permissão.</p>
+      {customizing ? <>
+        <div className="cookie-consent-custom">
+          <label><input type="checkbox" checked={prefs.analytics} onChange={() => togglePref("analytics")} /> Análise — entender quantas pessoas visitam o site</label>
+          <label><input type="checkbox" checked={prefs.advertising} onChange={() => togglePref("advertising")} /> Publicidade — mostrar nossos anúncios no Instagram e no Facebook</label>
+          <label><input type="checkbox" checked={prefs.personalization} onChange={() => togglePref("personalization")} /> Personalização — lembrar suas preferências no site</label>
+        </div>
+        <div className="cookie-consent-actions">
+          <button type="button" className="cookie-reject" onClick={() => setCustomizing(false)}>
+            Voltar
+          </button>
+          <button type="button" className="cookie-accept" onClick={() => decide(prefs)}>
+            Salvar minha escolha
+          </button>
+        </div>
+      </> : <>
+        <div className="cookie-consent-actions">
+          <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
+            Só o necessário
+          </button>
+          <button type="button" className="cookie-accept" onClick={() => decide({ analytics: true, advertising: true, personalization: true })}>
+            Aceitar tudo
+          </button>
+        </div>
+        <button type="button" className="cookie-consent-customize" onClick={() => setCustomizing(true)}>Personalizar minha escolha</button>
+      </>}
+      <a className="cookie-consent-link" href="/cookies/">Política de Cookies</a>
       </>}
     </div>
   );
@@ -205,6 +237,10 @@ function MarketingTracker({ route }) {
       path: route || "/",
       title: typeof document === "undefined" ? "Varanda Ypê" : document.title,
     });
+    // Contagem agregada e anônima da visita (shared/stats.js): uma por
+    // sessão, sem identificador e sem ir para Meta/Google. Não depende de
+    // consentimento porque não há dado pessoal — LGPD, art. 12.
+    sendPageviewAggregate(window);
     // Meta Pixel: ViewContent a cada rota da SPA. O PageView inicial já foi
     // disparado pelo init do pixel; trackMetaViewContent deduplica a rota
     // consecutiva, então o load inicial não conta duas vezes.

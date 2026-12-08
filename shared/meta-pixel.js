@@ -21,14 +21,16 @@
 //   nome aqui misturaria clique no site com checkout real (decisão de 07/12/2026).
 // - Purchase NÃO é disparado aqui: a compra acontece no Brendi/iFood/99,
 //   fora do site.
+// - CAPI do site: o endpoint /api/signals (PR #10) foi revertido pelo
+//   Leonardo em 08/12/2026 e o token META_CAPI_TOKEN nunca foi configurado.
+//   NÃO reintroduza a CAPI do site nem gere token sem aprovação explícita
+//   dele. O Brendi já tem CAPI própria para os pedidos dele.
 //
 // Node-safe: tudo que toca window/document é guardado, para os testes
 // (node:test) e o prerender (renderToString) não quebrarem.
 
 export const META_PIXEL_ID = '1385099743118536';
 export const META_PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
-export const META_PIXEL_NO_SCRIPT_URL =
-  `https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`;
 
 const DEDUPE_WINDOW_MS = 1500;
 
