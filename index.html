@@ -212,6 +212,13 @@
         analytics_storage: vyConsent.analytics ? "granted" : "denied",
         functionality_storage: "granted",
         security_storage: "granted",
+        // Modelagem sem dado pessoal quando negado (Consent Mode v2 avançado):
+        // url_passthrough preserva os IDs de clique na URL para modelagem da
+        // Google; ads_data_redaction apaga esses IDs quando ad_storage está
+        // negado. Nada disso envia dado pessoal — é o que permite à Google e
+        // à Meta modelar conversões de quem recusou, sem rastrear ninguém.
+        url_passthrough: true,
+        ads_data_redaction: true,
         wait_for_update: 500
       });
       dataLayer.push({ event: "site_boot", site: "varanda_ype", page_path: location.pathname });
@@ -229,12 +236,14 @@
          (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies). Se o GTM
          passar a carregar o pixel, a guarda em shared/meta-pixel.js detecta
          o ID já inicializado e não re-inicializa (sem PageView duplicado).
-         O <noscript> abaixo é o comportamento padrão da Meta para
-         visitantes sem JavaScript. -->
+         NÃO há <noscript> do Pixel: o código padrão da Meta dispararia um
+         PageView para a Meta de visitantes sem JavaScript — que nunca viram
+         o banner nem puderam consentir. Sem aceite, nada vai para a Meta.
+         (Removido em 08/12/2026; a constante META_PIXEL_NO_SCRIPT_URL foi
+         removida de shared/meta-pixel.js junto.) -->
     <script>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
     </script>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1385099743118536&ev=PageView&noscript=1" /></noscript>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
