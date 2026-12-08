@@ -214,7 +214,6 @@ const reserveWhatsappUrl =
 const directionsUrl = "https://www.google.com/maps?cid=16757122417899663189";
 const googleBusinessUrl = "https://share.google/pxyfGTy3KNNdToPxk";
 const companyFormUrl = "https://form.jotform.com/262195555788070";
-const careersFormUrl = "https://tally.so/embed/A7E8Ql?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
 
 export const productPages = [
   {
@@ -599,44 +598,6 @@ const footerSocialLinks = [
 
 function QualityReviewBanner() { return null; }
 
-function TallyEmbed({ src, title }) {
-  useEffect(() => {
-    const loadEmbeds = () => {
-      if (typeof window.Tally !== "undefined") {
-        window.Tally.loadEmbeds();
-        return;
-      }
-      document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((frame) => {
-        frame.src = frame.dataset.tallySrc;
-      });
-    };
-
-    const scriptUrl = "https://tally.so/widgets/embed.js";
-    const existing = document.querySelector(`script[src="${scriptUrl}"]`);
-    if (existing) {
-      loadEmbeds();
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.src = scriptUrl;
-    script.async = true;
-    script.onload = loadEmbeds;
-    script.onerror = loadEmbeds;
-    document.body.appendChild(script);
-  }, []);
-
-  return (
-    <iframe
-      data-tally-src={src}
-      title={title}
-      width="100%"
-      height="600"
-      loading="lazy"
-    />
-  );
-}
-
 const JOTFORM_FALLBACK_URL = "https://form.jotform.com/262856749417068";
 
 const ESPETINHO_JOTFORM_URL = "https://form.jotform.com/263366500348053";
@@ -994,36 +955,22 @@ function CareersPage() {
               </div>
             )}
           </div>
-          <>
-<div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
-              <div className="vacancy-button vacancy-button-disabled" aria-disabled="true">
-                <strong>Cozinha / Atendimento</strong>
-                <span className="vacancy-button-tag">Sem vagas no momento</span>
-              </div>
-              <a
-                className="vacancy-button vacancy-button-glow"
-                href={ESPETINHO_JOTFORM_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("careers_form_click", { location: "vaga_assador_espetinho" })}
-              >
-                <span className="vacancy-button-tag">Vaga aberta</span>
-                <strong>Assador de Espetinho</strong>
-              </a>
+          <div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
+            <div className="vacancy-button vacancy-button-disabled" aria-disabled="true">
+              <strong>Cozinha / Atendimento</strong>
+              <span className="vacancy-button-tag">Sem vagas no momento</span>
             </div>
-<div className="careers-embed">
-              <TallyEmbed src={careersFormUrl} title="Trabalhe Conosco — Varanda Ypê" />
-              <a
-                className="careers-fallback"
-                href="https://tally.so/r/A7E8Ql"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("careers_form_click", { location: "fallback" })}
-              >
-                Abrir formulário em outra aba
-              </a>
-            </div>
-</>
+            <a
+              className="vacancy-button vacancy-button-glow"
+              href={ESPETINHO_JOTFORM_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("careers_form_click", { location: "vaga_assador_espetinho" })}
+            >
+              <span className="vacancy-button-tag">Vaga aberta</span>
+              <strong>Assador de Espetinho</strong>
+            </a>
+          </div>
         </Reveal>
       </section>
     </main>
