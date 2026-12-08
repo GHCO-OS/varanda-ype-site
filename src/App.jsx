@@ -227,9 +227,9 @@ export const productPages = [
     imageAlt: "Prato executivo servido no Varanda Ypê em Campinas",
     menuAnchor: "/menu/#la-carte",
     orderLabel: "Ver executivos",
-    metaTitle: "Pratos executivos em Campinas | Varanda Ypê",
+    metaTitle: "Prato executivo em Campinas: grelhados, massas e risotos | Varanda Ypê",
     metaDescription:
-      "Pratos executivos no Jardim Aurélia, em Campinas: grelhados, carnes, frango, peixe, massas, risotos e almoço bem servido no Varanda Ypê.",
+      "Almoço bem servido no Jardim Aurélia: executivos, grelhados, massas e risotos com arroz, feijão e farofa. Veja os preços no cardápio e peça delivery.",
     sections: [
       [
         "Almoço direto e completo",
@@ -267,7 +267,7 @@ export const productPages = [
     orderLabel: "Ver jantinha",
     metaTitle: "Jantinha R$ 35,90 em Campinas | Varanda Ypê",
     metaDescription:
-      "Jantinha em Campinas no Varanda Ypê por R$ 35,90: 2 espetos, arroz, feijão, farofa, vinagrete ou saladinha no Jardim Aurélia.",
+      "Jantinha Expressa por R$ 35,90: 2 espetos, arroz, feijão, farofa e vinagrete. Jante no salão (quarta a sábado, 18h às 22h30) ou peça delivery, em Campinas.",
     sections: [
       [
         "Jantinha completa e sem complicar",
@@ -359,34 +359,6 @@ export const productPages = [
       ["Quais pratos família existem no cardápio?", "As opções principais são Picanha Família e Costela Família. Tilápia e frango estão em desenvolvimento."],
       ["Esses pratos têm acompanhamentos?", "Sim. Eles acompanham arroz carreteiro, feijão tropeiro, farofa, vinagrete e fritas ou mandioca, conforme a opção escolhida."],
       ["É uma boa opção para almoço em família?", "Sim. É uma das melhores escolhas para quem quer um prato central, grande e completo para compartilhar no almoço ou encontro em família."],
-    ],
-  },
-  {
-    slug: "marmitas-jardim-aurelia",
-    eyebrow: "Marmitas",
-    title: "Marmitas no Jardim Aurélia",
-    intro:
-      "Marmitaria e rotisseria todos os dias no almoço, com comida brasileira para rotina, retirada, delivery e pedidos sob consulta.",
-    image: "/pratos/risoto-cuiabano.webp",
-    imageAlt: "Prato de almoço do Varanda Ypê para marmitas no Jardim Aurélia",
-    menuAnchor: "/menu/",
-    orderLabel: "Ver cardápio",
-    metaTitle: "Marmitas no Jardim Aurélia, Campinas | Varanda Ypê",
-    metaDescription:
-      "Marmitas no Jardim Aurélia: marmitaria e rotisseria do Varanda Ypê todos os dias no almoço (segunda das 11h às 14h; terça a domingo das 11h às 14h30), em Campinas.",
-    sections: [
-      [
-        "Almoço para a rotina",
-        "A marmitaria do Varanda Ypê atende todos os dias no horário de almoço, com opções para quem está no trabalho, em casa ou procurando uma refeição prática no Jardim Aurélia.",
-      ],
-      [
-        "Rotisseria e pedidos do dia",
-        "A disponibilidade de pratos pode variar conforme a operação. O ideal é consultar o canal de pedido ou falar com a equipe para confirmar as opções do dia.",
-      ],
-    ],
-    faqs: [
-      ["Qual é o horário das marmitas?", "A marmitaria e rotisseria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30."],
-      ["Tem marmita no Jardim Aurélia?", "Sim. O Varanda Ypê fica no Jardim Aurélia, em Campinas."],
     ],
   },
   {
@@ -519,7 +491,8 @@ const discoveryPages = [
   {
     slug: "restaurante-com-espaco-kids-campinas",
     eyebrow: "Família e espaço kids",
-    title: "Restaurante com espaço kids reformado no Jardim Aurélia",
+    title: "Restaurante com espaço kids em Campinas",
+    reserve: true,
     intro:
       "No Varanda Ypê, pais, mães, avós e crianças encontram comida brasileira, conforto e um espaço kids reformado e revisado em 2026 para a família aproveitar com tranquilidade.",
     image: "/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp",
@@ -557,6 +530,14 @@ const discoveryPages = [
       [
         "É possível reservar mesa perto do espaço kids?",
         "A reserva pode ser solicitada pelo WhatsApp do restaurante. A equipe orienta a melhor disponibilidade para famílias com crianças.",
+      ],
+      [
+        "Quando funciona o salão com espaço kids?",
+        "O almoço no salão é aos sábados e domingos, das 11h às 15h. O jantar é de quarta a sábado, das 18h às 22h30.",
+      ],
+      [
+        "Onde fica o Varanda Ypê?",
+        "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas.",
       ],
     ],
   },
@@ -1692,8 +1673,17 @@ export function SatellitePage({ page }) {
             {page.price && <strong className="product-price-badge">{page.price}</strong>}
             <p>{page.intro}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="/menu/">Ver cardápio</a>
-              <a className="button button-secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+              {page.reserve ? (
+                <>
+                  <a className="button button-primary" href={reserveWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { location: "reserve_" + page.slug })}>Reservar mesa pelo WhatsApp</a>
+                  <a className="button button-secondary" href="/menu/">Ver cardápio</a>
+                </>
+              ) : (
+                <>
+                  <a className="button button-primary" href="/menu/">Ver cardápio</a>
+                  <a className="button button-secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+                </>
+              )}
             </div>
           </div>
           <Img src={page.image} alt={page.imageAlt} width={560} height={500} priority />

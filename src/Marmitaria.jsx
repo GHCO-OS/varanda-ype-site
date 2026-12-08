@@ -78,6 +78,23 @@ const menuSchema = {
   ],
 };
 
+const faqs = [
+  ["Qual o horário da marmitaria?", "Todos os dias no almoço: segunda, das 11h às 14h; terça a domingo, das 11h às 14h30."],
+  ["Como vejo o cardápio de hoje?", "O cardápio do dia é postado todos os dias no canal do WhatsApp “Família Varanda | Restaurante”."],
+  ["Como peço uma marmita?", "Direto da loja, pelo iFood ou pelo 99Food. Também dá para retirar na casa, no Jardim Aurélia, em Campinas."],
+  ["Tem feijoada?", "Sim, às quartas e sábados."],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -149,6 +166,7 @@ export function MarmitariaPage() {
     <main className="satellite-page marmitaria-page" ref={scopeRef}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <header className="menu-page-header">
         <a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê">
           <img src="/logo-icon-96.png" alt="" width={52} height={52} />
@@ -168,11 +186,14 @@ export function MarmitariaPage() {
             <span>Marmitaria</span>
           </nav>
           <p className="section-label">Marmitaria</p>
-          <h1>As opções da nossa marmitaria</h1>
+          <h1>Marmitaria e marmitex em Campinas</h1>
           <p>
             Um panorama de tudo que já passou pela nossa cozinha, para você ter
             uma ideia do que esperar. As opções variam dia a dia e o cardápio de
             hoje é postado todos os dias no nosso canal do WhatsApp.
+          </p>
+          <p className="marmitaria-hours">
+            <strong>Todos os dias no almoço:</strong> segunda, 11h às 14h · terça a domingo, 11h às 14h30.
           </p>
           <div className="hero-actions">
             <a
@@ -229,6 +250,21 @@ export function MarmitariaPage() {
             <a className="button button-secondary-onlight" href="/delivery/marmitas/">
               Ver canais de delivery
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="satellite-faq section-green">
+        <div className="section-inner">
+          <p className="section-label">Dúvidas frequentes</p>
+          <h2>Antes de pedir sua marmita</h2>
+          <div className="faq-grid">
+            {faqs.map(([question, answer]) => (
+              <article key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

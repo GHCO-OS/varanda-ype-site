@@ -27,9 +27,9 @@ const pages = [
   {
     route: "/menu",
     file: path.join("menu", "index.html"),
-    title: "Cardápio Varanda Ypê | Marmitas, executivos e grelhados",
+    title: "Cardápio com preços | Executivos, grelhados e espetinhos | Varanda Ypê",
     description:
-      "Cardápio do Varanda Ypê em Campinas com marmitas, pratos executivos, grelhados, espetinhos, porções, bebidas e opções kids.",
+      "Mais de 100 opções com preços: executivos, grelhados, risotos, espetinhos, porções, kids e bebidas. Peça delivery ou venha ao salão no Jardim Aurélia, em Campinas.",
     canonical: "https://varandaype.com/menu/",
     image: "https://varandaype.com/pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp",
     imageAlt: "Prato família com costela e picanha do Varanda Ypê em Campinas",
@@ -45,9 +45,9 @@ const pages = [
   {
     route: "/delivery-varanda-ype-campinas",
     file: path.join("delivery-varanda-ype-campinas", "index.html"),
-    title: "Delivery Varanda Ypê em Campinas | 99Food, iFood e pedidos",
+    title: "Delivery em Campinas | Direto da loja, iFood e 99Food | Varanda Ypê",
     description:
-      "Encontre Varanda Ypê - Marmitas, Executivos & Grelhados no iFood e 99Food. Delivery em Campinas, Jardim Aurélia, cardápio e pedidos online.",
+      "Peça o Varanda Ypê em casa: direto da loja, pelo iFood ou pelo 99Food. Ou retire no Jardim Aurélia, em Campinas. Veja os horários do delivery.",
     canonical: "https://varandaype.com/delivery-varanda-ype-campinas/",
     image: "https://varandaype.com/pratos/chorizo.webp",
     imageAlt: "Prato executivo do Varanda Ypê disponível para pedido em Campinas",
@@ -66,7 +66,7 @@ const pages = [
   {
     route: "/almoco-jardim-aurelia", file: path.join("almoco-jardim-aurelia", "index.html"),
     title: "Almoço no Jardim Aurélia, Campinas | Varanda Ypê",
-    description: "Almoço no Jardim Aurélia com grelhados, massas, risotos, pratos para a família, e marmitaria.",
+    description: "Almoço no Jardim Aurélia com grelhados, massas, risotos, pratos para a família e marmitaria.",
     canonical: "https://varandaype.com/almoco-jardim-aurelia/",
     image: "https://varandaype.com/pratos/fraldinha.webp",
     imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",
@@ -75,8 +75,8 @@ const pages = [
   },
   {
     route: "/restaurante-com-espaco-kids-campinas", file: path.join("restaurante-com-espaco-kids-campinas", "index.html"),
-    title: "Restaurante com espaço kids reformado em Campinas | Varanda Ypê",
-    description: "Restaurante com espaço kids no Jardim Aurélia, em Campinas. Brinquedão reformado em 2026, comida brasileira, pratos kids, almoço, jantar e ambiente familiar.",
+    title: "Restaurante com espaço kids em Campinas | Varanda Ypê",
+    description: "Espaço kids reformado em 2026, salão aberto e comida brasileira para a família toda, no Jardim Aurélia, em Campinas. Reserve sua mesa pelo WhatsApp.",
     canonical: "https://varandaype.com/restaurante-com-espaco-kids-campinas/",
     image: "https://varandaype.com/ambiente/espaco-kids-restaurante-varanda-ype-campinas.webp",
     imageAlt: "Espaço kids com brinquedão colorido do restaurante familiar Varanda Ypê no Jardim Aurélia em Campinas",
@@ -128,9 +128,9 @@ const pages = [
   {
     route: "/natal",
     file: path.join("natal", "index.html"),
-    title: "Ceia de Natal 2026 em Campinas | Varanda Ypê",
+    title: "Ceia de Natal pronta em Campinas 2026 | Varanda Ypê",
     description:
-      "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, aves, suínos e sobremesas. Encomendas até 21 de dezembro.",
+      "Ceia a Dois e Ceia da Família, assados por peso, aves, massas e sobremesas. Encomende até 21 de dezembro e retire no dia 24, no Jardim Aurélia, em Campinas.",
     canonical: "https://varandaype.com/natal/",
     preload: { srcset: natalCostelaPhoto.srcSet, sizes: natalCostelaPhoto.sizes },
     image: "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp",
@@ -139,9 +139,9 @@ const pages = [
   {
     route: "/marmitaria",
     file: path.join("marmitaria", "index.html"),
-    title: "Marmitaria | Opções do dia a dia | Varanda Ypê",
+    title: "Marmitaria e marmitex em Campinas | Varanda Ypê",
     description:
-      "Conheça as opções da marmitaria Varanda Ypê em Campinas: cupim, parmegiana, feijoada, carnes de panela e muito mais. Cardápio do dia pelo WhatsApp.",
+      "Marmitas e marmitex de comida caseira no Jardim Aurélia, Campinas. Segunda, 11h às 14h; terça a domingo, 11h às 14h30. Cardápio do dia no canal do WhatsApp.",
     canonical: "https://varandaype.com/marmitaria/",
     image: "https://varandaype.com/pratos/risoto-cuiabano.webp",
     imageAlt: "Risoto cuiabano servido no Varanda Ypê em Campinas",

@@ -147,3 +147,5 @@
     transition: none;
   }
 }
+
+.marmitaria-hours { margin: 14px 0 0; color: var(--cream-soft); font-size: 1.02rem; }
