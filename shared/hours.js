@@ -8,8 +8,10 @@ export const SERVICE_WINDOWS = [
   { service: "lunch", label: "Almoço presencial", days: [0, 6], open: 11 * 60, close: 15 * 60, closesLabel: "15h" },
   // Jantar presencial: quarta a sábado, 18h às 22h30.
   { service: "dinner", label: "Jantar presencial", days: [3, 4, 5, 6], open: 18 * 60, close: 22 * 60 + 30, closesLabel: "22h30" },
-  // Marmitaria / rotisseria: todos os dias, 11h às 14h30.
-  { service: "marmitaria", label: "Marmitaria", days: [0, 1, 2, 3, 4, 5, 6], open: 11 * 60, close: 14 * 60 + 30, closesLabel: "14h30" },
+  // Marmitaria / rotisseria: segunda 11h às 14h; terça a domingo, 11h às 14h30
+  // (mesmo horário do site, /horarios/ e rodapé — fix de 2026-12-07 na main).
+  { service: "marmitaria", label: "Marmitaria", days: [1], open: 11 * 60, close: 14 * 60, closesLabel: "14h" },
+  { service: "marmitaria", label: "Marmitaria", days: [0, 2, 3, 4, 5, 6], open: 11 * 60, close: 14 * 60 + 30, closesLabel: "14h30" },
   // Delivery — segunda: 11h às 14h.
   { service: "delivery", label: "Delivery", days: [1], open: 11 * 60, close: 14 * 60, closesLabel: "14h" },
   // Delivery — terça a quinta: 11h às 14h30 e 18h às 22h.

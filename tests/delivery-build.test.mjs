@@ -51,11 +51,16 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // supplied boneless-roast photo with a responsive, versioned image component, and the
   // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30),
   // and the 2026-12-07 Varanda Signals change (PR #10): <GeoChip /> no header da home
-  // e <DeliveryAreaChecker variant="home" /> abaixo do hero — nada mais na HomePage.
+  // e <DeliveryAreaChecker variant="home" /> abaixo do hero — nada mais na HomePage,
+  // and the 2026-12-07 Design change (PR #11): hero novo (foto do salão +
+  // selo OpenNowBadge), header fixo com nav ampliada e ícones sociais, cards
+  // "O que a casa tem" com descrição/preço/link e selo "Mais pedido" só na
+  // Costela, seção de prova social só com links reais, rodapé com coluna
+  // "Navegue" e endereço/telefone — nada mais na HomePage.
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'bd9c02fcedd1c664468ed09b1b7ccf4dd7d3892bc69267a568303b926e3423da');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'3f7dbe7fd97a9cbb80c68fdeb1827c0797178fc7b0aea760d14a2d9f7c4e07ee');
 });

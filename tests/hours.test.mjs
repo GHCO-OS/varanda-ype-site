@@ -40,6 +40,12 @@ test('segunda às 10h: fechado, abre hoje às 11h', () => {
   assert.equal(status.detail, 'Fechado agora · abre hoje às 11h');
 });
 
+test('segunda às 14h15: fechado — marmitaria de segunda fecha às 14h', () => {
+  const status = getOpenStatus(at(2026, 11, 7, 14, 15));
+  assert.equal(status.open, false);
+  assert.equal(status.detail, 'Fechado agora · abre amanhã às 11h');
+});
+
 test('segunda às 15h: fechado, abre amanhã às 11h', () => {
   const status = getOpenStatus(at(2026, 11, 7, 15));
   assert.equal(status.open, false);
