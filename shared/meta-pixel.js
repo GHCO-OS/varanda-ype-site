@@ -11,10 +11,14 @@
 //   publicidade (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies).
 // - Se o GTM passar a carregar o pixel depois, a guarda abaixo detecta que
 //   o ID já foi inicializado e não re-inicializa (sem PageView duplicado).
-// - Cliques em WhatsApp (Lead) e em canais de pedido (InitiateCheckout) são
+// - Cliques em WhatsApp (Lead), em canais de pedido (evento personalizado
+//   InteressePedido) e em itens do cardápio (InteresseItem) são
 //   capturados por UM listener delegado no documento — cobre também âncoras
 //   sem onClick e links criados dinamicamente (ex.: WhatsApp da marmitaria).
-//   Não espalhe chamadas fbq pelo código; use onWhatsAppClick/onOrderClick.
+//   Não espalhe chamadas fbq pelo código; use onWhatsAppClick/onOrderClick/onItemInterest.
+// - InitiateCheckout e Purchase NÃO são disparados aqui: o Brendi já envia os
+//   dois para o mesmo dataset quando o pedido começa de verdade. Usar o mesmo
+//   nome aqui misturaria clique no site com checkout real (decisão de 07/12/2026).
 // - Purchase NÃO é disparado aqui: a compra acontece no Brendi/iFood/99,
 //   fora do site.
 //
@@ -194,11 +198,14 @@ function recentlyTracked(win, key) {
   return false;
 }
 
-function track(win, eventName, params) {
+export const ORDER_INTEREST_EVENT = 'InteressePedido';
+export const ITEM_INTEREST_EVENT = 'InteresseItem';
+
+function track(win, eventName, params, custom = false) {
   if (!win || win.__vyMetaPixelId !== META_PIXEL_ID) return false;
   if (typeof win.fbq !== 'function') return false;
   try {
-    win.fbq('track', eventName, params);
+    win.fbq(custom ? 'trackCustom' : 'track', eventName, params);
     return true;
   } catch {
     return false;
@@ -240,18 +247,37 @@ export function onWhatsAppClick(intent, location, win) {
   });
 }
 
-/** Início de pedido num canal externo (Brendi/iFood/99Food). Não atrasa a navegação. */
-export function onOrderClick(provider, location, win) {
+/**
+ * Interesse em pedir: clique em "Pedir" ou num canal externo (Brendi/iFood/99Food).
+ * Evento personalizado (InteressePedido), não InitiateCheckout. Não atrasa a navegação.
+ */
+export function onOrderClick(provider, location, win, item) {
   const w = getWin(win);
   if (!w) return false;
-  const name = String(provider || 'delivery').slice(0, 64);
-  if (recentlyTracked(w, `InitiateCheckout:${name}:${location || ''}`)) return false;
-  return track(w, 'InitiateCheckout', {
-    content_name: name,
-    content_category: 'delivery',
+  const channel = String(provider || 'delivery').slice(0, 64);
+  const itemName = item ? String(item).slice(0, 100) : '';
+  if (recentlyTracked(w, `${ORDER_INTEREST_EVENT}:${channel}:${itemName}:${location || ''}`)) return false;
+  return track(w, ORDER_INTEREST_EVENT, {
+    content_name: itemName || channel,
+    content_category: 'pedido',
+    canal: channel,
+    origem: String(location || '').slice(0, 64),
     value: 0,
     currency: 'BRL',
-  });
+  }, true);
+}
+
+/** Interesse num item do cardápio (clique no card/item, sem ir para um canal). */
+export function onItemInterest(item, location, win) {
+  const w = getWin(win);
+  if (!w || !item) return false;
+  const itemName = String(item).slice(0, 100);
+  if (recentlyTracked(w, `${ITEM_INTEREST_EVENT}:${itemName}`)) return false;
+  return track(w, ITEM_INTEREST_EVENT, {
+    content_name: itemName,
+    content_category: 'cardapio',
+    origem: String(location || '').slice(0, 64),
+  }, true);
 }
 
 /** ViewContent da rota atual (SPA). Deduplicado por rota consecutiva. */
@@ -273,16 +299,23 @@ function bindClickListeners(win) {
   win.document.addEventListener('click', (event) => {
     const target = event?.target;
     const anchor = typeof target?.closest === 'function' ? target.closest('a[href]') : null;
-    if (!anchor) return;
-    const href = anchor.getAttribute('href') || '';
     const route = win.location?.pathname || '/';
+    if (!anchor) {
+      const card = typeof target?.closest === 'function' ? target.closest('[data-item-name]') : null;
+      if (card) onItemInterest(card.dataset?.itemName, route, win);
+      return;
+    }
+    const href = anchor.getAttribute('href') || '';
     if (href.includes('wa.me')) {
       const intent = inferWhatsAppIntent(href, anchor.textContent || '', route);
       onWhatsAppClick(intent, anchor.dataset?.position || route, win);
       return;
     }
     const order = inferOrderProvider(href);
-    if (order) onOrderClick(order.provider, anchor.dataset?.position || route, win);
+    if (order) {
+      const item = anchor.dataset?.item || anchor.closest?.('[data-item-name]')?.dataset?.itemName || '';
+      onOrderClick(order.provider, anchor.dataset?.position || route, win, item);
+    }
   });
 }
 

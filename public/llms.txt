@@ -23,7 +23,7 @@ Este arquivo resume, para assistentes de IA e mecanismos de busca, quem somos, o
 
 - Jantar no salão: quarta, quinta, sexta e sábado, das 18h às 22h30
 - Almoço no salão: sábado e domingo, das 11h às 15h
-- Marmitaria: todos os dias, das 11h às 14h30 (cardápio do dia varia)
+- Marmitaria: segunda das 11h às 14h; terça a domingo das 11h às 14h30 (cardápio do dia varia)
 - Rotisseria & Assados: domingos, das 11h às 15h (delivery e retirada)
 - Delivery: segunda 11h–14h; terça a quinta 11h–14h30 e 18h–22h; sexta e sábado 11h–14h30 e 18h–22h30; domingo 11h–15h
 - Domingo à noite: fechado

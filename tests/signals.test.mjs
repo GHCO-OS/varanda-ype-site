@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
   CAPI_EVENTS,
-  enrichmentParams,
   newEventId,
   captureAttribution,
   stripFullCep,
@@ -54,7 +53,7 @@ function fakeWin({ consent = null, pathname = '/menu', search = '' } = {}) {
       fbq,
       __vyMetaPixelId: consent === 'ads' ? '1385099743118536' : undefined,
       addEventListener: () => {},
-      setTimeout: (fn) => 0,
+      setTimeout: () => 0,
       scrollY: 0,
     },
     store,
