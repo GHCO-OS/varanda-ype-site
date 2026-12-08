@@ -6,6 +6,7 @@ import {
   inferOrderProvider,
   inferWhatsAppIntent,
   initMetaPixel,
+  onItemInterest,
   onOrderClick,
   onWhatsAppClick,
   routeCategory,
@@ -116,7 +117,7 @@ test('initMetaPixel: aceitar no banner depois do load inicializa o pixel', () =>
   assert.ok(calls.some((c) => c[0] === 'init' && c[1] === META_PIXEL_ID));
 });
 
-test('Lead e InitiateCheckout: disparam uma vez e deduplicam o clique repetido', () => {
+test('Lead e InteressePedido: disparam uma vez e deduplicam o clique repetido', () => {
   const { win, calls } = fakeWin({ consent: 'ads', pathname: '/' });
   initMetaPixel(win);
   assert.equal(onWhatsAppClick('reserva', 'hero', win), true);
@@ -130,9 +131,26 @@ test('Lead e InitiateCheckout: disparam uma vez e deduplicam o clique repetido',
   });
   assert.equal(onOrderClick('iFood', 'menu', win), true);
   assert.equal(onOrderClick('iFood', 'menu', win), false);
-  const checkout = calls.find((c) => c[1] === 'InitiateCheckout');
-  assert.equal(checkout[2].content_name, 'iFood');
-  assert.equal(checkout[2].content_category, 'delivery');
+  const interest = calls.find((c) => c[1] === 'InteressePedido');
+  assert.equal(interest[0], 'trackCustom');
+  assert.equal(interest[2].content_name, 'iFood');
+  assert.equal(interest[2].canal, 'iFood');
+  assert.equal(interest[2].content_category, 'pedido');
+  assert.ok(!calls.some((c) => c[1] === 'InitiateCheckout'));
+});
+
+test('InteressePedido com item e InteresseItem', () => {
+  const { win, calls } = fakeWin({ consent: 'ads', pathname: '/menu' });
+  initMetaPixel(win);
+  assert.equal(onOrderClick('Brendi', 'menu', win, 'Picanha Carreteira'), true);
+  const interest = calls.find((c) => c[1] === 'InteressePedido');
+  assert.equal(interest[2].content_name, 'Picanha Carreteira');
+  assert.equal(interest[2].canal, 'Brendi');
+  assert.equal(onItemInterest('Costela Varandeira', '/marmitaria', win), true);
+  assert.equal(onItemInterest('Costela Varandeira', '/marmitaria', win), false);
+  const item = calls.find((c) => c[1] === 'InteresseItem');
+  assert.equal(item[0], 'trackCustom');
+  assert.equal(item[2].content_name, 'Costela Varandeira');
 });
 
 test('trackMetaViewContent: deduplica a rota consecutiva e aceita rota nova', () => {

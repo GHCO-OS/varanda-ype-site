@@ -15,6 +15,10 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
     assert.ok(!html.includes('{{delivery:'));
     for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(['CollectionPage','BreadcrumbList'].includes(JSON.parse(match[1])['@type']));
     for(const id of operations[op]?.destinations || []) assert.ok(html.includes(destinations[id].url.replace(/&/g,'&amp;')));
+    // Meta Pixel loader (index.html <head>) sobrevive ao strip de head das
+    // páginas de delivery: sem ele, as audiências de site não populam.
+    assert.ok(html.includes('1385099743118536'));
+    assert.ok(html.includes('connect.facebook.net/en_US/fbevents.js'));
   }
   // Perf budget for dist/delivery-assets/client.js (gzip). Started at 4096 bytes;
   // legitimate feature growth already pushed it past that twice (WhatsApp ordering +
@@ -24,10 +28,6 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
   // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client —
   // bump again deliberately if it's exceeded.
   assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8192);
-  // Meta Pixel loader (index.html <head>) sobrevive ao strip de head das
-  // páginas de delivery: sem ele, as audiências de site não populam.
-  assert.ok(html.includes('1385099743118536'));
-  assert.ok(html.includes('connect.facebook.net/en_US/fbevents.js'));
 });
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
@@ -46,11 +46,12 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // PageSpeed flagged as oversized on mobile (espaço kids, Chopp/porções,
   // Grelhados e executivos), and the 2026-12-05 "Ceia de Natal" launch (nav link,
   // and the natal-promo-banner section linking to /natal/), followed by the
-  // supplied boneless-roast photo with a responsive, versioned image component.
+  // supplied boneless-roast photo with a responsive, versioned image component, and the
+  // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30).
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'2801db6ba62de9a30b2dd6d7173a5d22eafb96805b1f36a551b90523dd78cfe5');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'f16a2ce30a422efb8525877b1643b73d54321d44cc696cc0b4d24245e7d87613');
 });

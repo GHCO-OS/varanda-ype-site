@@ -394,7 +394,7 @@ export const productPages = [
     orderLabel: "Ver cardápio",
     metaTitle: "Marmitas no Jardim Aurélia, Campinas | Varanda Ypê",
     metaDescription:
-      "Marmitas no Jardim Aurélia: marmitaria e rotisseria do Varanda Ypê todos os dias no almoço, das 11h às 14h30, em Campinas.",
+      "Marmitas no Jardim Aurélia: marmitaria e rotisseria do Varanda Ypê todos os dias no almoço (segunda das 11h às 14h; terça a domingo das 11h às 14h30), em Campinas.",
     sections: [
       [
         "Almoço para a rotina",
@@ -410,7 +410,7 @@ export const productPages = [
       ],
     ],
     faqs: [
-      ["Qual é o horário das marmitas?", "A marmitaria e rotisseria atende todos os dias, das 11h às 14h30."],
+      ["Qual é o horário das marmitas?", "A marmitaria e rotisseria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30."],
       ["Tem marmita no Jardim Aurélia?", "Sim. O Varanda Ypê fica no Jardim Aurélia, em Campinas."],
       ["Empresas podem pedir marmitas?", "Sim. Pedidos para equipes e volumes maiores podem ser combinados com antecedência."],
     ],
@@ -539,10 +539,10 @@ const discoveryPages = [
     imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",
     sections: [
       ["Almoço bem servido", "O cardápio reúne carnes grelhadas, frango, peixe, massas, risotos e acompanhamentos brasileiros. Consulte os itens e preços atuais antes de vir ou pedir."],
-      ["Presencial e marmitaria", "O almoço presencial acontece aos sábados e domingos, das 11h às 15h. A marmitaria funciona todos os dias, das 11h às 14h30, sujeita à disponibilidade do dia."],
+      ["Presencial e marmitaria", "O almoço presencial acontece aos sábados e domingos, das 11h às 15h. A marmitaria funciona todos os dias (segunda das 11h às 14h; terça a domingo das 11h às 14h30), sujeita à disponibilidade do dia."],
       ["Almoço para equipes", "Empresas e grupos podem conversar com a equipe sobre quantidade, data, retirada ou entrega. Pedidos maiores devem ser combinados com antecedência."],
     ],
-    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria atende todos os dias, das 11h às 14h30. Confirme os itens disponíveis no dia."], ["O Varanda Ypê atende empresas?", "Sim. A casa recebe consultas para refeições de equipes, reuniões e pedidos em volume."]],
+    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30. Confirme os itens disponíveis no dia."], ["O Varanda Ypê atende empresas?", "Sim. A casa recebe consultas para refeições de equipes, reuniões e pedidos em volume."]],
   },
   {
     slug: "restaurante-com-espaco-kids-campinas",
@@ -1154,7 +1154,7 @@ const whatHouseHasCards = [
 const visitHours = [
   ["Almoço presencial", "Sábado e domingo, 11h às 15h"],
   ["Jantar presencial", "Quarta, quinta, sexta e sábado, 18h às 22h30"],
-  ["Marmitaria / rotisseria", "Todos os dias, 11h às 14h30"],
+  ["Marmitaria / rotisseria", "Segunda: 11h às 14h · Terça a domingo: 11h às 14h30"],
   ["Delivery", "Segunda: 11h–14h · Terça a quinta: 11h–14h30 e 18h–22h · Sexta e sábado: 11h–14h30 e 18h–22h30 · Domingo: 11h–15h"],
 ];
 
@@ -1224,6 +1224,7 @@ function MenuItem({ item, sectionId }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`Pedir ${item.name} no pedido online, abre em outra aba`}
+            data-item={item.name}
             onClick={() =>
               trackEvent("menu_add_click", {
                 item: item.name,
@@ -2215,7 +2216,7 @@ export function HomePage() {
             <h3>Horários</h3>
             <p>Presencial: jantar, quarta a sábado, 18h às 22h30.</p>
             <p>Presencial: almoço, sábado e domingo, 11h às 15h.</p>
-            <p>Marmitaria / rotisseria: todos os dias, 11h às 14h30.</p>
+            <p>Marmitaria / rotisseria: segunda, 11h às 14h; terça a domingo, 11h às 14h30.</p>
             <p>Delivery: consulte a faixa do dia na página de horários.</p>
           </div>
         </div>
@@ -2842,7 +2843,8 @@ export function HorariosPage() {
   const rows = [
     ["Almoço presencial", "Sábado e domingo", "11h às 15h"],
     ["Jantar presencial", "Quarta, quinta, sexta e sábado", "18h às 22h30"],
-    ["Marmitaria", "Todos os dias", "11h às 14h30"],
+    ["Marmitaria · segunda", "Segunda-feira", "11h às 14h"],
+    ["Marmitaria · terça a domingo", "Terça a domingo", "11h às 14h30"],
     ["Delivery · segunda", "Segunda-feira", "11h às 14h"],
     ["Delivery · terça a quinta", "Terça a quinta-feira", "11h às 14h30 · 18h às 22h"],
     ["Delivery · sexta e sábado", "Sexta e sábado", "11h às 14h30 · 18h às 22h30"],

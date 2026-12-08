@@ -19,7 +19,7 @@ const deliveryMeta = {
   },
   marmitas: {
     title: 'Marmitas em Campinas | Varanda Ypê | Delivery',
-    description: 'Marmitas e marmitex de comida caseira em Campinas. Marmitaria todos os dias, das 11h às 14h30, no Jardim Aurélia.',
+    description: 'Marmitas e marmitex de comida caseira em Campinas. Marmitaria todos os dias no almoço (segunda até 14h; terça a domingo até 14h30), no Jardim Aurélia.',
     image: 'https://varandaype.com/pratos/risoto-cuiabano.webp',
     imageAlt: 'Risoto cuiabano servido no Varanda Ypê em Campinas',
     imageWidth: 600,
