@@ -212,27 +212,6 @@ function track(win, eventName, params, custom = false) {
   }
 }
 
-/**
- * Gateway genérico do pixel para shared/signals.js (Varanda Signals).
- * Eventos padrão usam fbq('track'); customizados, fbq('trackCustom').
- * O event_id vai como `eventID` para a Meta deduplicar navegador x CAPI.
- * Só dispara quando o pixel já foi inicializado (consentimento de
- * publicidade); caso contrário retorna false e o chamador segue sem Meta.
- */
-export function trackMetaEvent(eventName, params = {}, opts = {}, win) {
-  const w = getWin(win);
-  if (!w || w.__vyMetaPixelId !== META_PIXEL_ID || typeof w.fbq !== 'function') return false;
-  const payload = { ...params };
-  if (opts.eventId) payload.eventID = opts.eventId;
-  try {
-    if (opts.custom) w.fbq('trackCustom', eventName, payload);
-    else w.fbq('track', eventName, payload);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /** Lead de WhatsApp. Deduplicado por 1,5 s (onClick + listener delegado). */
 export function onWhatsAppClick(intent, location, win) {
   const w = getWin(win);

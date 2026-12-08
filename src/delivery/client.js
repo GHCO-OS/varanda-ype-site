@@ -1,7 +1,5 @@
 import { createDeliveryTracking } from './tracking.js';
 import { initMetaPixel, trackMetaViewContent } from '../../shared/meta-pixel.js';
-import { initSignals } from '../../shared/signals.js';
-import { mountDeliveryAreaChecker } from './area-checker.js';
 import { getDirectOrderMessage, isDirectOrderAvailable } from '../../shared/delivery-hours.js';
 import { mountConsentBanner } from '../marketing/consent-banner.js';
 
@@ -121,10 +119,6 @@ export function initDelivery(win = window) {
   // de Delivery (30d); o PageView já foi disparado pelo init do pixel.
   initMetaPixel(win);
   trackMetaViewContent(win.location.pathname, win);
-  // Varanda Signals: mesmo rastreamento do App (UTM, geo, scroll/tempo).
-  initSignals(win);
-  const areaMount = root.querySelector('[data-delivery-area]');
-  if (areaMount) mountDeliveryAreaChecker(areaMount, win);
   tracker.emit('delivery_hub_view');
   root.querySelectorAll('[data-destination]').forEach((link, index) => {
     link.addEventListener('click', () => { tracker.click(link.dataset.destination, index === 0 ? 'primary' : 'secondary'); });

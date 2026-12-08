@@ -39,7 +39,6 @@ export function deliveryMarkup(operation = 'hub') {
   return `<main class="router-shell" data-delivery-operation="${operation}">
     <a class="router-back" href="${item ? '/delivery/' : '/'}">← ${item ? 'Outras operações' : 'Voltar ao site'}</a>
     <header><p class="router-brand">${escapeHtml(item?.name || 'Varanda Ypê · Delivery')}</p><h1>${escapeHtml(item?.headline || 'O que você vai pedir hoje?')}</h1><p>${escapeHtml(item?.description || 'Escolha a operação para ver os canais de pedido.')}</p></header>
-    <div data-delivery-area></div>
     <nav class="router-options" aria-label="${item ? 'Canais de pedido' : 'Operações de delivery'}">
     ${item ? item.destinations.map(id => { const d = destinations[id]; const link = `<a class="router-choice router-${d.partner}" data-destination="${id}" href="${escapeHtml(d.url)}"><span>${escapeHtml(d.label)}</span><span aria-hidden="true">↗</span></a>`; return d.partner === 'direct' ? `<div class="direct-order-wrapper">${link}<p class="direct-order-note" data-direct-order-note hidden></p></div>` : link; }).join('') : Object.entries(operations).map(([op, info]) => `<a class="router-choice router-operation" data-operation-link="${op}" href="${deliveryPath(op)}"><span>${escapeHtml(info.name)}</span><span aria-hidden="true">→</span></a>`).join('')}
     </nav>

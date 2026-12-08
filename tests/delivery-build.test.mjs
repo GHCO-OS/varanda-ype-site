@@ -25,11 +25,9 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
   // opening hours, then the 2026-12-02 LGPD consent banner fix) without anyone revisiting
   // the number, so CI stayed red for unrelated reasons. Raised to 6144 on 2026-12-05 to
   // match current size (~5.7 KB) with headroom; raised to 8192 on 2026-12-07 for the
-  // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client; raised
-  // to 13312 on 2026-12-07 for Varanda Signals (shared/signals.js + shared/geo.js +
-  // DeliveryAreaChecker) imported by the delivery client — current size ~11.9 KB.
-  // Bump again deliberately if it's exceeded.
-  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<13312);
+  // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client —
+  // bump again deliberately if it's exceeded.
+  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8192);
 });
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
@@ -49,13 +47,11 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // Grelhados e executivos), and the 2026-12-05 "Ceia de Natal" launch (nav link,
   // and the natal-promo-banner section linking to /natal/), followed by the
   // supplied boneless-roast photo with a responsive, versioned image component, and the
-  // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30),
-  // and the 2026-12-07 Varanda Signals change (PR #10): <GeoChip /> no header da home
-  // e <DeliveryAreaChecker variant="home" /> abaixo do hero — nada mais na HomePage.
+  // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30).
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'bd9c02fcedd1c664468ed09b1b7ccf4dd7d3892bc69267a568303b926e3423da');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'f16a2ce30a422efb8525877b1643b73d54321d44cc696cc0b4d24245e7d87613');
 });
