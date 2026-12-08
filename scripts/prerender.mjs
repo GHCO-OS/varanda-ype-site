@@ -20,7 +20,8 @@ const pages = [
     image: "https://varandaype.com/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
     imageAlt: "Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas",
     preload: {
-      href: "/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp",
+      srcset: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.webp 420w, /pratos/prato-familia-costela-picanha-varanda-ype-campinas.webp 600w",
+      sizes: "(max-width: 640px) 420px, 600px",
     },
   },
   {

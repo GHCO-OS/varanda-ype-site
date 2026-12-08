@@ -29,7 +29,7 @@ test('prerendered image sources and fallbacks exist in the deployed build', () =
 test('home preloads its actual eager hero and hours does not preload below-fold art', () => {
   const home = fs.readFileSync('dist/index.html', 'utf8');
   const preload = home.match(/<link rel="preload" as="image"[^>]*>/)?.[0];
-  assert.ok(preload?.includes('salao-amplo-aberto-rampas-varanda-ype-campinas.webp'));
+  assert.ok(preload?.includes('prato-familia-costela-picanha-varanda-ype-campinas-sm.webp'));
   assert.ok(!preload.includes('chorizo'));
   const hours = fs.readFileSync('dist/horarios/index.html', 'utf8');
   assert.ok(!/<link rel="preload" as="image"/.test(hours));
