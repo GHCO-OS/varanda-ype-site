@@ -602,6 +602,8 @@ const JOTFORM_FALLBACK_URL = "https://form.jotform.com/262856749417068";
 
 const ESPETINHO_JOTFORM_URL = "https://form.jotform.com/263366500348053";
 
+const AUX_COZINHA_II_JOTFORM_URL = "https://form.jotform.com/263415241840653";
+
 const jobApplicationInitialState = {
   nome_primeiro: "", nome_ultimo: "", whatsapp: "",
   nascimento_dia: "", nascimento_mes: "", nascimento_ano: "",
@@ -957,7 +959,7 @@ function CareersPage() {
           </div>
           <div className="careers-vacancy-buttons" aria-label="Vagas disponíveis">
             <div className="vacancy-button vacancy-button-disabled" aria-disabled="true">
-              <strong>Cozinha / Atendimento</strong>
+              <strong>Atendimento</strong>
               <span className="vacancy-button-tag">Sem vagas no momento</span>
             </div>
             <a
@@ -969,6 +971,16 @@ function CareersPage() {
             >
               <span className="vacancy-button-tag">Vaga aberta</span>
               <strong>Assador de Espetinho</strong>
+            </a>
+            <a
+              className="vacancy-button vacancy-button-glow"
+              href={AUX_COZINHA_II_JOTFORM_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("careers_form_click", { location: "vaga_aux_cozinha_ii" })}
+            >
+              <span className="vacancy-button-tag">Vaga aberta</span>
+              <strong>Auxiliar de Cozinha II</strong>
             </a>
           </div>
         </Reveal>
