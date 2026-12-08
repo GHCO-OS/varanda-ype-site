@@ -1969,6 +1969,15 @@ function OpenNowBadge() {
 
 export function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Header que encolhe ao rolar: barra mais compacta depois de 24px.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -1982,7 +1991,7 @@ export function HomePage() {
 
   return (
     <main>
-      <header className="site-header" aria-label="Navegação principal">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`} aria-label="Navegação principal">
         <div className="site-header-inner">
           <a className="brand" href="/" aria-label="Início do Varanda Ypê">
             <Img src="/logo-icon-96.png" alt="" width={52} height={52} priority />
@@ -2104,26 +2113,12 @@ export function HomePage() {
 
       <DeliveryAreaChecker variant="home" />
 
-      <section className="natal-promo-banner" aria-labelledby="natal-promo-title">
-        <div className="section-inner natal-promo-grid">
-          <NatalCostelaImage sizes="(max-width: 640px) 220px, 260px" />
-          <div>
-            <p className="section-label">Encomendas abertas até 21 de dezembro</p>
-            <h2 id="natal-promo-title">A Ceia de Natal 2026 já está no cardápio</h2>
-            <p>Costela, cupim, frango assado, massas, risotos e sobremesas prontos para a sua mesa. Reserve a sua e retire no dia 24, direto na casa.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="/natal/" onClick={() => trackEvent("natal_menu_click", { location: "home_banner" })}>Ver cardápio de Natal</a>
-              <a className="button button-secondary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "natal", destination_id: "whatsapp_natal", cta_position: "home_banner", location: "home_banner" })}>Encomendar pelo WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="gallery section-cream seam-hero" id="cardapio">
         <div className="section-inner">
           <Reveal as="div" className="section-heading">
             <p className="section-label">O que a casa tem</p>
             <h2>A casa por quem já experimentou</h2>
+            <p className="section-subtitle">Costela, grelhados, espetinhos, porções e chopp — o que a casa serve para reunir a família à mesa.</p>
           </Reveal>
           <div className="gallery-grid">
             {whatHouseHasCards.map(({ title, image, smImage, size, description, price, href, badge }, index) => (
@@ -2149,6 +2144,44 @@ export function HomePage() {
           <p className="menu-full-link">
             <a href="/menu/">Ver cardápio completo</a>
           </p>
+        </div>
+      </section>
+
+      <section className="daily-strip" id="dia-a-dia" aria-labelledby="daily-title">
+        <div className="section-inner">
+          <Reveal as="div" className="section-heading">
+            <p className="section-label">Todo dia na casa</p>
+            <h2 id="daily-title">Marmitaria todos os dias, rotisseria no domingo</h2>
+            <p className="section-subtitle">O almoço da rotina e o assado do domingo, no salão, para retirar ou por delivery.</p>
+          </Reveal>
+          <div className="daily-grid">
+            <Reveal as="article" className="daily-card">
+              <Img
+                src="/pratos/risoto-cuiabano.webp"
+                alt="Prato de almoço do Varanda Ypê para marmitas no Jardim Aurélia"
+                width={640}
+                height={480}
+              />
+              <div className="daily-card-copy">
+                <h3>Marmitaria</h3>
+                <p>Todos os dias, das 11h às 14h30. O cardápio do dia varia — consulte as opções antes de pedir.</p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href="/marmitaria/" onClick={() => trackEvent("menu_click", { location: "home_daily_marmitaria" })}>Ver marmitaria</a>
+                  <a className="button button-secondary" href="/delivery/marmitas/" onClick={() => trackEvent("delivery_hub_click", { location: "home_daily_marmitaria" })}>Pedir marmita</a>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal as="article" className="daily-card" delay={120}>
+              <div className="daily-card-copy">
+                <h3>Rotisseria &amp; Assados</h3>
+                <p>Domingos, das 11h às 15h. Assados por peso, com acompanhamentos — para delivery e retirada.</p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href="/rotisseria/" onClick={() => trackEvent("menu_click", { location: "home_daily_rotisseria" })}>Ver rotisseria</a>
+                  <a className="button button-secondary" href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { location: "home_daily_rotisseria" })}>Encomendar no domingo</a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -2199,6 +2232,68 @@ export function HomePage() {
         </Reveal>
       </section>
 
+      <section className="natal-promo-banner" aria-labelledby="natal-promo-title">
+        <div className="section-inner natal-promo-grid">
+          <NatalCostelaImage sizes="(max-width: 640px) 220px, 260px" />
+          <div>
+            <p className="section-label">Encomendas abertas até 21 de dezembro</p>
+            <h2 id="natal-promo-title">A Ceia de Natal 2026 já está no cardápio</h2>
+            <p>Costela, cupim, frango assado, massas, risotos e sobremesas prontos para a sua mesa. Reserve a sua e retire no dia 24, direto na casa.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="/natal/" onClick={() => trackEvent("natal_menu_click", { location: "home_banner" })}>Ver cardápio de Natal</a>
+              <a className="button button-secondary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "natal", destination_id: "whatsapp_natal", cta_position: "home_banner", location: "home_banner" })}>Encomendar pelo WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="family-section section-cream" id="familia" aria-labelledby="familia-title">
+        <div className="section-inner family-grid">
+          <Reveal as="div" className="family-copy">
+            <p className="section-label">Restaurante de família em Campinas</p>
+            <h2 id="familia-title">Da nossa família para a sua mesa</h2>
+            <p className="section-subtitle">O Varanda Ypê é um restaurante familiar de comida brasileira e boteco no Jardim Aurélia, em Campinas. Tem almoço e jantar no salão, espaço kids, porções, espetinhos e chopp, marmitaria todos os dias e rotisseria aos domingos.</p>
+            <ul className="family-points">
+              <li>
+                <strong>Cozinha da Chef Elisângela</strong>
+                <span>Comida brasileira, pratos bem servidos e receitas pensadas para almoço, jantar e mesa de família.</span>
+              </li>
+              <li>
+                <strong>Pratos família para compartilhar</strong>
+                <span>Costela Família e Picanha Família, com 700 g ou mais de carne e acompanhamentos brasileiros.</span>
+              </li>
+              <li>
+                <strong>Almoço de domingo no salão</strong>
+                <span>Sábado e domingo, das 11h às 15h, com espaço kids à vista das mesas.</span>
+              </li>
+            </ul>
+            <div className="hero-actions">
+              <a
+                className="button button-primary"
+                href={reserveWhatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "home_family" })}
+              >
+                Reservar mesa
+              </a>
+              <a className="button button-secondary-onlight" href="/chef-elisangela/" onClick={() => trackEvent("menu_click", { location: "home_family_chef" })}>Conhecer a Chef Elisângela</a>
+            </div>
+          </Reveal>
+          <Reveal as="figure" className="family-photo" delay={120}>
+            <img
+              src="/ambiente/vista-ampla-salao-varanda-ype.jpg"
+              alt="Salão amplo do Varanda Ypê para reunir a família"
+              width={1280}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Um salão para reunir a família — mesas amplas, área coberta e espaço kids ao fundo.</figcaption>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="about section-cream" id="ambiente">
         <div className="section-inner">
           <Reveal as="div" className="about-head">
@@ -2244,7 +2339,38 @@ export function HomePage() {
             <p>Comida brasileira • Boteco • Família</p>
           </div>
           <div>
-            <h3>Siga e fale com a gente</h3>
+            <h3>Navegue</h3>
+            <nav className="footer-nav" aria-label="Links do site">
+              <a href="/menu/">Cardápio</a>
+              <a href="/delivery/">Delivery</a>
+              <a href="/horarios/">Horários</a>
+              <a href="/marmitaria/">Marmitaria</a>
+              <a href="/rotisseria/">Rotisseria</a>
+              <a href="/happy-hour/">Happy Hour</a>
+              <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
+              <a href="/privacidade/">Privacidade</a>
+              <a href="/cookies/">Cookies</a>
+            </nav>
+          </div>
+          <div>
+            <h3>A casa</h3>
+            <nav className="footer-nav" aria-label="Sobre a casa">
+              <a href="/chef-elisangela/">Chef Elisângela</a>
+              <a href="/restaurante-com-espaco-kids-campinas/">Espaço kids</a>
+              <a href="/pratos-familia-campinas/">Pratos família</a>
+              <a href="/natal/">Ceia de Natal</a>
+              <a href="/empresa/">Empresa</a>
+            </nav>
+          </div>
+          <div>
+            <h3>Horários</h3>
+            <p>Presencial: jantar, quarta a sábado, 18h às 22h30.</p>
+            <p>Presencial: almoço, sábado e domingo, 11h às 15h.</p>
+            <p>Marmitaria / rotisseria: todos os dias, 11h às 14h30.</p>
+            <p>Delivery: consulte a faixa do dia na página de horários.</p>
+          </div>
+          <div>
+            <h3>Contato</h3>
             <div className="footer-social-grid">
               {footerSocialLinks.map((link) => (
                 <a
@@ -2280,28 +2406,10 @@ export function HomePage() {
             <p><a className="footer-email-link" href="tel:+551931991971">(19) 3199-1971</a></p>
             <p><a className="footer-email-link" href="mailto:comercial@varandaype.com">comercial@varandaype.com</a></p>
           </div>
-          <div>
-            <h3>Navegue</h3>
-            <nav className="footer-nav" aria-label="Links do site">
-              <a href="/menu/">Cardápio</a>
-              <a href="/delivery/">Delivery</a>
-              <a href="/horarios/">Horários</a>
-              <a href="/marmitaria/">Marmitaria</a>
-              <a href="/rotisseria/">Rotisseria</a>
-              <a href="/happy-hour/">Happy Hour</a>
-              <a href="/empresa/">Empresa</a>
-              <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
-              <a href="/privacidade/">Privacidade</a>
-              <a href="/cookies/">Cookies</a>
-            </nav>
-          </div>
-          <div>
-            <h3>Horários</h3>
-            <p>Presencial: jantar, quarta a sábado, 18h às 22h30.</p>
-            <p>Presencial: almoço, sábado e domingo, 11h às 15h.</p>
-            <p>Marmitaria / rotisseria: todos os dias, 11h às 14h30.</p>
-            <p>Delivery: consulte a faixa do dia na página de horários.</p>
-          </div>
+        </div>
+        <div className="section-inner footer-bottom">
+          <p>Garcia &amp; Co — Varanda Ypê, Campinas</p>
+          <p>Cartões de débito e crédito, Pix, Google Pay, Apple Pay e vale-refeição e alimentação.</p>
         </div>
       </footer>
     </main>
