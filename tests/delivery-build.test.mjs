@@ -15,13 +15,19 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
     assert.ok(!html.includes('{{delivery:'));
     for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(['CollectionPage','BreadcrumbList'].includes(JSON.parse(match[1])['@type']));
     for(const id of operations[op]?.destinations || []) assert.ok(html.includes(destinations[id].url.replace(/&/g,'&amp;')));
+    // Meta Pixel loader (index.html <head>) sobrevive ao strip de head das
+    // páginas de delivery: sem ele, as audiências de site não populam.
+    assert.ok(html.includes('1385099743118536'));
+    assert.ok(html.includes('connect.facebook.net/en_US/fbevents.js'));
   }
   // Perf budget for dist/delivery-assets/client.js (gzip). Started at 4096 bytes;
   // legitimate feature growth already pushed it past that twice (WhatsApp ordering +
   // opening hours, then the 2026-12-02 LGPD consent banner fix) without anyone revisiting
   // the number, so CI stayed red for unrelated reasons. Raised to 6144 on 2026-12-05 to
-  // match current size (~5.7 KB) with headroom; bump again deliberately if it's exceeded.
-  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<6144);
+  // match current size (~5.7 KB) with headroom; raised to 8192 on 2026-12-07 for the
+  // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client —
+  // bump again deliberately if it's exceeded.
+  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8192);
 });
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
