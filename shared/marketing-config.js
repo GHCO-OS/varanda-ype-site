@@ -68,9 +68,10 @@ export const intents = Object.freeze({
 export const platforms = Object.freeze({
   // iFood não tem mais loja dedicada à marmitaria (loja "Expresso" descontinuada):
   // toda intenção cai na loja do restaurante principal.
-  ifood: { name: 'iFood', cta: 'Pedir pelo iFood', destination() { return deliveryDestinations.ifood_restaurante; } },
-  '99food': { name: '99Food', cta: 'Pedir pelo 99Food', destination(intent) { return intent === 'marmita' ? deliveryDestinations.food99_marmitas : deliveryDestinations.food99_restaurante; } },
-  direto: { name: 'Pedido direto', cta: 'Pedir direto no Varanda', destination() { return deliveryDestinations.expresso_varanda; } },
+  ifood: { name: 'iFood', cta: 'Pedir pelo iFood', microcopy: 'Comida preparada todos os dias', destination() { return deliveryDestinations.ifood_restaurante; } },
+  '99food': { name: '99Food', cta: 'Pedir pelo 99Food', microcopy: 'Comida preparada todos os dias', destination(intent) { return intent === 'marmita' ? deliveryDestinations.food99_marmitas : deliveryDestinations.food99_restaurante; } },
+  // "Pedido direto" = direto da loja (cardápio online próprio, sem app intermediário).
+  direto: { name: 'Pedido direto', cta: 'Pedir direto da loja', microcopy: 'Direto da cozinha do Varanda Ypê, sem intermediário', destination() { return deliveryDestinations.expresso_varanda; } },
 });
 
 export const redirectTargets = Object.freeze({

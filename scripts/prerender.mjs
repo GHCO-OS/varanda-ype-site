@@ -35,20 +35,6 @@ const pages = [
     imageAlt: "Prato família com costela e picanha do Varanda Ypê em Campinas",
   },
   {
-    route: "/empresa",
-    file: path.join("empresa", "index.html"),
-    title: "Varanda Ypê para Empresas | Refeições corporativas em Campinas",
-    description:
-      "Pedidos para empresas no Varanda Ypê em Campinas: almoço para equipes, reuniões, volume sob consulta, pratos executivos, porções e chopp.",
-    canonical: "https://varandaype.com/empresa/",
-    image: "https://varandaype.com/pratos/fraldinha.webp",
-    imageAlt: "Fraldinha servida no Varanda Ypê em Campinas",
-    preload: {
-      srcset: "/pratos/fraldinha-sm.webp 420w, /pratos/fraldinha.webp 600w",
-      sizes: "(max-width: 640px) 420px, 600px",
-    },
-  },
-  {
     route: "/delivery",
     file: path.join("delivery", "index.html"),
     title: "Delivery Varanda Ypê | iFood, 99Food e pedido direto",
@@ -80,7 +66,7 @@ const pages = [
   {
     route: "/almoco-jardim-aurelia", file: path.join("almoco-jardim-aurelia", "index.html"),
     title: "Almoço no Jardim Aurélia, Campinas | Varanda Ypê",
-    description: "Almoço no Jardim Aurélia com grelhados, massas, risotos, pratos para a família, marmitaria e atendimento para empresas.",
+    description: "Almoço no Jardim Aurélia com grelhados, massas, risotos, pratos para a família, e marmitaria.",
     canonical: "https://varandaype.com/almoco-jardim-aurelia/",
     image: "https://varandaype.com/pratos/fraldinha.webp",
     imageAlt: "Fraldinha servida no almoço do Varanda Ypê em Campinas",

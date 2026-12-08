@@ -67,21 +67,6 @@ function NatalCostelaImage({ priority = false, sizes = natalCostelaPhoto.sizes }
   );
 }
 
-function PaymentMethods() {
-  return <section className="payments-section" aria-labelledby="payments-title">
-    <div className="section-inner">
-      <p className="section-label">Pagamento</p>
-      <h2 id="payments-title">Pague do jeito que for melhor para você</h2>
-      <p className="payments-intro">Na loja, aceitamos cartões de débito e crédito, Pix, Google Pay e Apple Pay quando disponíveis no terminal.</p>
-      <div className="payments-grid">
-        <div><h3>Cartões e Pix</h3><p>Débito, crédito e Pix.</p></div>
-        <div><h3>Vale-alimentação e refeição</h3><p>Pluxee (Sodexo), Ticket, VR, Verocard, Alelo, Ben Visa Vale, Caju, Flash, Swile e outros, conforme credenciamento e disponibilidade.</p></div>
-        <div><h3>Pedidos por aplicativo</h3><p>iFood e 99Food têm políticas próprias de voucher. Confira no aplicativo se o seu benefício é aceito; o pagamento é processado pela plataforma, não pela loja.</p></div>
-      </div>
-    </div>
-  </section>;
-}
-
 // Fixed, site-wide call-to-action. Renders once at the App root so it's on
 // every route, including a subtle entrance so it doesn't just "pop" over content.
 // Phone-only bottom bar (CSS shows it ≤640px and hides the floating bubble there):
@@ -398,15 +383,10 @@ export const productPages = [
         "Rotisseria e pedidos do dia",
         "A disponibilidade de pratos pode variar conforme a operação. O ideal é consultar o canal de pedido ou falar com a equipe para confirmar as opções do dia.",
       ],
-      [
-        "Também para empresas",
-        "Empresas e equipes podem conversar com o Varanda Ypê sobre volume, datas, retirada ou entrega de refeições no almoço.",
-      ],
     ],
     faqs: [
       ["Qual é o horário das marmitas?", "A marmitaria e rotisseria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30."],
       ["Tem marmita no Jardim Aurélia?", "Sim. O Varanda Ypê fica no Jardim Aurélia, em Campinas."],
-      ["Empresas podem pedir marmitas?", "Sim. Pedidos para equipes e volumes maiores podem ser combinados com antecedência."],
     ],
   },
   {
@@ -414,22 +394,22 @@ export const productPages = [
     eyebrow: "Carnes por kg",
     title: "Carnes por kg em Campinas",
     intro:
-      "Carnes assadas e grelhadas para encomendas, almoço de família, empresas e refeições em volume sob consulta no Varanda Ypê.",
+      "Carnes assadas e grelhadas para encomendas, almoço de família e confraternizações, sob consulta no Varanda Ypê.",
     image: "/pratos/chorizo.webp",
     imageAlt: "Carne grelhada do Varanda Ypê para pedidos por kg",
-    menuAnchor: "/empresa/",
+    menuAnchor: whatsappUrl,
     orderLabel: "Consultar pedido",
     metaTitle: "Carnes por kg em Campinas | Varanda Ypê",
     metaDescription:
-      "Carnes por kg em Campinas sob consulta no Varanda Ypê: opções para família, empresas, almoço, encomendas e eventos no Jardim Aurélia.",
+      "Carnes por kg em Campinas sob consulta no Varanda Ypê: opções para família, almoço, encomendas e confraternizações no Jardim Aurélia.",
     sections: [
       [
         "Pedidos sob consulta",
         "Para carnes por kg, o melhor caminho é falar com a equipe e informar data, quantidade de pessoas, tipo de carne e se o pedido será retirado ou entregue.",
       ],
       [
-        "Para família e empresas",
-        "A proposta atende ocasiões como almoço em família, reuniões, confraternizações e equipes que precisam organizar refeições com antecedência.",
+        "Para a família",
+        "A proposta atende ocasiões como almoço em família, confraternizações e encontros que precisam ser organizados com antecedência.",
       ],
       [
         "Cardápio brasileiro",
@@ -438,7 +418,6 @@ export const productPages = [
     ],
     faqs: [
       ["O Varanda Ypê vende carnes por kg?", "Pedidos de carnes por kg devem ser consultados diretamente com a equipe, conforme data, volume e disponibilidade."],
-      ["Serve para empresas?", "Sim. A casa atende consultas para refeições corporativas e pedidos em volume."],
       ["Como faço orçamento?", "Fale pelo WhatsApp do Varanda Ypê e informe quantidade, data, horário e tipo de refeição."],
     ],
   },
@@ -481,29 +460,29 @@ const discoveryPages = [
   {
     slug: "delivery-varanda-ype-campinas",
     eyebrow: "Delivery e apps",
-    title: "Encontre o Varanda Ypê nos apps e nas buscas",
+    title: "Peça o Varanda Ypê em casa ou retire na loja",
     intro:
-      "Procure por Varanda Ypê - Marmitas, Executivos & Grelhados no iFood e no 99Food. Em mapas e buscas locais, procure também por Varanda Ypê ou Varanda Ype em Campinas.",
+      "Escolha o canal que preferir para pedir marmitas, executivos e grelhados do Varanda Ypê, em Campinas.",
     image: "/pratos/chorizo.webp",
     imageAlt: "Prato executivo do Varanda Ypê disponível para pedido em Campinas",
     sections: [
       [
-        "Nome igual em todos os lugares",
-        "No iFood e no 99Food, o nome da loja é Varanda Ypê - Marmitas, Executivos & Grelhados. No Google e nos mapas, use também Varanda Ypê ou Varanda Ype junto de Jardim Aurélia ou Campinas.",
+        "Direto da loja",
+        "Peça direto da cozinha do Varanda Ypê, pelo nosso cardápio online. Dúvidas e disponibilidade do dia, pelo WhatsApp.",
       ],
       [
-        "Canais de pedido conhecidos",
-        "O site aponta para iFood, 99Food e Expresso Varanda Ypê, além do WhatsApp oficial para tirar dúvidas, reservar mesa e confirmar disponibilidade.",
+        "iFood e 99Food",
+        "Também estamos no iFood e no 99Food, como Varanda Ypê - Marmitas, Executivos & Grelhados.",
       ],
       [
-        "Endereço para sugestão de local",
-        "O endereço da casa é Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP. Manter esse dado igual nos apps ajuda os sistemas a reconhecerem o mesmo estabelecimento.",
+        "Retirada na casa",
+        "Prefere buscar? A retirada é na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas.",
       ],
     ],
     faqs: [
-      ["Como procurar o Varanda Ypê nos apps?", "No iFood e no 99Food, busque por Varanda Ypê - Marmitas, Executivos & Grelhados. Em mapas, use Varanda Ypê, Jardim Aurélia ou o endereço Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Campinas."],
-      ["Quais canais de pedido aparecem no site?", "O site direciona para iFood, 99Food, Expresso Varanda Ypê e WhatsApp oficial."],
-      ["Por que o nome sem acento também aparece?", "Alguns apps e pesquisas tratam acentos de forma diferente. Usar Varanda Ypê e Varanda Ype ajuda a conectar buscas com e sem acento."],
+      ["Como peço o Varanda Ypê?", "Escolha entre pedir direto da loja, pelo iFood ou pelo 99Food. O cardápio completo está no site."],
+      ["Qual o horário do delivery?", "Segunda, 11h às 14h. Terça a quinta, 11h às 14h30 e 18h às 22h. Sexta e sábado, 11h às 14h30 e 18h às 22h30. Domingo, 11h às 15h."],
+      ["Posso retirar na loja?", "Sim. A retirada é no endereço do restaurante, no Jardim Aurélia."],
     ],
   },
   {
@@ -534,9 +513,8 @@ const discoveryPages = [
     sections: [
       ["Almoço bem servido", "O cardápio reúne carnes grelhadas, frango, peixe, massas, risotos e acompanhamentos brasileiros. Consulte os itens e preços atuais antes de vir ou pedir."],
       ["Presencial e marmitaria", "O almoço presencial acontece aos sábados e domingos, das 11h às 15h. A marmitaria funciona todos os dias (segunda das 11h às 14h; terça a domingo das 11h às 14h30), sujeita à disponibilidade do dia."],
-      ["Almoço para equipes", "Empresas e grupos podem conversar com a equipe sobre quantidade, data, retirada ou entrega. Pedidos maiores devem ser combinados com antecedência."],
     ],
-    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30. Confirme os itens disponíveis no dia."], ["O Varanda Ypê atende empresas?", "Sim. A casa recebe consultas para refeições de equipes, reuniões e pedidos em volume."]],
+    faqs: [["Que horas é servido o almoço presencial?", "Aos sábados e domingos, das 11h às 15h."], ["Há almoço durante a semana?", "A marmitaria atende todos os dias: segunda das 11h às 14h e de terça a domingo das 11h às 14h30. Confirme os itens disponíveis no dia."]],
   },
   {
     slug: "restaurante-com-espaco-kids-campinas",
@@ -617,8 +595,6 @@ const footerSocialIconPaths = {
     "M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.065.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.637-.248 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2Zm0 1.802c-2.67 0-2.987.01-4.04.059-.976.045-1.505.207-1.858.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.858-.05 1.053-.059 1.37-.059 4.039 0 2.67.01 2.986.059 4.04.045.976.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.353.137.882.3 1.858.344 1.053.05 1.37.059 4.04.059 2.67 0 2.987-.01 4.04-.059.976-.045 1.505-.207 1.858-.344.467-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.858.05-1.053.059-1.37.059-4.04 0-2.669-.01-2.986-.059-4.04-.045-.975-.207-1.504-.344-1.857a3.09 3.09 0 0 0-.748-1.15 3.096 3.096 0 0 0-1.15-.748c-.353-.137-.882-.299-1.858-.344-1.053-.05-1.37-.059-4.04-.059Zm0 3.063a5.135 5.135 0 1 1 0 10.27 5.135 5.135 0 0 1 0-10.27Zm0 1.802a3.333 3.333 0 1 0 0 6.666 3.333 3.333 0 0 0 0-6.666Zm5.338-2.001a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z",
   facebook:
     "M22 12.06C22 6.503 17.523 2 12 2S2 6.503 2 12.06c0 5.023 3.657 9.184 8.438 9.94v-7.03H7.898v-2.91h2.54V9.845c0-2.517 1.492-3.907 3.776-3.907 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.571v1.878h2.773l-.443 2.91h-2.33V22c4.78-.756 8.438-4.917 8.438-9.94Z",
-  pinterest:
-    "M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.429 1.809-2.429.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.996.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.177-4.068-2.846 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.744 2.282a.3.3 0 0 1 .069.287c-.076.316-.245.995-.278 1.134-.043.183-.144.222-.332.134-1.24-.577-2.016-2.39-2.016-3.846 0-3.131 2.275-6.008 6.556-6.008 3.443 0 6.12 2.453 6.12 5.735 0 3.422-2.158 6.175-5.153 6.175-1.006 0-1.953-.523-2.277-1.14l-.619 2.36c-.224.863-.83 1.944-1.236 2.604.93.287 1.917.442 2.941.442 5.523 0 10-4.477 10-10S17.523 2 12 2Z",
   spotify:
     "M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.213c3.809-.871 7.077-.496 9.712 1.113a.623.623 0 0 1 .207.857Zm1.223-2.722a.779.779 0 0 1-1.072.257c-2.688-1.652-6.786-2.132-9.965-1.166a.779.779 0 1 1-.452-1.49c3.63-1.102 8.147-.568 11.232 1.327a.779.779 0 0 1 .257 1.072Zm.105-2.835C14.692 9.01 9.375 8.84 6.252 9.801a.935.935 0 1 1-.545-1.789c3.584-1.089 9.448-.878 13.18 1.352a.935.935 0 0 1-.973 1.502Z",
 };
@@ -637,7 +613,6 @@ const footerSocialLinks = [
   { key: "instagram", label: "Instagram", handle: "@varandaype", href: "https://instagram.com/varandaype", highlight: true },
   { key: "whatsapp", label: "WhatsApp", handle: "Reservas e pedidos", href: whatsappUrl },
   { key: "facebook", label: "Facebook", handle: "@varandaype", href: "https://www.facebook.com/varandaype" },
-  { key: "pinterest", label: "Pinterest", handle: "@varandaype", href: "https://br.pinterest.com/varandaype/" },
   { key: "spotify", label: "Spotify", handle: "Nossa trilha sonora", href: "https://open.spotify.com/user/31xybucv7sgbpfapyybyzu7s3ozu" },
 ];
 
@@ -1124,12 +1099,6 @@ const deliveryOptions = [
   },
 ];
 
-const orderBenefits = [
-  ["Retirada ou entrega", "Escolha o canal e acompanhe o pedido pelo app."],
-  ["Cardápio com preços", "Veja pratos, porções, espetinhos e bebidas antes de pedir."],
-  ["Atendimento direto", "WhatsApp para reserva, dúvidas e pedidos para empresas."],
-];
-
 // Home "O que a casa tem" — real, in-context photography only (photo + title,
 // overlaid caption, no price/description — full menu lives on /menu/). Stock
 // product-shot photos (flat colored backdrop) are deliberately kept out so the
@@ -1145,11 +1114,17 @@ const whatHouseHasCards = [
   { title: "Chopp e porções", image: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.jpg", smImage: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas-sm.jpg", size: "wide" },
 ];
 
-const visitHours = [
-  ["Almoço presencial", "Sábado e domingo, 11h às 15h"],
-  ["Jantar presencial", "Quarta, quinta, sexta e sábado, 18h às 22h30"],
-  ["Marmitaria / rotisseria", "Segunda: 11h às 14h · Terça a domingo: 11h às 14h30"],
-  ["Delivery", "Segunda: 11h–14h · Terça a quinta: 11h–14h30 e 18h–22h · Sexta e sábado: 11h–14h30 e 18h–22h30 · Domingo: 11h–15h"],
+const deliveryHours = [
+  ["Segunda", "11h às 14h"],
+  ["Terça a quinta", "11h às 14h30 · 18h às 22h"],
+  ["Sexta e sábado", "11h às 14h30 · 18h às 22h30"],
+  ["Domingo", "11h às 15h"],
+];
+
+const salaoHours = [
+  ["Almoço", "Sábado e domingo, 11h às 15h"],
+  ["Jantar", "Quarta a sábado, 18h às 22h30"],
+  ["Happy Hour", "Quarta e quinta, 18h às 21h"],
 ];
 
 const visitAddress = "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP";
@@ -1498,9 +1473,6 @@ export function MenuPage() {
         <a className="header-cta" href="/rotisseria/">
           Rotisseria (domingo)
         </a>
-        <a className="header-cta" href="/empresa/">
-          Empresas
-        </a>
       </header>
       <script
         type="application/ld+json"
@@ -1511,6 +1483,8 @@ export function MenuPage() {
   );
 }
 
+// Guardada para 2027 (junto com o VarandaFit): a rota /empresa foi desativada
+// (redirect em public/_redirects, fora do prerender e do sitemap).
 export function CompanyPage() {
   return (
     <main className="company-page">
@@ -1619,25 +1593,6 @@ export function CompanyPage() {
         </Reveal>
       </section>
     </main>
-  );
-}
-
-function DiscoveryLinks({ currentSlug }) {
-  return (
-    <nav className="discovery-links" aria-label="Conheça o Varanda Ypê">
-      <h2>Mais formas de conhecer a casa</h2>
-      <div>
-        {productPages.filter((page) => page.slug !== currentSlug).map((page) => (
-          <a href={`/${page.slug}/`} key={page.slug}>{page.eyebrow}</a>
-        ))}
-        {discoveryPages.filter((page) => page.slug !== currentSlug).map((page) => (
-          <a href={`/${page.slug}/`} key={page.slug}>{page.eyebrow}</a>
-        ))}
-        {currentSlug !== "rotisseria" && <a href="/rotisseria/">Rotisseria &amp; Assados</a>}
-        {currentSlug !== "natal" && <a href="/natal/">Ceia de Natal</a>}
-        <a href="/menu/">Ver cardápio completo</a>
-      </div>
-    </nav>
   );
 }
 
@@ -1755,7 +1710,6 @@ export function SatellitePage({ page }) {
           <div className="faq-grid">{page.faqs.map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div>
         </div>
       </section>
-      <div className="section-inner"><DiscoveryLinks currentSlug={page.slug} /></div>
     </main>
   );
 }
@@ -1886,7 +1840,6 @@ export function ProductPage({ page }) {
           </div>
         </div>
       </section>
-      <div className="section-inner"><DiscoveryLinks currentSlug={page.slug} /></div>
     </main>
   );
 }
@@ -1947,10 +1900,10 @@ export function HomePage() {
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="signature">Comida brasileira • Boteco • Família</p>
-            <h1>Restaurante no Jardim Aurélia para encontrar, celebrar e comer bem</h1>
+            <h1>Restaurante feito de família para famílias</h1>
             <p className="hero-text">
-              Venha aproveitar comida brasileira, espaço kids, porções e chopp em
-              Campinas. Reserve sua mesa ou conte também com delivery e marmitaria.
+              Comida brasileira de verdade, espaço kids e chopp gelado. Venha
+              ao salão no Jardim Aurélia ou peça delivery e retirada.
             </p>
             <div className="hero-actions">
               <a
@@ -1963,32 +1916,14 @@ export function HomePage() {
                 Pedir delivery
               </a>
               <a
-                className="button button-secondary home-happy-hour-button"
-                href="/happy-hour/"
-                onClick={() => trackEvent("happy_hour_click", { location: "hero" })}
+                className="button button-secondary"
+                href={reserveWhatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "hero_reserve" })}
               >
-                Happy Hour · qua e qui
+                Reservar mesa
               </a>
-            </div>
-            <a
-              className="hero-reserve-link"
-              href={reserveWhatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { location: "hero_reserve" })}
-            >
-              ou reserve sua mesa pelo WhatsApp
-            </a>
-            <div className="order-benefits" aria-label="Facilidades de pedido">
-              {orderBenefits.map(([title, text]) => (
-                <article key={title}>
-                  <span />
-                  <div>
-                    <strong>{title}</strong>
-                    <p>{text}</p>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
 
@@ -2004,6 +1939,62 @@ export function HomePage() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="ways section-cream" id="horarios" aria-label="Como aproveitar o Varanda Ypê">
+        <div className="section-inner ways-grid">
+          <article className="way-card way-delivery">
+            <p className="way-kicker">Delivery e retirada</p>
+            <h2>Peça sem sair de casa</h2>
+            <p>Direto da loja, pelo iFood ou pelo 99Food. Prefere buscar? A retirada é na casa.</p>
+            <dl className="way-hours">
+              {deliveryHours.map(([day, time]) => (
+                <div key={day}>
+                  <dt>{day}</dt>
+                  <dd>{time}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="way-actions">
+              <a
+                className="button button-primary button-delivery-hot"
+                href="/delivery/"
+                onClick={() => trackEvent("delivery_hub_click", { location: "home_ways" })}
+              >
+                Pedir delivery
+              </a>
+              <a className="way-link" href="/marmitaria/">Marmitaria</a>
+              <a className="way-link" href="/rotisseria/">Rotisseria de domingo</a>
+            </div>
+          </article>
+          <article className="way-card way-dinein">
+            <p className="way-kicker">Comer na mesa</p>
+            <h2>Venha em família</h2>
+            <p>Salão aberto, espaço kids à vista das mesas e chopp gelado.</p>
+            <dl className="way-hours">
+              {salaoHours.map(([label, time]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{time}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="way-address">{visitAddress}</p>
+            <div className="way-actions">
+              <a
+                className="button button-cream"
+                href={reserveWhatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "home_ways" })}
+              >
+                Reservar pelo WhatsApp
+              </a>
+              <a className="way-link" href={googleMapsUrl} target="_blank" rel="noreferrer">Como chegar</a>
+              <a className="way-link" href="/horarios/">Horários completos</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -2049,65 +2040,16 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="visit section-cream seam-green" id="horarios">
-        <Reveal className="section-inner experience-grid">
-          <div className="round-photo">
-            <Img
-              src="/pratos/fraldinha.webp"
-              smSrc="/pratos/fraldinha-sm.png"
-              alt="Fraldinha servida no Varanda Ypê"
-              width={600}
-              height={600}
-            />
-          </div>
-          <div>
-            <p className="section-label">Onde atende e quando</p>
-            <h2>Venha almoçar, jantar ou buscar sua marmita</h2>
-            <div className="experience-list">
-              {visitHours.map(([title, text]) => (
-                <article key={title}>
-                  <span />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="visit-address">{visitAddress}</p>
-            <div className="hero-actions">
-              <a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer">
-                Ver no mapa
-              </a>
-              <a className="button button-secondary-onlight" href="/horarios/">
-                Ver semana completa
-              </a>
-              <a
-                className="button button-delivery-hot"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("whatsapp_click", { location: "home_visit" })}
-              >
-                Reservar pelo WhatsApp
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
       <section className="about section-cream" id="ambiente">
         <div className="section-inner">
           <Reveal as="div" className="about-head">
             <div>
               <p className="section-label">Ambiente familiar</p>
-              <h2>Espaço amplo, aberto e confortável para a família inteira</h2>
+              <h2>Um salão feito para reunir a família</h2>
             </div>
             <p>
-              O Varanda Ypê foi revisado e reformado em 2026 para receber famílias
-              com mais conforto, comodidade e lazer: salão aberto, excelente
-              circulação de ar, rampas de acesso e espaço kids na visão dos
-              familiares.
+              Reformado em 2026 para a família toda: salão aberto e arejado,
+              rampas de acesso e espaço kids à vista das mesas.
             </p>
           </Reveal>
 
@@ -2115,8 +2057,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="section-inner"><DiscoveryLinks /></div>
-      <PaymentMethods />
 
       <footer className="footer" id="contato">
         <div className="section-inner footer-grid">
@@ -2164,10 +2104,10 @@ export function HomePage() {
           </div>
           <div>
             <h3>Horários</h3>
-            <p>Presencial: jantar, quarta a sábado, 18h às 22h30.</p>
-            <p>Presencial: almoço, sábado e domingo, 11h às 15h.</p>
-            <p>Marmitaria / rotisseria: segunda, 11h às 14h; terça a domingo, 11h às 14h30.</p>
-            <p>Delivery: consulte a faixa do dia na página de horários.</p>
+            <p>Salão: almoço aos sábados e domingos, 11h às 15h; jantar de quarta a sábado, 18h às 22h30.</p>
+            <p>Delivery e retirada: <a href="/horarios/">veja os horários da semana</a>.</p>
+            <h3 className="footer-subhead">Pagamento</h3>
+            <p>Cartões, Pix, Google Pay e Apple Pay. Vales-refeição e alimentação conforme credenciamento. iFood e 99Food têm regras próprias de voucher.</p>
           </div>
         </div>
       </footer>
@@ -2444,7 +2384,6 @@ export function RotisseriaPage() {
           </div>
         </div>
       </section>
-      <div className="section-inner"><DiscoveryLinks currentSlug="rotisseria" /></div>
     </main>
   );
 }
@@ -2783,7 +2722,6 @@ export function NatalPage() {
           </div>
         </div>
       </section>
-      <div className="section-inner"><DiscoveryLinks currentSlug="natal" /></div>
     </main>
   );
 }
@@ -2866,7 +2804,6 @@ export function HappyHourPage() {
       </section>
       <section className="happy-visit"><div className="section-inner"><div><p className="section-label">Vem para a Varanda</p><h2>Seu happy hour começa aqui.</h2><p>Chame a turma, escolha seu drink e aproveite o clima de boteco com comida de verdade.</p></div><a className="button button-primary" href={directionsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "happy_hour" })}>Como chegar</a></div></section>
       <section className="happy-faq"><div className="section-inner"><p className="section-label">Dúvidas frequentes</p><h2>Antes de sair</h2><div className="faq-grid">{faq.map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></div></section>
-      <div className="section-inner"><DiscoveryLinks currentSlug="happy-hour" /></div>
     </main>
   );
 }
@@ -2893,8 +2830,6 @@ function App({ initialPath } = {}) {
   let page;
   if (route === "/menu") {
     page = <MenuPage />;
-  } else if (route === "/empresa") {
-    page = <CompanyPage />;
   } else if (route === "/trabalhe-conosco") {
     page = <CareersPage />;
   } else if (route === "/privacidade") {

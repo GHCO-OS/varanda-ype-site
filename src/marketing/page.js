@@ -6,7 +6,7 @@ export function escapeHtml(value) {
 
 export function marketingMetadata(platformInput = null) {
   const platform = validPlatform(platformInput);
-  const suffix = platform ? ` no ${platforms[platform].name}` : '';
+  const suffix = platform ? (platform === 'direto' ? ' direto da loja' : ` no ${platforms[platform].name}`) : '';
   return {
     title: platform ? `Pedir Varanda Ypê${suffix}` : 'Pedir Varanda Ypê | Escolha o canal',
     description: platform ? `Escolha seu prato e peça Varanda Ypê${suffix}. Comida brasileira em Campinas.` : 'Escolha iFood, 99Food ou pedido direto para pedir Varanda Ypê em Campinas.',
@@ -44,16 +44,23 @@ export function marketingMarkup(platformInput = null, intentInput = 'default') {
     <section class="landing-hero">
       <div class="hero-copy"><a class="brand-link" href="/"><img src="/logo-icon-96.webp" width="64" height="64" alt=""><span>Varanda Ypê</span></a><p class="eyebrow">Campinas • comida brasileira</p><h1 data-hero-headline>${escapeHtml(intent.headline)}</h1><p class="hero-sub" data-hero-subheadline>${escapeHtml(intent.subheadline)}</p>
         <a id="order" class="primary-order" data-outbound="hero" data-destination-id="${escapeHtml(destination.id)}" href="${escapeHtml(destination.url)}">${escapeHtml(platformInfo.cta)}</a>
-        <p class="microcopy">Entrega rápida • comida preparada todos os dias</p>
+        <p class="microcopy">${escapeHtml(platformInfo.microcopy)}</p>
       </div>
       <div class="hero-photo"><img data-hero-image src="${escapeHtml(intent.hero)}" alt="${escapeHtml(intent.heroAlt)}" width="600" height="600" loading="eager" decoding="async" fetchpriority="high"></div>
     </section>
     <section class="popular" data-menu-section><div class="section-heading"><p class="eyebrow">Escolha pela fome</p><h2>Mais pedidos</h2></div><div class="food-grid" data-food-grid>${products}</div></section>
-    <section class="reasons" aria-label="Por que pedir"><p>Comida preparada diariamente</p><p>Opções para diferentes tamanhos de fome</p><p>Restaurante de Campinas</p><p>Compra pelo canal escolhido</p></section>
+    <section class="reasons" aria-label="Por que pedir">${reasons(platform)}</section>
     <section class="final-cta"><h2>Seu pedido está a um toque.</h2><a class="primary-order" data-outbound="final" href="${escapeHtml(destination.url)}">${escapeHtml(platformInfo.cta)}</a></section>
     ${marketingFooter()}
     <a class="sticky-order" data-outbound="sticky" href="${escapeHtml(destination.url)}">Pedir agora</a>
   </main>`;
+}
+
+function reasons(platform) {
+  const items = platform === 'direto'
+    ? ['Direto da cozinha do Varanda Ypê', 'Cardápio completo online', 'Dúvidas? A casa responde pelo WhatsApp', 'Restaurante de Campinas']
+    : ['Comida preparada diariamente', 'Opções para diferentes tamanhos de fome', 'Restaurante de Campinas', 'Compra pelo canal escolhido'];
+  return items.map(item => `<p>${escapeHtml(item)}</p>`).join('');
 }
 
 function marketingFooter() {

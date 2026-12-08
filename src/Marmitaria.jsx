@@ -3,6 +3,7 @@ import { useGsap } from "./lib/useGsap.js";
 import "./marmitaria.css";
 
 const whatsappUrl = "https://wa.me/551931991971";
+const channelUrl = "https://whatsapp.com/channel/0029VbAcHLXFSAsxCt6lly0a";
 
 // Photo + name + description only — no prices, since the marmitaria's daily
 // options vary. Images are no-background product cutouts from the kitchen's
@@ -51,7 +52,7 @@ const menuSchema = {
   name: "Marmitaria Varanda Ypê",
   url: `${siteUrl}/marmitaria/`,
   inLanguage: "pt-BR",
-  description: "Opções da marmitaria do Varanda Ypê no Jardim Aurélia, em Campinas. O cardápio do dia varia; consulte pelo WhatsApp ou pelos aplicativos de delivery.",
+  description: "Opções da marmitaria do Varanda Ypê no Jardim Aurélia, em Campinas. O cardápio do dia varia e é publicado todos os dias no canal do WhatsApp.",
   provider: { "@id": `${siteUrl}/#restaurant` },
   hasMenuSection: [
     {
@@ -170,17 +171,17 @@ export function MarmitariaPage() {
           <h1>As opções da nossa marmitaria</h1>
           <p>
             Um panorama de tudo que já passou pela nossa cozinha, para você ter
-            uma ideia do que esperar. As opções disponíveis variam dia a dia —
-            fale com a gente para saber o cardápio de hoje.
+            uma ideia do que esperar. As opções variam dia a dia e o cardápio de
+            hoje é postado todos os dias no nosso canal do WhatsApp.
           </p>
           <div className="hero-actions">
             <a
               className="button button-primary button-delivery-hot"
-              href={whatsappUrl}
+              href={channelUrl}
               target="_blank"
               rel="noreferrer"
             >
-              Ver cardápio de hoje no WhatsApp
+              Ver cardápio de hoje no canal
             </a>
             <a className="button button-secondary" href="/delivery/marmitas/">
               Pedir pelo app
@@ -217,13 +218,13 @@ export function MarmitariaPage() {
             <p className="section-label">Pedir agora</p>
             <h2>Monte sua marmita de hoje</h2>
             <p>
-              O cardápio muda dia a dia. Chame no WhatsApp para saber as opções
-              disponíveis agora, ou acompanhe pelo app de delivery.
+              O cardápio muda dia a dia e é postado todos os dias no nosso canal do
+              WhatsApp. Entre no canal para ver o de hoje, ou peça pelo app de delivery.
             </p>
           </div>
           <div className="hero-actions">
-            <a className="button button-delivery-hot" href={whatsappUrl} target="_blank" rel="noreferrer">
-              Falar no WhatsApp
+            <a className="button button-delivery-hot" href={channelUrl} target="_blank" rel="noreferrer">
+              Entrar no canal
             </a>
             <a className="button button-secondary-onlight" href="/delivery/marmitas/">
               Ver canais de delivery

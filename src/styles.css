@@ -4491,3 +4491,31 @@ body:has(.natal-page) { min-width: 0; }
   .natal-steps { grid-template-columns: 1fr; }
   .natal-page .hero-actions .button { width: 100%; justify-content: center; text-align: center; }
 }
+
+/* Home: dois jeitos de aproveitar (delivery/retirada em vinho, salão em verde). */
+.ways { padding: 56px 0 24px; }
+.ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.way-card { display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 22px; color: var(--cream-soft); box-shadow: 0 18px 44px rgba(8, 39, 19, 0.18); }
+.way-delivery { background: linear-gradient(150deg, var(--burgundy), #7a2530); }
+.way-dinein { background: linear-gradient(150deg, var(--green-deep), var(--green)); }
+.way-card h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.1; color: var(--cream-soft); }
+.way-card p { margin: 0; line-height: 1.5; }
+.way-kicker { font-family: "Montserrat", Arial, sans-serif; font-size: .74rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.way-hours { display: grid; gap: 8px; margin: 6px 0; padding: 14px 0; border-top: 1px solid rgba(255, 249, 233, .22); border-bottom: 1px solid rgba(255, 249, 233, .22); }
+.way-hours div { display: flex; justify-content: space-between; gap: 16px; }
+.way-hours dt { font-weight: 700; }
+.way-hours dd { margin: 0; text-align: right; }
+.way-address { font-size: .92rem; opacity: .85; }
+.way-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: auto; }
+.way-link { color: var(--cream-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.way-link:hover { color: var(--gold); }
+.button-cream { border-color: var(--cream-soft); color: var(--green-deep); background: var(--cream-soft); }
+.button-cream:hover { background: var(--gold); border-color: var(--gold); }
+.footer-subhead { margin-top: 18px; }
+@media (max-width: 760px) {
+  .ways { padding-top: 36px; }
+  .ways-grid { grid-template-columns: 1fr; }
+  .way-card { padding: 24px; }
+  .way-hours div { flex-direction: column; gap: 2px; }
+  .way-hours dd { text-align: left; }
+}

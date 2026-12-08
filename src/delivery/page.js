@@ -45,19 +45,6 @@ export function deliveryMarkup(operation = 'hub') {
     <p class="router-note">${item ? 'Cardápio, valores e entrega disponíveis no canal escolhido.' : 'Restaurante e Marmitaria têm cardápios e canais próprios.'}</p>
     ${item ? '' : '<p class="router-note router-rotisseria-note">Aos domingos: <a href="/rotisseria/">Rotisseria &amp; Assados</a>, por peso, das 11h às 15h.</p>'}
     <footer><a href="/privacidade/">Privacidade</a><details><summary>Preferências de medição</summary><p>Usamos a preferência de cookies do site. Você pode aceitar ou rejeitar a medição e os anúncios.</p><div class="router-consent"><button type="button" data-consent="denied">Rejeitar</button><button type="button" data-consent="granted">Aceitar</button></div><p data-consent-status role="status"></p></details></footer>
-    <dialog class="lead-dialog" data-lead-dialog aria-labelledby="lead-title">
-      <form method="dialog" class="lead-close-form"><button value="close" aria-label="Fechar">×</button></form>
-      <form data-lead-form>
-        <p class="router-brand">Novidades Varanda Ypê</p><h2 id="lead-title">Receba novidades e condições especiais</h2>
-        <p>Escolha como prefere receber. Não é necessário se cadastrar para fazer seu pedido.</p>
-        <label>Canal<select name="lead_type"><option value="whatsapp">WhatsApp</option><option value="email">E-mail</option><option value="both">WhatsApp e e-mail</option></select></label>
-        <label data-lead-whatsapp>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(19) 99999-9999"></label>
-        <label data-lead-email hidden>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com"></label>
-        <label class="lead-consent"><input name="lead_consent" type="checkbox" required> Aceito receber comunicações do Varanda Ypê por esses canais. Posso pedir a exclusão a qualquer momento.</label>
-        <button class="lead-submit" type="submit">Quero receber</button><p data-lead-status role="status"></p>
-        <small>Consulte a <a href="/privacidade/">Política de Privacidade</a>.</small>
-      </form>
-    </dialog>
     <pre data-debug hidden></pre>
     <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>

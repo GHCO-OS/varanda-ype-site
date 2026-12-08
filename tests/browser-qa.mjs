@@ -69,21 +69,10 @@ export async function runBrowserChecks(browser, base='http://127.0.0.1:8788') {
   assert.equal(payloads.length,0);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('vy_delivery_session')),null);
   checks.push('internal attribution preserved; reject disables transmission and clears session');
-  let leadPayload;
-  await context.route('**/api/lead-capture',async route=>{
-    if(route.request().method()==='GET') await route.fulfill({status:204});
-    else {leadPayload=route.request().postDataJSON();await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});}
-  });
-  await page.goto(base+'/delivery/marmitas/?utm_source=meta');
-  await page.evaluate(()=>document.dispatchEvent(new MouseEvent('mouseout',{clientY:0,relatedTarget:null})));
-  const leadDialog=page.locator('[data-lead-dialog]'); await leadDialog.waitFor({state:'visible'});
-  await leadDialog.locator('[name="whatsapp"]').fill('(19) 99999-9999');
-  await leadDialog.locator('[name="lead_consent"]').check();
-  await leadDialog.locator('.lead-submit').click();
-  await leadDialog.getByText('Cadastro recebido. Obrigado!').waitFor();
-  assert.equal(leadPayload.whatsapp,'(19) 99999-9999'); assert.equal(leadPayload.lead_consent,true);
-  assert.equal(await page.evaluate(()=>dataLayer.filter(e=>e.event==='lead_capture').length),1);
-  checks.push('lead dialog: exit intent, consent, API and dataLayer OK');
+  // 2026-12-08: o convite de novidades (lead dialog) saiu das páginas de delivery;
+  // o contato agora é só pelo canal do WhatsApp, no botão da home.
+  assert.equal(await page.locator('[data-lead-dialog]').count(),0);
+  checks.push('delivery pages have no newsletter dialog');
   await context.close();
   const nojs=await browser.newContext({javaScriptEnabled:false});
   const plain=await nojs.newPage();
