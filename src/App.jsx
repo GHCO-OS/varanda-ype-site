@@ -12,6 +12,7 @@ import { DeliveryAreaChecker, GeoChip } from './components/DeliveryAreaChecker.j
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
+import { getOpenStatus } from '../shared/hours.js';
 import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
 import {
   natalWhatsappUrl, natalWhatsappCatalogUrl, natalOrderInfo, natalCeias, natalCostelaPhoto,
@@ -1137,18 +1138,21 @@ const orderBenefits = [
 ];
 
 // Home "O que a casa tem" — real, in-context photography only (photo + title,
-// overlaid caption, no price/description — full menu lives on /menu/). Stock
-// product-shot photos (flat colored backdrop) are deliberately kept out so the
-// grid doesn't mix two incompatible photography styles; categories without a
-// real photo yet (marmitaria) stay off until one exists. `size` drives the
-// bento layout: "featured" is the full-width opening banner, "wide" is a
-// full-width closing banner, plain entries are the 3-across row between them.
+// short description, price only when it exists in the menu data, and a link
+// to the matching page). Stock product-shot photos (flat colored backdrop)
+// are deliberately kept out so the grid doesn't mix two incompatible
+// photography styles; categories without a real photo yet (marmitaria) stay
+// off until one exists. `size` drives the bento layout: "featured" is the
+// full-width opening banner, "wide" is a full-width closing banner, plain
+// entries are the 3-across row between them. `badge` is only used for the
+// Costela Varandeira, the house's carro-chefe (called that in the hero
+// itself) — no other card claims to be "most ordered".
 const whatHouseHasCards = [
-  { title: "Costela Varandeira", image: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg", smImage: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.jpg", size: "featured" },
-  { title: "Grelhados e executivos", image: "/pratos/frango-risoto-varanda-ype-campinas.jpg", smImage: "/pratos/frango-risoto-varanda-ype-campinas-sm.jpg" },
-  { title: "Espaço kids", image: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.jpg", smImage: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas-sm.jpg" },
-  { title: "Jantinha com espetinhos", image: "/pratos/jantinha-2-espetos-varanda-ype-campinas.jpg" },
-  { title: "Chopp e porções", image: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.jpg", smImage: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas-sm.jpg", size: "wide" },
+  { title: "Costela Varandeira", image: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg", smImage: "/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.jpg", size: "featured", description: "O carro-chefe da casa, para reunir a família à mesa.", href: "/pratos-familia-campinas/", badge: "Mais pedido" },
+  { title: "Grelhados e executivos", image: "/pratos/frango-risoto-varanda-ype-campinas.jpg", smImage: "/pratos/frango-risoto-varanda-ype-campinas-sm.jpg", description: "Grelhados, frango e risoto para o almoço e o jantar.", href: "/pratos-executivos-campinas/" },
+  { title: "Espaço kids", image: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas.jpg", smImage: "/ambiente/espaco-kids-visivel-familia-varanda-ype-campinas-sm.jpg", description: "Brinquedão à vista das mesas, para os pequenos brincarem.", href: "/restaurante-com-espaco-kids-campinas/" },
+  { title: "Jantinha com espetinhos", image: "/pratos/jantinha-2-espetos-varanda-ype-campinas.jpg", description: "2 espetos com arroz, feijão, farofa e vinagrete.", price: "R$ 35,90", href: "/jantinha-campinas/" },
+  { title: "Chopp e porções", image: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas.jpg", smImage: "/ambiente/drinks-bar-smirnoff-varanda-ype-campinas-sm.jpg", size: "wide", description: "Porções para dividir e chopp gelado no boteco.", href: "/porcoes-chopp-jardim-aurelia/" },
 ];
 
 const visitHours = [
@@ -1340,9 +1344,18 @@ function OnlineMenuContent() {
   function selectSection(sectionId, title) {
     setActiveSection(sectionId);
     setQuery("");
-    const filters = document.getElementById("menu-filters");
-    if (filters && filters.getBoundingClientRect().top < 0) {
-      filters.scrollIntoView({ block: "start", behavior: "instant" });
+    if (sectionId !== "todos") {
+      // A seção filtrada é a única renderizada: rola até a âncora dela
+      // (cada seção já tem id={section.id}; o scroll-margin-top do CSS
+      // desconta o header fixo e o cartão de filtros fixo).
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else {
+      const filters = document.getElementById("menu-filters");
+      if (filters && filters.getBoundingClientRect().top < 0) {
+        filters.scrollIntoView({ block: "start", behavior: "instant" });
+      }
     }
     trackEvent("menu_filter_select", {
       section: sectionId,
@@ -1939,6 +1952,22 @@ export function ProductPage({ page }) {
 }
 
 
+// Selo dinâmico "Aberto agora / Fechado agora", calculado a partir dos
+// horários reais da casa (shared/hours.js — os mesmos de /horarios/).
+// Recalcula a cada minuto para virar no horário certo sem recarregar.
+function OpenNowBadge() {
+  const [status, setStatus] = useState(() => getOpenStatus());
+  useEffect(() => {
+    const timer = window.setInterval(() => setStatus(getOpenStatus()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <p className={`hero-status-badge${status.open ? " is-open" : ""}`} aria-live="polite">
+      <span aria-hidden="true">{status.open ? "●" : "○"}</span> {status.detail}
+    </p>
+  );
+}
+
 export function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -1954,8 +1983,8 @@ export function HomePage() {
 
   return (
     <main>
-      <section className="hero" id="inicio">
-        <header className="site-header" aria-label="Navegação principal">
+      <header className="site-header" aria-label="Navegação principal">
+        <div className="site-header-inner">
           <a className="brand" href="/" aria-label="Início do Varanda Ypê">
             <Img src="/logo-icon-96.png" alt="" width={52} height={52} priority />
             <span>Varanda Ypê</span>
@@ -1963,10 +1992,12 @@ export function HomePage() {
           <nav id="primary-nav" className={menuOpen ? "nav-open" : ""} onClick={() => setMenuOpen(false)}>
             <a className="nav-natal-highlight" href="/natal/">Natal</a>
             <a href="/menu/">Cardápio</a>
-            <a href="/rotisseria/">Rotisseria</a>
-            <a href="/marmitaria/">Marmitaria</a>
-            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
             <a href="/delivery/">Delivery</a>
+            <a href="/marmitaria/">Marmitaria</a>
+            <a href="/rotisseria/">Rotisseria</a>
+            <a href="/horarios/">Horários</a>
+            <a href="/empresa/">Empresa</a>
+            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
           </nav>
           <button
             type="button"
@@ -1981,6 +2012,14 @@ export function HomePage() {
             <span />
           </button>
           <GeoChip />
+          <div className="header-social">
+            <a href="https://instagram.com/varandaype" target="_blank" rel="noreferrer" aria-label="Instagram do Varanda Ypê">
+              <FooterSocialIcon name="instagram" />
+            </a>
+            <a href="https://www.facebook.com/varandaype" target="_blank" rel="noreferrer" aria-label="Facebook do Varanda Ypê">
+              <FooterSocialIcon name="facebook" />
+            </a>
+          </div>
           <a
             className="header-cta"
             href={whatsappUrl}
@@ -1990,11 +2029,14 @@ export function HomePage() {
           >
             WhatsApp
           </a>
-        </header>
+        </div>
+      </header>
 
+      <section className="hero" id="inicio">
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="signature">Comida brasileira • Boteco • Família</p>
+            <OpenNowBadge />
             <h1>Restaurante no Jardim Aurélia para encontrar, celebrar e comer bem</h1>
             <p className="hero-text">
               Venha aproveitar comida brasileira, espaço kids, porções e chopp em
@@ -2011,21 +2053,28 @@ export function HomePage() {
                 Pedir delivery
               </a>
               <a
-                className="button button-secondary home-happy-hour-button"
-                href="/happy-hour/"
-                onClick={() => trackEvent("happy_hour_click", { location: "hero" })}
+                className="button button-secondary"
+                href={reserveWhatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "hero_reserve" })}
               >
-                Happy Hour · qua e qui
+                Reservar mesa
               </a>
             </div>
             <a
-              className="hero-reserve-link"
-              href={reserveWhatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { location: "hero_reserve" })}
+              className="hero-price-hook"
+              href="/jantinha-campinas/"
+              onClick={() => trackEvent("menu_click", { location: "hero_jantinha" })}
             >
-              ou reserve sua mesa pelo WhatsApp
+              Jantinha com 2 espetos · <strong>R$ 35,90</strong>
+            </a>
+            <a
+              className="hero-reserve-link"
+              href="/happy-hour/"
+              onClick={() => trackEvent("happy_hour_click", { location: "hero" })}
+            >
+              Happy Hour · qua e qui
             </a>
             <div className="order-benefits" aria-label="Facilidades de pedido">
               {orderBenefits.map(([title, text]) => (
@@ -2040,14 +2089,13 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="hero-media" aria-label="Costela Varandeira, o carro-chefe da casa">
+          <div className="hero-media" aria-label="Salão amplo e aberto do Varanda Ypê, no Jardim Aurélia">
             <div className="hero-photo">
               <Img
-                src="/pratos/prato-familia-costela-picanha-varanda-ype-campinas.jpg"
-                smSrc="/pratos/prato-familia-costela-picanha-varanda-ype-campinas-sm.jpg"
-                alt="Costela Varandeira, o prato carro-chefe do Varanda Ypê"
-                width={560}
-                height={700}
+                src="/ambiente/salao-amplo-aberto-rampas-varanda-ype-campinas.webp"
+                alt="Salão amplo e aberto do Varanda Ypê no Jardim Aurélia, em Campinas"
+                width={1280}
+                height={960}
                 priority
               />
             </div>
@@ -2079,7 +2127,7 @@ export function HomePage() {
             <h2>A casa por quem já experimentou</h2>
           </Reveal>
           <div className="gallery-grid">
-            {whatHouseHasCards.map(({ title, image, smImage, size }, index) => (
+            {whatHouseHasCards.map(({ title, image, smImage, size, description, price, href, badge }, index) => (
               <Reveal
                 as="article"
                 className={`gallery-card${size ? ` gallery-card-${size}` : ""}`}
@@ -2087,8 +2135,14 @@ export function HomePage() {
                 delay={Math.min(index, 4) * 60}
               >
                 <Img src={image} smSrc={smImage} alt={title} width={size ? 640 : 320} height={size === "featured" ? 640 : 320} />
+                {badge && <span className="gallery-card-badge">{badge}</span>}
                 <div className="gallery-card-caption">
                   <h3>{title}</h3>
+                  {description && <p>{description}</p>}
+                  <div className="gallery-card-meta">
+                    {price && <strong className="gallery-card-price">{price}</strong>}
+                    {href && <a className="gallery-card-link" href={href}>Ver mais →</a>}
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -2166,6 +2220,21 @@ export function HomePage() {
       </section>
 
       <div className="section-inner"><DiscoveryLinks /></div>
+
+      <section className="social-proof" aria-labelledby="social-proof-title">
+        <div className="section-inner social-proof-grid">
+          <div>
+            <p className="section-label">A casa por quem já foi</p>
+            <h2 id="social-proof-title">Veja avaliações no Google e siga a casa no Instagram</h2>
+            <p>As avaliações ficam no perfil do Google e o dia a dia da casa, no Instagram.</p>
+          </div>
+          <div className="hero-actions social-proof-actions">
+            <a className="button button-primary" href={googleBusinessUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("social_link_click", { channel: "google", location: "social_proof" })}>Ver avaliações no Google</a>
+            <a className="button button-secondary-onlight" href="https://instagram.com/varandaype" target="_blank" rel="noreferrer" onClick={() => trackEvent("social_link_click", { channel: "instagram", location: "social_proof" })}>Siga @varandaype</a>
+          </div>
+        </div>
+      </section>
+
       <PaymentMethods />
 
       <footer className="footer" id="contato">
@@ -2208,9 +2277,24 @@ export function HomePage() {
                 </span>
               </a>
             </div>
-            <a href="/privacidade/" className="footer-privacy-link">Privacidade</a>
-            <p>Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia</p>
+            <p>Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP · CEP 13033-010</p>
+            <p><a className="footer-email-link" href="tel:+551931991971">(19) 3199-1971</a></p>
             <p><a className="footer-email-link" href="mailto:comercial@varandaype.com">comercial@varandaype.com</a></p>
+          </div>
+          <div>
+            <h3>Navegue</h3>
+            <nav className="footer-nav" aria-label="Links do site">
+              <a href="/menu/">Cardápio</a>
+              <a href="/delivery/">Delivery</a>
+              <a href="/horarios/">Horários</a>
+              <a href="/marmitaria/">Marmitaria</a>
+              <a href="/rotisseria/">Rotisseria</a>
+              <a href="/happy-hour/">Happy Hour</a>
+              <a href="/empresa/">Empresa</a>
+              <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
+              <a href="/privacidade/">Privacidade</a>
+              <a href="/cookies/">Cookies</a>
+            </nav>
           </div>
           <div>
             <h3>Horários</h3>
