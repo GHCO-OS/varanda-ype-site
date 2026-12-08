@@ -871,16 +871,16 @@ function JobApplicationForm() {
         <div className="careers-form-row">
           <label className="careers-form-field">
             <span className="careers-form-label">Nome</span>
-            <input id="job-nome_primeiro" type="text" value={form.nome_primeiro} onChange={(event) => setField("nome_primeiro", event.target.value)} autoComplete="given-name" />
+            <input id="job-nome_primeiro" type="text" data-clarity-mask="true" value={form.nome_primeiro} onChange={(event) => setField("nome_primeiro", event.target.value)} autoComplete="given-name" />
           </label>
           <label className="careers-form-field">
             <span className="careers-form-label">Sobrenome</span>
-            <input id="job-nome_ultimo" type="text" value={form.nome_ultimo} onChange={(event) => setField("nome_ultimo", event.target.value)} autoComplete="family-name" />
+            <input id="job-nome_ultimo" type="text" data-clarity-mask="true" value={form.nome_ultimo} onChange={(event) => setField("nome_ultimo", event.target.value)} autoComplete="family-name" />
           </label>
         </div>
         <label className="careers-form-field">
           <span className="careers-form-label">WhatsApp</span>
-          <input id="job-whatsapp" type="tel" inputMode="tel" placeholder="(19) 99999-9999" value={form.whatsapp} onChange={(event) => setField("whatsapp", event.target.value)} autoComplete="tel" />
+          <input id="job-whatsapp" type="tel" data-clarity-mask="true" inputMode="tel" placeholder="(19) 99999-9999" value={form.whatsapp} onChange={(event) => setField("whatsapp", event.target.value)} autoComplete="tel" />
         </label>
         <DateFields
           legend="Data de nascimento"
@@ -891,11 +891,11 @@ function JobApplicationForm() {
         />
         <label className="careers-form-field">
           <span className="careers-form-label">CPF</span>
-          <input id="job-cpf" type="text" inputMode="numeric" placeholder="000.000.000-00" value={form.cpf} onChange={(event) => setField("cpf", event.target.value)} />
+          <input id="job-cpf" type="text" data-clarity-mask="true" inputMode="numeric" placeholder="000.000.000-00" value={form.cpf} onChange={(event) => setField("cpf", event.target.value)} />
         </label>
         <label className="careers-form-field">
           <span className="careers-form-label">Bairro onde mora</span>
-          <input id="job-bairro" type="text" value={form.bairro} onChange={(event) => setField("bairro", event.target.value)} />
+          <input id="job-bairro" type="text" data-clarity-mask="true" value={form.bairro} onChange={(event) => setField("bairro", event.target.value)} />
         </label>
       </fieldset>
 
@@ -909,7 +909,7 @@ function JobApplicationForm() {
             {form.areas_experiencia.includes("Outro") && (
               <label className="careers-form-field">
                 <span className="careers-form-label">Qual outra área?</span>
-                <input id="job-areas_experiencia_outro" type="text" value={form.areas_experiencia_outro} onChange={(event) => setField("areas_experiencia_outro", event.target.value)} />
+                <input id="job-areas_experiencia_outro" type="text" data-clarity-mask="true" value={form.areas_experiencia_outro} onChange={(event) => setField("areas_experiencia_outro", event.target.value)} />
               </label>
             )}
           </div>
