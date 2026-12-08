@@ -4491,3 +4491,23 @@ body:has(.natal-page) { min-width: 0; }
   .natal-steps { grid-template-columns: 1fr; }
   .natal-page .hero-actions .button { width: 100%; justify-content: center; text-align: center; }
 }
+
+/* Varanda Signals — checker de CEP/bairro e chip de entrega */
+.delivery-area { max-width: 720px; margin: 28px auto; padding: 20px 22px; border: 1px solid rgba(14, 53, 27, .18); border-radius: 16px; background: #fff; }
+.delivery-area label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--green, #0e351b); }
+.delivery-area-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.delivery-area input { flex: 1 1 160px; min-height: 48px; border: 1px solid #879889; border-radius: 10px; padding: 10px 12px; font: inherit; background: #fff; }
+.delivery-area button { min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--green, #0e351b); background: var(--green, #0e351b); color: #fff; font-weight: 700; cursor: pointer; }
+.delivery-area button[type="button"] { background: #fff; color: var(--green, #0e351b); }
+.delivery-area button:disabled { opacity: .55; cursor: wait; }
+.delivery-area-error { color: #b00020; font-weight: 600; margin: 10px 0 0; }
+.delivery-area-note { font-size: .85rem; opacity: .75; margin: 10px 0 0; line-height: 1.5; }
+.delivery-area--saved { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+.delivery-area--saved p { margin: 0; }
+.delivery-area-change { background: transparent; border: 0; color: var(--green, #0e351b); text-decoration: underline; font-weight: 700; cursor: pointer; }
+.delivery-area--highlight { outline: 3px solid var(--gold, #c9a84c); outline-offset: 3px; }
+.geo-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(14, 53, 27, .25); background: #fff; color: var(--green, #0e351b); font-weight: 700; font-size: .92rem; text-decoration: none; white-space: nowrap; }
+@media (max-width: 640px) {
+  .delivery-area { margin: 20px 16px; padding: 16px; }
+  .delivery-area-row button { flex: 1 1 100%; }
+}

@@ -7,6 +7,8 @@ const MarketingRouter = React.lazy(() => import('./marketing/MarketingRouter.jsx
 import { destinations } from '../shared/delivery.js';
 import { hasConsentChoice, saveConsent } from './marketing/consent.js';
 import { initMetaPixel, trackMetaViewContent } from '../shared/meta-pixel.js';
+import { initSignals, trackDishView, trackMenuSearch } from '../shared/signals.js';
+import { DeliveryAreaChecker, GeoChip } from './components/DeliveryAreaChecker.jsx';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
@@ -201,6 +203,10 @@ function trackEvent(eventName, payload = {}) {
 function MarketingTracker({ route }) {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
+    // Varanda Signals: UTM/geo passiva, scroll/tempo e personalização do
+    // WhatsApp por bairro. Idempotente; os gates de consentimento ficam
+    // dentro de trackSignal (nada é enviado sem consentimento).
+    initSignals();
     trackEvent("page_view", {
       path: route || "/",
       title: typeof document === "undefined" ? "Varanda Ypê" : document.title,
@@ -1181,7 +1187,7 @@ function MenuItem({ item, sectionId }) {
   const image = menuItemImages[item.name];
 
   return (
-    <li className="online-menu-item">
+    <li className="online-menu-item" data-menu-item data-item-name={item.name} data-item-price={item.price || ""} data-item-section={sectionId}>
       <div className="menu-item-copy">
         <div className="online-menu-line">
           <h3>{item.name}</h3>
@@ -1291,6 +1297,45 @@ function OnlineMenuContent() {
     searchableSections.filter((section) => activeSection === "todos" || section.id === activeSection),
     query,
   );
+  const visibleCountRef = useRef(0);
+  visibleCountRef.current = visibleSections.reduce((sum, section) => sum + section.items.length, 0);
+  const viewedDishes = useRef(new Set());
+  const searchTimer = useRef(null);
+
+  // Busca do cardápio: um evento Search por busca (debounce 900 ms),
+  // com a quantidade de resultados. Query com menos de 2 letras não dispara.
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) return undefined;
+    searchTimer.current = window.setTimeout(() => {
+      trackMenuSearch(q, visibleCountRef.current);
+    }, 900);
+    return () => {
+      if (searchTimer.current) window.clearTimeout(searchTimer.current);
+    };
+  }, [query]);
+
+  // ViewContent por prato: quando o item entra na tela pela primeira vez,
+  // com slug e preço (shared/signals.js). Uma vez por prato por sessão.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          const name = el.dataset.itemName;
+          if (!name || viewedDishes.current.has(name)) continue;
+          viewedDishes.current.add(name);
+          observer.unobserve(el);
+          trackDishView({ name, price: el.dataset.itemPrice }, el.dataset.itemSection);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    document.querySelectorAll("[data-menu-item]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [visibleSections]);
 
   function selectSection(sectionId, title) {
     setActiveSection(sectionId);
@@ -1501,11 +1546,13 @@ export function MenuPage() {
         <a className="header-cta" href="/empresa/">
           Empresas
         </a>
+        <GeoChip />
       </header>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildMenuSchema()) }}
       />
+      <DeliveryAreaChecker variant="menu" />
       <OnlineMenuContent />
     </main>
   );
@@ -1933,6 +1980,7 @@ export function HomePage() {
             <span />
             <span />
           </button>
+          <GeoChip />
           <a
             className="header-cta"
             href={whatsappUrl}
@@ -2006,6 +2054,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <DeliveryAreaChecker variant="home" />
 
       <section className="natal-promo-banner" aria-labelledby="natal-promo-title">
         <div className="section-inner natal-promo-grid">
