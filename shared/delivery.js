@@ -7,7 +7,7 @@ export const destinations = Object.freeze({
 });
 export const operations = Object.freeze({
   restaurante: { name: 'Restaurante Varanda Ypê', headline: 'Como você prefere pedir hoje?', description: 'Escolha seu canal de pedido.', destinations: ['expresso_varanda', 'ifood_restaurante', 'food99_restaurante'] },
-  marmitas: { name: 'Marmitas em Campinas | Varanda Ypê', headline: 'Marmitas no Jardim Aurélia, Campinas', description: 'Marmitas e marmitex de comida caseira em Campinas. Marmitaria todos os dias, das 11h às 14h30; delivery conforme a faixa de horário do dia. Consulte o cardápio online e o 99Food.', destinations: ['brendi_marmitas', 'food99_marmitas'] },
+  marmitas: { name: 'Marmitas em Campinas | Varanda Ypê', headline: 'Marmitas no Jardim Aurélia, Campinas', description: 'Marmitas e marmitex de comida caseira em Campinas. Marmitaria todos os dias no almoço (segunda até 14h; terça a domingo até 14h30); delivery conforme a faixa de horário do dia. Consulte o cardápio online e o 99Food.', destinations: ['brendi_marmitas', 'food99_marmitas'] },
 });
 export const campaignKeys = ['utm_source','utm_medium','utm_campaign','utm_id','utm_content','utm_term','utm_source_platform','gclid','gbraid','wbraid','fbclid','campaign_id','campaign_name','adgroup_id','adset_id','ad_id','ad_name','placement','site_source','keyword','matchtype','device','network'];
 export const clickKeys = ['gclid','gbraid','wbraid','fbclid'];
