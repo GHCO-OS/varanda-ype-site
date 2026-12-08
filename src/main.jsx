@@ -3,6 +3,11 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles.css";
 import { initMetaPixel } from "../shared/meta-pixel.js";
+import { initClarity } from "../shared/clarity.js";
+
+// Microsoft Clarity (heatmaps/gravações): só após consentimento de
+// analytics; sem VITE_CLARITY_PROJECT_ID configurado, não faz nada.
+initClarity();
 
 // Meta Pixel (Garcia & Co 2026): inicializa somente após consentimento de
 // publicidade; sem consentimento, aguarda o banner (vy:consent). Roda aqui,
