@@ -70,7 +70,7 @@ export function validateSignalEvent(input, now = Date.now()) {
   }
   if (input.geo !== undefined && input.geo !== null) {
     if (typeof input.geo !== 'object' || Array.isArray(input.geo)) throw new Error('invalid_geo');
-    for (const [key, value] of Object.entries(input.geo)) {
+    for (const value of Object.values(input.geo)) {
       if (value === null || value === undefined) continue;
       if (typeof value === 'number') continue;
       if (!isCleanString(String(value))) throw new Error('invalid_geo');
