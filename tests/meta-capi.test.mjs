@@ -78,6 +78,19 @@ test('sendMetaCapiEvent: com consentimento mas sem token configurado', async () 
   assert.deepEqual(result, { sent: false, reason: 'token_unavailable' });
 });
 
+test('sendMetaCapiEvent: aceita o secret salvo sob o nome antigo (META_CAPI_TOKEN, do Muse)', async () => {
+  let capturedUrl;
+  const fetchImpl = (url) => { capturedUrl = url; return Promise.resolve(new Response(null, { status: 200 })); };
+  const result = await sendMetaCapiEvent(
+    { META_CAPI_TOKEN: 'legacy-token' },
+    validPayload(),
+    fakeRequest({ cookie: 'vy_consent_state=a1d1p0' }),
+    fetchImpl,
+  );
+  assert.deepEqual(result, { sent: true });
+  assert.ok(capturedUrl.includes('legacy-token'));
+});
+
 test('sendMetaCapiEvent: envia para a Graph API com user_data de primeira parte', async () => {
   let capturedUrl, capturedBody;
   const fetchImpl = (url, init) => {

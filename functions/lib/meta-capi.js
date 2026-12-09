@@ -27,7 +27,11 @@ function consentAndIdentifiersFromCookies(request) {
 export async function sendMetaCapiEvent(env, event, request, fetchImpl = fetch) {
   const { advertising, fbp, fbc } = consentAndIdentifiersFromCookies(request);
   if (!advertising) return { sent: false, reason: 'consent_required' };
-  if (!env.META_CAPI_ACCESS_TOKEN) return { sent: false, reason: 'token_unavailable' };
+  // Aceita os dois nomes: META_CAPI_ACCESS_TOKEN é o nosso, META_CAPI_TOKEN é o
+  // nome usado pelo código revertido do Muse — se o secret já estiver salvo no
+  // Cloudflare Pages sob esse nome antigo, continua funcionando sem renomear.
+  const accessToken = env.META_CAPI_ACCESS_TOKEN || env.META_CAPI_TOKEN;
+  if (!accessToken) return { sent: false, reason: 'token_unavailable' };
 
   const userData = {
     client_ip_address: request.headers.get('CF-Connecting-IP') || undefined,
@@ -50,7 +54,7 @@ export async function sendMetaCapiEvent(env, event, request, fetchImpl = fetch) 
   };
 
   const pixelId = env.META_PIXEL_ID || DEFAULT_META_PIXEL_ID;
-  const url = `https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(env.META_CAPI_ACCESS_TOKEN)}`;
+  const url = `https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`;
   try {
     const response = await fetchImpl(url, {
       method: 'POST',
