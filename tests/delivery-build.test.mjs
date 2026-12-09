@@ -27,8 +27,9 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
   // match current size (~5.7 KB) with headroom; raised to 8192 on 2026-12-07 for the
   // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client; raised to
   // 8500 on 2026-12-09 for the Meta CAPI relay (shared/meta-capi-event.js) added to the
-  // same module — bump again deliberately if it's exceeded.
-  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8500);
+  // same module; raised to 9000 on 2026-12-09 for the auto-on opt-out machinery
+  // (src/marketing/consent.js) — bump again deliberately if it's exceeded.
+  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<9000);
 });
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
@@ -48,6 +49,13 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // Grelhados e executivos), and the 2026-12-05 "Ceia de Natal" launch (nav link,
   // and the natal-promo-banner section linking to /natal/), followed by the
   // supplied boneless-roast photo with a responsive, versioned image component, and the
+  // 2026-12-08 editorial refresh (family tagline, delivery-first hero, two colored cards for
+  // delivery/retirada vs. salão, no order-benefits strip, no discovery-links or payments
+  // blocks on the home, no Pinterest, Empresas parked for 2027), and the 2026-12-09
+  // footer "Gerenciar cookies" link (reopens the consent dialog via
+  // vy:open-cookie-settings instead of a permanent floating pill), renamed on
+  // 2026-12-09 to "Privacidade e rastreamento" for the auto-on tracking
+  // opt-out control.
   // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30), and the
   // 2026-12-08 editorial refresh (family tagline, delivery-first hero, two colored cards for
   // delivery/retirada vs. salão, no order-benefits strip, no discovery-links or payments
@@ -59,5 +67,5 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'99c75f7621494125613bb8a2b6ceecf1bc033b11d17c523bdc744d9c09af7d67');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'7a396672dc1aa92d62c046deaf1e3240243834afcfc63179f39f9e5a62f61939');
 });

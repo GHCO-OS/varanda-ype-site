@@ -55,7 +55,20 @@ function fakeRequest({ cookie = '', cf = {}, headers = {} } = {}) {
   };
 }
 
-test('sendMetaCapiEvent: sem consentimento de publicidade nunca chama a Graph API', async () => {
+test('sendMetaCapiEvent: com opt-out (cookie vy_tracking_optout) nunca chama a Graph API', async () => {
+  let called = false;
+  const fetchImpl = () => { called = true; return Promise.reject(new Error('should not be called')); };
+  const result = await sendMetaCapiEvent(
+    { META_CAPI_ACCESS_TOKEN: 'token' },
+    validPayload(),
+    fakeRequest({ cookie: 'vy_tracking_optout=1' }),
+    fetchImpl,
+  );
+  assert.deepEqual(result, { sent: false, reason: 'consent_required' });
+  assert.equal(called, false);
+});
+
+test('sendMetaCapiEvent: com consent_state advertising=0 explícito também bloqueia', async () => {
   let called = false;
   const fetchImpl = () => { called = true; return Promise.reject(new Error('should not be called')); };
   const result = await sendMetaCapiEvent(
@@ -66,6 +79,19 @@ test('sendMetaCapiEvent: sem consentimento de publicidade nunca chama a Graph AP
   );
   assert.deepEqual(result, { sent: false, reason: 'consent_required' });
   assert.equal(called, false);
+});
+
+test('sendMetaCapiEvent: auto-on — sem cookie de consentimento envia para a Graph API', async () => {
+  let called = false;
+  const fetchImpl = () => { called = true; return Promise.resolve(new Response(JSON.stringify({ events_received: 1 }), { status: 200 })); };
+  const result = await sendMetaCapiEvent(
+    { META_CAPI_ACCESS_TOKEN: 'token' },
+    validPayload(),
+    fakeRequest({ cookie: '' }),
+    fetchImpl,
+  );
+  assert.deepEqual(result, { sent: true });
+  assert.equal(called, true);
 });
 
 test('sendMetaCapiEvent: com consentimento mas sem token configurado', async () => {

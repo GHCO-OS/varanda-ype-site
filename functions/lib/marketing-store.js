@@ -49,9 +49,12 @@ export function serverEvent(request, input = {}) {
   const url = new URL(request.url);
   const cookies = parseCookies(request);
   const consentState = /^a([01])d([01])p([01])$/.exec(cookies.vy_consent_state || '');
-  const analytics = consentState?.[1] === '1' && uuid.test(cookies.vy_vid);
-  const advertising = consentState?.[2] === '1';
-  const personalization = consentState?.[3] === '1';
+  // Auto-on (09/12/2026): a medição está ligada salvo opt-out explícito
+  // (cookie vy_tracking_optout=1 ou vy_consent_state com analytics=0).
+  const optedOut = cookies.vy_tracking_optout === '1' || (consentState !== null && consentState[1] === '0');
+  const analytics = !optedOut && (consentState === null || consentState[1] === '1') && uuid.test(cookies.vy_vid);
+  const advertising = !optedOut && (consentState === null || consentState[2] === '1');
+  const personalization = !optedOut && (consentState === null || consentState[3] === '1');
   const safeUrl = new URL(url.origin + url.pathname);
   for (const [key, value] of Object.entries(normalizeCampaign(url.search, advertising))) safeUrl.searchParams.set(key, value);
   return {

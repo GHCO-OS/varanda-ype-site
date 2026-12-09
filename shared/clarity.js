@@ -1,12 +1,15 @@
 // Microsoft Clarity — gravação de sessão e mapas de calor.
 //
-// Mesmo fluxo de consentimento do Meta Pixel (shared/meta-pixel.js): só
-// inicializa após o visitante aceitar (vy_consent_v2.analytics, o mesmo
-// banner de cookies LGPD). Sem consentimento, fica esperando o evento de
-// consentimento (vy:consent / vy:consent-changed) e nunca carrega o script.
+// Mesmo modelo do Meta Pixel (shared/meta-pixel.js): inicializa no
+// carregamento da página (auto-on, decisão do dono do site em 09/12/2026,
+// risco LGPD assumido), salvo opt-out do visitante (vy_tracking_optout,
+// ver src/marketing/consent.js). Ao optar por sair, o Clarity é pausado
+// com clarity('consent', false) e o script não é carregado.
 //
 // Node-safe: tudo que toca window/document é guardado, para o prerender
 // (renderToString) e os testes (node:test) não quebrarem.
+
+import { isTrackingOptedOut } from '../src/marketing/consent.js';
 
 export const CLARITY_PROJECT_ID = 'zpo0zutnpr';
 
@@ -24,17 +27,21 @@ function readStorage(win, key) {
   }
 }
 
-/** Verdadeiro somente quando o visitante aceitou análise (LGPD). */
+/** Verdadeiro salvo opt-out do visitante. Sem escolha registrada, o
+ *  rastreamento já nasce ligado (auto-on, 09/12/2026); uma escolha
+ *  explícita antiga de rejeitar análise continua sendo respeitada. */
 export function hasAnalyticsConsent(win) {
   const w = getWin(win);
   if (!w) return false;
+  if (isTrackingOptedOut(w)) return false;
   try {
     const stored = JSON.parse(readStorage(w, 'vy_consent_v2'));
     if (stored && stored.version === 2) return stored.analytics === true;
   } catch {
     /* Cai para o legado abaixo. */
   }
-  return readStorage(w, 'vy_consent') === 'granted';
+  if (readStorage(w, 'vy_consent') === 'denied') return false;
+  return true;
 }
 
 function clarityAlreadyInitialized(win) {
@@ -65,15 +72,28 @@ function bindConsentListeners(win) {
   const onConsent = (event) => {
     const detail = event?.detail;
     const granted = detail ? detail.analytics === true : hasAnalyticsConsent(win);
-    if (granted) initClarity(win);
+    if (granted) {
+      if (win.__vyClarityRevoked && typeof win.clarity === 'function') {
+        try { win.clarity('consent', true); } catch { /* Segue para o init. */ }
+        win.__vyClarityRevoked = false;
+      }
+      initClarity(win);
+      return;
+    }
+    // Opt-out em tempo de execução: pausa a coleta do Clarity.
+    if (typeof win.clarity === 'function') {
+      try { win.clarity('consent', false); } catch { /* Nada a pausar. */ }
+      win.__vyClarityRevoked = true;
+    }
   };
   win.addEventListener('vy:consent', onConsent);
   win.addEventListener('vy:consent-changed', onConsent);
 }
 
 /**
- * Inicializa o Clarity quando há consentimento de análise.
- * Retorna 'initialized' | 'already-initialized' | 'awaiting-consent' |
+ * Inicializa o Clarity no carregamento da página (auto-on, 09/12/2026),
+ * salvo opt-out do visitante.
+ * Retorna 'initialized' | 'already-initialized' | 'opted-out' |
  * 'unavailable' (sem window/document: prerender, testes, SSR).
  */
 export function initClarity(win) {
@@ -85,7 +105,7 @@ export function initClarity(win) {
   }
   if (!hasAnalyticsConsent(w)) {
     bindConsentListeners(w);
-    return 'awaiting-consent';
+    return 'opted-out';
   }
   loadClarityScript(w);
   w.__vyClarityId = CLARITY_PROJECT_ID;

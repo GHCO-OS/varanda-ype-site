@@ -194,16 +194,23 @@
     },
     -->
     <title>Varanda Ypê | Restaurante no Jardim Aurélia, Campinas</title>
-    <!-- Consent Mode v2 defaults run before GTM. Optional storage remains denied
-         until the visitor makes a granular choice. -->
+    <!-- Consent Mode v2 defaults run before GTM. Rastreamento automático
+         (auto-on, decisão do dono do site em 09/12/2026, risco LGPD
+         assumido): o armazenamento opcional já nasce "granted", salvo
+         opt-out explícito do visitante (localStorage/cookie
+         vy_tracking_optout=1) ou escolha anterior registrada de rejeitar
+         tudo. Quem opta por sair desliga tudo de verdade — ver
+         src/marketing/consent.js (setTrackingOptOut). -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      var vyConsent = { analytics: false, advertising: false, personalization: false };
+      var vyConsent = { analytics: true, advertising: true, personalization: true };
       try {
         var storedConsent = JSON.parse(localStorage.getItem("vy_consent_v2"));
         if (storedConsent && storedConsent.version === 2) vyConsent = storedConsent;
         else if (localStorage.getItem("vy_consent") === "granted") vyConsent = { analytics: true, advertising: true, personalization: true };
+        else if (localStorage.getItem("vy_consent") === "denied") vyConsent = { analytics: false, advertising: false, personalization: false };
+        if (localStorage.getItem("vy_tracking_optout") === "1" || /(?:^|;\s*)vy_tracking_optout=1(?:;|$)/.test(document.cookie)) vyConsent = { analytics: false, advertising: false, personalization: false };
       } catch (e) {}
       gtag("consent", "default", {
         ad_storage: vyConsent.advertising ? "granted" : "denied",
@@ -225,10 +232,11 @@
     <!-- End Google Tag Manager -->
     <!-- Meta Pixel — Garcia & Co 2026 (1385099743118536). Só o loader oficial
          aqui, sem init: a inicialização (init + PageView) acontece em
-         shared/meta-pixel.js, somente após consentimento de publicidade
-         (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies). Se o GTM
-         passar a carregar o pixel, a guarda em shared/meta-pixel.js detecta
-         o ID já inicializado e não re-inicializa (sem PageView duplicado).
+         shared/meta-pixel.js, no carregamento da página (auto-on, decisão
+         do dono do site em 09/12/2026), salvo opt-out do visitante
+         (vy_tracking_optout). Se o GTM passar a carregar o pixel, a guarda
+         em shared/meta-pixel.js detecta o ID já inicializado e não
+         re-inicializa (sem PageView duplicado).
          O <noscript> abaixo é o comportamento padrão da Meta para
          visitantes sem JavaScript. -->
     <script>

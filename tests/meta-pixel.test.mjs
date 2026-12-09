@@ -13,7 +13,7 @@ import {
   trackMetaViewContent,
 } from '../shared/meta-pixel.js';
 
-function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}) {
+function fakeWin({ consent = null, optout = null, pathname = '/menu', pixelsInState = [] } = {}) {
   const calls = [];
   const fetchCalls = [];
   const store = {};
@@ -24,21 +24,25 @@ function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}
   } else if (consent === 'legacy') {
     store.vy_consent = 'granted';
   }
+  if (optout === 'storage' || optout === true) store.vy_tracking_optout = '1';
+  const doc = {
+    cookie: optout === 'cookie' ? 'vy_tracking_optout=1' : '',
+    querySelector: () => null,
+    createElement: () => ({ setAttribute() {} }),
+    head: { appendChild() {} },
+    getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }],
+    addEventListener: () => {},
+  };
   const listeners = {};
   const fbq = (...args) => { calls.push(args); };
   fbq.getState = () => ({ pixels: pixelsInState.map((id) => ({ id })) });
   return {
     win: {
-      localStorage: { getItem: (key) => store[key] ?? null, setItem: (k, v) => { store[k] = v; } },
+      localStorage: { getItem: (key) => store[key] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } },
       location: { pathname, href: `https://varandaype.com${pathname}` },
-      document: {
-        querySelector: () => null,
-        createElement: () => ({ setAttribute() {} }),
-        head: { appendChild() {} },
-        getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }],
-        addEventListener: () => {},
-      },
+      document: doc,
       addEventListener: (type, fn) => { listeners[type] = fn; },
+      dispatchEvent: () => {},
       fbq,
       fetch: (url, init) => { fetchCalls.push([url, init]); return Promise.resolve(new Response(null, { status: 202 })); },
     },
@@ -46,8 +50,15 @@ function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}
     fetchCalls,
     listeners,
     fireConsent: (detail) => {
-      // Espelha saveConsent(): grava a escolha ANTES de disparar o evento.
-      if (detail?.advertising) store.vy_consent_v2 = JSON.stringify({ version: 2, analytics: true, advertising: true, personalization: false });
+      // Espelha setTrackingOptOut()/saveConsent(): a flag de opt-out é
+      // escrita ANTES de disparar o evento.
+      if (detail?.advertising) {
+        delete store.vy_tracking_optout;
+        doc.cookie = '';
+        store.vy_consent_v2 = JSON.stringify({ version: 2, analytics: true, advertising: true, personalization: false });
+      } else if (detail) {
+        store.vy_tracking_optout = '1';
+      }
       listeners['vy:consent']?.({ detail });
     },
   };
@@ -82,18 +93,31 @@ test('routeCategory: rotas conhecidas e slugs de produto caem em menu', () => {
   assert.equal(routeCategory('/trabalhe-conosco'), 'empresa');
 });
 
-test('hasAdvertisingConsent: v2, legado e sem escolha', () => {
+test('hasAdvertisingConsent: auto-on por padrão, opt-out bloqueia, escolha antiga respeitada', () => {
   assert.equal(hasAdvertisingConsent(fakeWin({ consent: 'ads' }).win), true);
+  // Escolha explícita antiga de rejeitar continua valendo.
   assert.equal(hasAdvertisingConsent(fakeWin({ consent: 'denied' }).win), false);
   assert.equal(hasAdvertisingConsent(fakeWin({ consent: 'legacy' }).win), true);
-  assert.equal(hasAdvertisingConsent(fakeWin().win), false);
+  // Sem escolha registrada: rastreamento já nasce ligado (auto-on).
+  assert.equal(hasAdvertisingConsent(fakeWin().win), true);
+  // Opt-out bloqueia, por localStorage ou por cookie.
+  assert.equal(hasAdvertisingConsent(fakeWin({ optout: 'storage' }).win), false);
+  assert.equal(hasAdvertisingConsent(fakeWin({ optout: 'cookie' }).win), false);
   assert.equal(hasAdvertisingConsent(), false);
 });
 
-test('initMetaPixel: sem consentimento aguarda o banner e não inicializa', () => {
+test('initMetaPixel: sem escolha inicializa no load (auto-on)', () => {
   const { win, calls } = fakeWin();
-  assert.equal(initMetaPixel(win), 'awaiting-consent');
+  assert.equal(initMetaPixel(win), 'initialized');
+  assert.ok(calls.some((c) => c[0] === 'init' && c[1] === META_PIXEL_ID));
+  assert.ok(calls.some((c) => c[0] === 'track' && c[1] === 'PageView'));
+});
+
+test('initMetaPixel: com opt-out não inicializa nem dispara nada', () => {
+  const { win, calls, fetchCalls } = fakeWin({ optout: true });
+  assert.equal(initMetaPixel(win), 'opted-out');
   assert.ok(!calls.some(([name]) => name === 'init'));
+  assert.equal(fetchCalls.length, 0);
 });
 
 test('initMetaPixel: com consentimento inicializa uma vez (init + PageView + ViewContent)', () => {
@@ -113,11 +137,22 @@ test('initMetaPixel: pixel já inicializado por outro loader (ex.: GTM) não re-
   assert.ok(!calls.some(([name]) => name === 'init'));
 });
 
-test('initMetaPixel: aceitar no banner depois do load inicializa o pixel', () => {
-  const { win, calls, fireConsent } = fakeWin();
-  assert.equal(initMetaPixel(win), 'awaiting-consent');
+test('initMetaPixel: opt-out no load e opt-in depois inicializa o pixel', () => {
+  const { win, calls, fireConsent } = fakeWin({ optout: true });
+  assert.equal(initMetaPixel(win), 'opted-out');
   fireConsent({ advertising: true });
   assert.ok(calls.some((c) => c[0] === 'init' && c[1] === META_PIXEL_ID));
+});
+
+test('opt-out em tempo de execução revoga o pixel e trava os eventos', () => {
+  const { win, calls, fetchCalls, fireConsent } = fakeWin({ consent: 'ads', pathname: '/' });
+  assert.equal(initMetaPixel(win), 'initialized');
+  fireConsent({ advertising: false });
+  assert.ok(calls.some((c) => c[0] === 'consent' && c[1] === 'revoke'));
+  const fetchCount = fetchCalls.length;
+  assert.equal(onWhatsAppClick('reserva', 'hero', win), false);
+  assert.equal(fetchCalls.length, fetchCount);
+  assert.ok(!calls.some((c) => c[1] === 'Lead'));
 });
 
 test('Lead e InteressePedido: disparam uma vez e deduplicam o clique repetido', () => {
@@ -164,7 +199,7 @@ test('trackMetaViewContent: deduplica a rota consecutiva e aceita rota nova', ()
   assert.equal(calls.filter((c) => c[1] === 'ViewContent').length, 2);
 });
 
-test('CAPI relay: mesmo event_id do fbq, só para eventos permitidos, nunca sem consentimento', () => {
+test('CAPI relay: mesmo event_id do fbq, só para eventos permitidos, nunca com opt-out', () => {
   const { win, calls, fetchCalls } = fakeWin({ consent: 'ads', pathname: '/' });
   initMetaPixel(win);
   const pageViewFetch = fetchCalls.find(([, init]) => JSON.parse(init.body).event_name === 'PageView');
@@ -184,8 +219,8 @@ test('CAPI relay: mesmo event_id do fbq, só para eventos permitidos, nunca sem 
   assert.ok(!fetchCalls.some(([, init]) => ['InitiateCheckout', 'Purchase'].includes(JSON.parse(init.body).event_name)));
 });
 
-test('CAPI relay: sem consentimento (awaiting-consent) nunca chama fetch', () => {
-  const { win, fetchCalls } = fakeWin();
+test('CAPI relay: com opt-out nunca chama fetch', () => {
+  const { win, fetchCalls } = fakeWin({ optout: true });
   initMetaPixel(win);
   assert.equal(fetchCalls.length, 0);
 });

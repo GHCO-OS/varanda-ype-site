@@ -7,8 +7,9 @@
 //
 // Como funciona:
 // - O loader oficial (stub fbq) vive no <head> de index.html, SEM init —
-//   a inicialização acontece aqui, somente após consentimento de
-//   publicidade (vy_consent_v2, o mesmo fluxo LGPD do banner de cookies).
+//   a inicialização acontece aqui, no carregamento da página (auto-on,
+//   decisão do dono do site em 09/12/2026, risco LGPD assumido), salvo
+//   opt-out do visitante (vy_tracking_optout, ver src/marketing/consent.js).
 // - Se o GTM passar a carregar o pixel depois, a guarda abaixo detecta que
 //   o ID já foi inicializado e não re-inicializa (sem PageView duplicado).
 // - Cliques em WhatsApp (Lead), em canais de pedido (evento personalizado
@@ -27,13 +28,15 @@
 //   InteressePedido/InteresseItem — nunca para InitiateCheckout/Purchase,
 //   que continuam exclusivos do CAPI do Brendi, no mesmo dataset. Isso
 //   recupera o evento quando um bloqueador de anúncios, o ITP do iOS ou a
-//   prevenção de rastreamento do Edge impede fbevents.js de rodar; não
-//   envia nada sem consentimento de publicidade (checado nos dois lados).
+//   prevenção de rastreamento do Edge impede fbevents.js de rodar; o relay
+//   e o pixel do navegador só disparam quando não há opt-out (checado nos
+//   dois lados: aqui e em functions/lib/meta-capi.js).
 //
 // Node-safe: tudo que toca window/document é guardado, para os testes
 // (node:test) e o prerender (renderToString) não quebrarem.
 
 import { CAPI_EVENT_NAMES } from './meta-capi-event.js';
+import { isTrackingOptedOut } from '../src/marketing/consent.js';
 
 export const META_PIXEL_ID = '1385099743118536';
 export const META_PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
@@ -75,17 +78,21 @@ function readStorage(win, key) {
   }
 }
 
-/** Verdadeiro somente quando o visitante aceitou publicidade (LGPD). */
+/** Verdadeiro salvo opt-out do visitante. Sem escolha registrada, o
+ *  rastreamento já nasce ligado (auto-on, 09/12/2026); uma escolha
+ *  explícita antiga de rejeitar publicidade continua sendo respeitada. */
 export function hasAdvertisingConsent(win) {
   const w = getWin(win);
   if (!w) return false;
+  if (isTrackingOptedOut(w)) return false;
   try {
     const stored = JSON.parse(readStorage(w, 'vy_consent_v2'));
     if (stored && stored.version === 2) return stored.advertising === true;
   } catch {
     /* Cai para o legado abaixo. */
   }
-  return readStorage(w, 'vy_consent') === 'granted';
+  if (readStorage(w, 'vy_consent') === 'denied') return false;
+  return true;
 }
 
 /** Categoria Meta (content_category) a partir da rota. */
@@ -162,7 +169,7 @@ function pixelAlreadyInitialized(win) {
 function ensureFbqStub(win) {
   if (typeof win.fbq === 'function') return;
   // Loader oficial da Meta, sem init: a inicialização é feita em
-  // initMetaPixel, após o consentimento de publicidade.
+  // initMetaPixel, no carregamento da página (auto-on, salvo opt-out).
   const fbqLoader = (f, b, e, v, n, t, s) => {
     if (f.fbq) return;
     n = f.fbq = function () {
@@ -251,6 +258,9 @@ function sendCapiEvent(win, eventName, customData, eventId) {
 
 function track(win, eventName, params, custom = false) {
   if (!win || win.__vyMetaPixelId !== META_PIXEL_ID) return false;
+  // Opt-out em tempo de execução: nada sai — nem pelo navegador, nem pelo
+  // relay CAPI (que também é bloqueado aqui, antes do fetch).
+  if (isTrackingOptedOut(win)) return false;
   const eventId = randomEventId(win);
   sendCapiEvent(win, eventName, params, eventId);
   if (typeof win.fbq !== 'function') return false;
@@ -354,18 +364,31 @@ function bindConsentListeners(win) {
   const onConsent = (event) => {
     const detail = event?.detail;
     const granted = detail ? detail.advertising === true : hasAdvertisingConsent(win);
-    if (granted) initMetaPixel(win);
+    if (granted) {
+      if (win.__vyMetaPixelRevoked && typeof win.fbq === 'function') {
+        try { win.fbq('consent', 'grant'); } catch { /* Segue para o init. */ }
+        win.__vyMetaPixelRevoked = false;
+      }
+      initMetaPixel(win);
+      return;
+    }
+    // Opt-out em tempo de execução: revoga o consentimento do pixel e
+    // para de disparar (track() também trava por isTrackingOptedOut).
+    if (win.__vyMetaPixelId === META_PIXEL_ID && typeof win.fbq === 'function') {
+      try { win.fbq('consent', 'revoke'); } catch { /* Nada a revogar. */ }
+      win.__vyMetaPixelRevoked = true;
+    }
   };
-  // saveConsent() dispara 'vy:consent'; o banner do App.jsx dispara
-  // 'vy:consent-changed'. Os dois chegam aqui.
+  // setTrackingOptOut()/saveConsent() disparam 'vy:consent'; o banner do
+  // App.jsx dispara 'vy:consent-changed'. Os dois chegam aqui.
   win.addEventListener('vy:consent', onConsent);
   win.addEventListener('vy:consent-changed', onConsent);
 }
 
 /**
- * Inicializa o pixel quando há consentimento de publicidade.
- * Retorna 'initialized' | 'already-initialized' | 'awaiting-consent' |
- * 'unavailable' (sem window/document: prerender, testes, SSR).
+ * Inicializa o pixel no carregamento da página (auto-on, 09/12/2026),
+ * salvo opt-out do visitante. Retorna 'initialized' | 'already-initialized' |
+ * 'opted-out' | 'unavailable' (sem window/document: prerender, testes, SSR).
  */
 export function initMetaPixel(win) {
   const w = getWin(win);
@@ -378,7 +401,7 @@ export function initMetaPixel(win) {
   }
   if (!hasAdvertisingConsent(w)) {
     bindConsentListeners(w);
-    return 'awaiting-consent';
+    return 'opted-out';
   }
   ensureFbqStub(w);
   loadPixelScript(w);
