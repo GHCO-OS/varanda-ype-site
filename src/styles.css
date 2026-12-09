@@ -4154,14 +4154,15 @@ h2 {
   bottom: 16px;
   z-index: 70;
   display: grid;
-  padding: 10px;
+  max-width: 320px;
+  padding: 14px;
   border-radius: 16px;
   background: var(--cream-soft, #fff9e9);
   color: var(--green-deep, #082713);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26);
   border: 1px solid rgba(8, 39, 19, 0.14);
 }
-.cookie-consent p { margin: 0 0 8px; font-size: .82rem; }
+.cookie-consent p { margin: 0 0 10px; font-size: .82rem; line-height: 1.4; }
 .cookie-consent-control { position: fixed; left: 12px; bottom: 12px; z-index: 69; }
 .cookie-consent-control button { padding: 6px 10px; border: 1px solid rgba(8,39,19,.25); border-radius: 999px; background: var(--cream-soft); color: var(--green-deep); font-size: .7rem; cursor: pointer; }
 
@@ -4187,20 +4188,23 @@ h2 {
 }
 
 .cookie-accept {
-  background: var(--green-deep, #082713);
-  border: 1.5px solid var(--green-deep, #082713);
-  color: var(--cream, #f4eed7);
+  background: var(--gold, #c9a84c);
+  border: 1.5px solid var(--gold, #c9a84c);
+  color: var(--green-deep, #082713);
+  box-shadow: 0 10px 22px rgba(201, 168, 76, 0.32);
 }
 
 @media (max-width: 640px) {
-  /* Compact pill, clear of the floating WhatsApp button — no longer needs
-     the room a full-width flush bar took for the old explanatory text. */
-  /* Sits just above the quick-action bar instead of covering it. */
+  /* Card clear of the floating WhatsApp button and quick-action bar. A pill
+     radius clipped the longer, multi-line copy added 2026-12-08, so this
+     uses a regular rounded-card radius instead. */
   .cookie-consent {
     left: 10px;
+    right: 10px;
+    max-width: none;
     bottom: calc(76px + env(safe-area-inset-bottom));
-    padding: 6px;
-    border-radius: 999px;
+    padding: 12px;
+    border-radius: 16px;
   }
   .cookie-consent-control { bottom: calc(76px + env(safe-area-inset-bottom)); }
 
@@ -4422,7 +4426,7 @@ body:has(.natal-page) { min-width: 0; }
 .natal-quickfacts strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--gold); }
 .natal-quickfacts span { font-weight: 700; }
 .natal-page section[id] { scroll-margin-top: 80px; }
-.cookie-consent.cookie-consent-inline { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; width: 100%; padding: 10px 20px; border-radius: 0; box-shadow: none; }
+.cookie-consent.cookie-consent-inline { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; width: 100%; max-width: none; padding: 10px 20px; border-radius: 0; box-shadow: none; }
 .cookie-consent-inline p { margin: 0; }
 
 .natal-item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }

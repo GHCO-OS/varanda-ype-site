@@ -159,13 +159,13 @@ function CookieConsent({ inline = false }) {
   return (
     <div className={visible ? `cookie-consent${inline ? " cookie-consent-inline" : ""}` : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
       {!visible ? <button type="button" onClick={() => setVisible(true)}>Controle de dados</button> : <>
-      <p>Permitir análise e publicidade para melhorar sua experiência?</p>
+      <p>Usamos cookies para lembrar suas preferências e mostrar promoções mais certeiras para você. Pode aceitar tudo ou manter só o essencial.</p>
       <div className="cookie-consent-actions">
-        <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
-          Rejeitar
-        </button>
         <button type="button" className="cookie-accept" onClick={() => decide({ analytics: true, advertising: true, personalization: true })}>
-          Aceitar
+          Aceitar tudo
+        </button>
+        <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
+          Só o essencial
         </button>
       </div>
       </>}
