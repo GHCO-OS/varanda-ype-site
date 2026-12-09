@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles.css";
 import { initMetaPixel } from "../shared/meta-pixel.js";
+import { initClarity } from "../shared/clarity.js";
 
 // Meta Pixel (Garcia & Co 2026): inicializa somente após consentimento de
 // publicidade; sem consentimento, aguarda o banner (vy:consent). Roda aqui,
@@ -10,6 +11,9 @@ import { initMetaPixel } from "../shared/meta-pixel.js";
 // /delivery/ e /pedir/ (HTML estático, sem main.jsx) inicializam o pixel
 // nos seus próprios clients (src/delivery/client.js, src/marketing/client.js).
 initMetaPixel();
+
+// Microsoft Clarity: mesmo padrão, mas atrás do consentimento de análise.
+initClarity();
 
 const root = document.getElementById("root");
 const app = (

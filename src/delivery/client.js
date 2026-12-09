@@ -1,5 +1,6 @@
 import { createDeliveryTracking } from './tracking.js';
 import { initMetaPixel, trackMetaViewContent } from '../../shared/meta-pixel.js';
+import { initClarity } from '../../shared/clarity.js';
 import { getDirectOrderMessage, isDirectOrderAvailable } from '../../shared/delivery-hours.js';
 import { mountConsentBanner } from '../marketing/consent-banner.js';
 
@@ -119,6 +120,7 @@ export function initDelivery(win = window) {
   // de Delivery (30d); o PageView já foi disparado pelo init do pixel.
   initMetaPixel(win);
   trackMetaViewContent(win.location.pathname, win);
+  initClarity(win);
   tracker.emit('delivery_hub_view');
   root.querySelectorAll('[data-destination]').forEach((link, index) => {
     link.addEventListener('click', () => { tracker.click(link.dataset.destination, index === 0 ? 'primary' : 'secondary'); });

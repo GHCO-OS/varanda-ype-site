@@ -17,8 +17,9 @@ test('marketing landings are static, canonical, noindex and keep real hrefs with
   // Perf budget for dist/marketing-assets/client.js (gzip). Raised to 9000 on
   // 2026-12-07 for the Meta Pixel module (shared/meta-pixel.js) imported by the
   // marketing client — same adjustment as the delivery client budget
-  // (6144 → 8192); bump again deliberately if it's exceeded.
-  assert.ok(gzipSync(fs.readFileSync('dist/marketing-assets/client.js')).length < 9000);
+  // (6144 → 8192); raised to 9500 on 2026-12-08 for the Microsoft Clarity
+  // module (shared/clarity.js); bump again deliberately if it's exceeded.
+  assert.ok(gzipSync(fs.readFileSync('dist/marketing-assets/client.js')).length < 9500);
 });
 
 test('campaign parameters never enter canonical or sitemap', () => {

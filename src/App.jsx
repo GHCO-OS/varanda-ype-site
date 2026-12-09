@@ -7,6 +7,7 @@ const MarketingRouter = React.lazy(() => import('./marketing/MarketingRouter.jsx
 import { destinations } from '../shared/delivery.js';
 import { hasConsentChoice, saveConsent } from './marketing/consent.js';
 import { initMetaPixel, trackMetaViewContent } from '../shared/meta-pixel.js';
+import { initClarity } from '../shared/clarity.js';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
 import { rotisseriaAcompanhamentos, rotisseriaAssados, rotisseriaFaqs, rotisseriaImage, rotisseriaShareImage, rotisseriaWhatsappUrl } from '../shared/rotisseria-data.js';
 import { buildSearchableSections, searchMenu } from '../shared/search.js';
@@ -2769,7 +2770,7 @@ function App({ initialPath } = {}) {
   // Meta Pixel: garante a inicialização também quando o App hidrata uma
   // rota que retorna antes do MarketingTracker (/delivery, /pedir). Em
   // prerender (sem window) initMetaPixel() é no-op.
-  if (typeof window !== "undefined") initMetaPixel();
+  if (typeof window !== "undefined") { initMetaPixel(); initClarity(); }
   const currentPath =
     initialPath || (typeof window === "undefined" ? "/" : window.location.pathname);
   const route = currentPath.replace(/\/$/, "");
