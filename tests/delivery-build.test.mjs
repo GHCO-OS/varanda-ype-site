@@ -50,11 +50,13 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // 2026-12-07 Monday marmitaria hours fix (segunda 11h–14h; terça a domingo 11h–14h30), and the
   // 2026-12-08 editorial refresh (family tagline, delivery-first hero, two colored cards for
   // delivery/retirada vs. salão, no order-benefits strip, no discovery-links or payments
-  // blocks on the home, no Pinterest, Empresas parked for 2027).
+  // blocks on the home, no Pinterest, Empresas parked for 2027), and the 2026-12-09
+  // footer "Gerenciar cookies" link (reopens the consent dialog via
+  // vy:open-cookie-settings instead of a permanent floating pill).
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'52e9bd27718abcde5e00726f57a47db1d988d88b37eedb69db58089e9adce10c');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'99c75f7621494125613bb8a2b6ceecf1bc033b11d17c523bdc744d9c09af7d67');
 });

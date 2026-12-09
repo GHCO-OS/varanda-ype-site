@@ -2900,11 +2900,21 @@ input:focus-visible,
   color: var(--gold);
 }
 
-.footer a.footer-privacy-link {
+.footer a.footer-privacy-link,
+.footer button.footer-privacy-link {
   display: inline-block;
-  margin: 4px 0 14px;
+  margin: 4px 12px 14px 0;
   font-size: 0.82rem;
   text-decoration: underline;
+}
+
+.footer button.footer-privacy-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 .footer img {
@@ -4163,8 +4173,6 @@ h2 {
   border: 1px solid rgba(8, 39, 19, 0.14);
 }
 .cookie-consent p { margin: 0 0 10px; font-size: .82rem; line-height: 1.4; }
-.cookie-consent-control { position: fixed; left: 12px; bottom: 12px; z-index: 69; }
-.cookie-consent-control button { padding: 6px 10px; border: 1px solid rgba(8,39,19,.25); border-radius: 999px; background: var(--cream-soft); color: var(--green-deep); font-size: .7rem; cursor: pointer; }
 
 .cookie-consent-actions {
   display: flex;
@@ -4206,8 +4214,6 @@ h2 {
     padding: 12px;
     border-radius: 16px;
   }
-  .cookie-consent-control { bottom: calc(76px + env(safe-area-inset-bottom)); }
-
   .cookie-consent-actions {
     gap: 6px;
   }

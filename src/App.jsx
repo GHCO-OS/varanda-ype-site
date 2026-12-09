@@ -137,12 +137,21 @@ function FloatingWhatsapp({ route }) {
 // Consent Mode: the index.html inline script denies optional storage by default.
 // Bare accept/reject — no explanatory copy or granular picker. The full
 // Política de Cookies (/cookies/) and Privacidade (/privacidade/) pages carry
-// the explanation; this banner just needs to not be in the way.
+// the explanation.
+//
+// No persistent floating control: once the visitor decides, the dialog is
+// gone from the screen entirely — no small pill competing with the
+// WhatsApp button and the mobile quick-action bar (decisão de 2026-12-09).
+// To change the choice later, the footer's "Gerenciar cookies" link
+// dispatches 'vy:open-cookie-settings', which reopens this same dialog.
 function CookieConsent({ inline = false }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (!hasConsentChoice(window)) setVisible(true);
+    const reopen = () => setVisible(true);
+    window.addEventListener('vy:open-cookie-settings', reopen);
+    return () => window.removeEventListener('vy:open-cookie-settings', reopen);
   }, []);
 
   function decide(value) {
@@ -156,9 +165,10 @@ function CookieConsent({ inline = false }) {
     setVisible(false);
   }
 
+  if (!visible) return null;
+
   return (
-    <div className={visible ? `cookie-consent${inline ? " cookie-consent-inline" : ""}` : "cookie-consent-control"} role={visible ? "dialog" : undefined} aria-label="Controle de dados">
-      {!visible ? <button type="button" onClick={() => setVisible(true)}>Controle de dados</button> : <>
+    <div className={`cookie-consent${inline ? " cookie-consent-inline" : ""}`} role="dialog" aria-label="Controle de dados">
       <p>Usamos cookies para lembrar suas preferências e mostrar promoções mais certeiras para você. Pode aceitar tudo ou manter só o essencial.</p>
       <div className="cookie-consent-actions">
         <button type="button" className="cookie-accept" onClick={() => decide({ analytics: true, advertising: true, personalization: true })}>
@@ -168,7 +178,6 @@ function CookieConsent({ inline = false }) {
           Só o essencial
         </button>
       </div>
-      </>}
     </div>
   );
 }
@@ -2057,6 +2066,13 @@ export function HomePage() {
               </a>
             </div>
             <a href="/privacidade/" className="footer-privacy-link">Privacidade</a>
+            <button
+              type="button"
+              className="footer-privacy-link footer-cookie-settings"
+              onClick={() => window.dispatchEvent(new CustomEvent('vy:open-cookie-settings'))}
+            >
+              Gerenciar cookies
+            </button>
             <p>Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia</p>
             <p><a className="footer-email-link" href="mailto:comercial@varandaype.com">comercial@varandaype.com</a></p>
           </div>

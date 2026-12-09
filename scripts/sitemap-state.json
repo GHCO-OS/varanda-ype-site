@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "2c98d1d103a977e9fad055e2b5143a52e73717715b3968ec0b1e71562cf25e31",
+    "hash": "b2f487d8132f15bc5a5d7cea811a975f21bbbeebf83055cd345a210a5e1cd643",
     "lastmod": "2026-12-08"
   },
   "/menu/": {
-    "hash": "7965e29fd7a7c324f832b0cb753407d60598840edee47bede7da73dd09862487",
+    "hash": "259b81f2efab0b1a997f1c5c4067635bfb9d5ddd9ab2ed69c20724f280a0ab8f",
     "lastmod": "2026-12-08"
   },
   "/delivery/": {
@@ -12,67 +12,67 @@
     "lastmod": "2026-12-08"
   },
   "/delivery-varanda-ype-campinas/": {
-    "hash": "457f0f9d033d217931d74d0e3a1d97cc644f7bca9068803470347a54f16e2439",
+    "hash": "69f16a54aaf91b960bcee954a44ee39c5c4fc1dcb113b16c5242c10458b122e7",
     "lastmod": "2026-12-08"
   },
   "/restaurante-jardim-aurelia/": {
-    "hash": "a76fd9eabf1cbfe1df7a6ab88699414833d6e446087e4c5757e9546340bf7a05",
+    "hash": "f88948ee830e27d14988a08d6be8fb969a3038e0f8fcbaeb0780bd8c3c673df3",
     "lastmod": "2026-12-08"
   },
   "/almoco-jardim-aurelia/": {
-    "hash": "bf5689c7a1b0fb82f5491f0d1f4400d2cb3dcc617b36afd1c69133fcd4e3597d",
+    "hash": "be7938a5e9748f7ed455e4f57a583475971fe45b994813340768f8524f0f152b",
     "lastmod": "2026-12-08"
   },
   "/restaurante-com-espaco-kids-campinas/": {
-    "hash": "4decc9e6f6f1912bace9bd9717de4841059762760db365c158d5aa3596fc57e1",
+    "hash": "7349ffa5c2c10c90c621fd631fc9395caebfd8b45d03be389044775ecef5b0a3",
     "lastmod": "2026-12-08"
   },
   "/porcoes-chopp-jardim-aurelia/": {
-    "hash": "a1ac411694d64faf369be890421d7d6aa65ca8b64fdc8b2866b94c78a5c478b9",
+    "hash": "4699219c477dd2685d6922234d3cda0d499819051acae61d33b62114ec8aeb87",
     "lastmod": "2026-12-08"
   },
   "/pratos-executivos-campinas/": {
-    "hash": "d50fb6caf0c15ae34a3c2a957cbe826df52f5bbd74f5ce83043948f80b1c2fd6",
+    "hash": "9a5d06bf4475f8c71f377f8639dc818dc8234ca541847de1668a16341465b099",
     "lastmod": "2026-12-08"
   },
   "/grelhados-campinas/": {
-    "hash": "5a65fa6fc75c0977e529f237d09ac68abd5ba5db9af596e0f7fdad51a49a3d71",
+    "hash": "d4b68f69d744142ebfd9f3d27c3662733da45598ae5c3433126d1835023d26f8",
     "lastmod": "2026-12-08"
   },
   "/jantinha-campinas/": {
-    "hash": "17ed1bad2c479656fa4c0a3cc05663f704a6f7ffcd899b9b8149105b306aecb3",
+    "hash": "75b8ad1f172b8249d4278a27ebb2957ea4972bcf7033cab1d7c31950b1b6bb5a",
     "lastmod": "2026-12-08"
   },
   "/pratos-familia-campinas/": {
-    "hash": "86d0d7653cc81fe78f5fade626e6c46dcf5cd150eb18afd66cc67294ec7aa623",
+    "hash": "037f444c3210e68f7e6233193353da6765ebabfb99c29ddddd311bf16b24477a",
     "lastmod": "2026-12-08"
   },
   "/carnes-por-kg-campinas/": {
-    "hash": "358c3c47006abbd24981e36697445c9a500f4355b7e1cbeea3b267e389c04f1a",
+    "hash": "fd91e2751c909c3b284c4bd8bbe5d6d3807a794fac344cf9db5acb33e5dc50e5",
     "lastmod": "2026-12-08"
   },
   "/chef-elisangela/": {
-    "hash": "bac6a714fed427305fe45507a48089cc5e54b0605c22754fab044ec4ca0554f5",
+    "hash": "da4b8c18e8c9abd7a1b1a33aa8a4ba24955e48bf4c8228ad7a0771932d38450d",
     "lastmod": "2026-12-08"
   },
   "/rotisseria/": {
-    "hash": "19f771d78c5bc8132b4859e9814129a5ca33d5981ed92b5befc1b4e5d9073287",
+    "hash": "ab20d71274c0a14f9a33f147c98875a59dacaed3c66807a69c1d63e946aad8a6",
     "lastmod": "2026-12-08"
   },
   "/marmitaria/": {
-    "hash": "e6c07e8f19ece5072f1023553f7bbba26c4b686350cdc038e9f954c58f9d7001",
+    "hash": "4519e6647280f7738d48aae353708513458ca1d7fa9bded1e703c553693eb179",
     "lastmod": "2026-12-08"
   },
   "/privacidade/": {
-    "hash": "23a746c39147725cb80bf52074131735f61507ad239711d3fdf7f435cc19c381",
-    "lastmod": "2026-12-02"
+    "hash": "66e103f4bb9eed5b9d11dc1b4b2adede71a7589976232fb446ff452679f04532",
+    "lastmod": "2026-12-08"
   },
   "/cookies/": {
-    "hash": "09efb5e185965bd656828a0250f46578c176205171fd886063f542c00c751b07",
-    "lastmod": "2026-12-02"
+    "hash": "8e489e9937bf31979297bb6addac481dd9fe51310c7eeba8a07d2780ddfdbb62",
+    "lastmod": "2026-12-08"
   },
   "/trabalhe-conosco/": {
-    "hash": "474930a3473ea22fe0550cf02a34a76bca12c86743f55c9fb60231966142a905",
+    "hash": "9cdb3fda492c4a8c0dff23fa6b7e02490d03a008f72c787fa26810eda0a3a9c6",
     "lastmod": "2026-12-08"
   },
   "/delivery/restaurante/": {
@@ -84,15 +84,15 @@
     "lastmod": "2026-12-08"
   },
   "/happy-hour/": {
-    "hash": "5d1f89200f28781f1a30516b2c608986bccfc763add01f84c469505c17e99147",
+    "hash": "eeb86baa4736361c8735acb784e4eade593f79642fbbb36df3bba0ee4eaf8cfa",
     "lastmod": "2026-12-08"
   },
   "/horarios/": {
-    "hash": "1a07298731f1becba0765c311ac3f29b3977f1d54447c3ce6f4379df0b97fbfd",
-    "lastmod": "2026-12-07"
+    "hash": "1966e82a1d291fb76150c2c2338a7f3b0ada24e7b69663aea01316f2e0d0ab4e",
+    "lastmod": "2026-12-08"
   },
   "/natal/": {
-    "hash": "5e262b8f0be722ed96a356a1242f139b411f1d97f80b36adf39027eb3b5d9c85",
+    "hash": "86aa4c946dd32e4a64d091b9e2674e9a036106c5f2e37cb9cb59f17c6de357e0",
     "lastmod": "2026-12-08"
   }
 }
