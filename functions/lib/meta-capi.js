@@ -52,6 +52,11 @@ export async function sendMetaCapiEvent(env, event, request, fetchImpl = fetch) 
       custom_data: event.custom_data,
     }],
   };
+  // Só existe quando META_CAPI_TEST_EVENT_CODE está configurado no Cloudflare
+  // Pages (uso temporário, durante a verificação na aba "Eventos de Teste" do
+  // Gerenciador de Eventos). Com o código, a Meta não usa o evento para
+  // otimizar anúncios — por isso o secret deve ser removido depois do teste.
+  if (env.META_CAPI_TEST_EVENT_CODE) payload.test_event_code = env.META_CAPI_TEST_EVENT_CODE;
 
   const pixelId = env.META_PIXEL_ID || DEFAULT_META_PIXEL_ID;
   const url = `https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`;

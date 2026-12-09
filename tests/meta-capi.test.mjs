@@ -78,6 +78,26 @@ test('sendMetaCapiEvent: com consentimento mas sem token configurado', async () 
   assert.deepEqual(result, { sent: false, reason: 'token_unavailable' });
 });
 
+test('sendMetaCapiEvent: inclui test_event_code so quando META_CAPI_TEST_EVENT_CODE esta configurado', async () => {
+  let capturedBody;
+  const fetchImpl = (url, init) => { capturedBody = JSON.parse(init.body); return Promise.resolve(new Response(null, { status: 200 })); };
+  await sendMetaCapiEvent(
+    { META_CAPI_ACCESS_TOKEN: 'secret-token', META_CAPI_TEST_EVENT_CODE: 'TEST917' },
+    validPayload(),
+    fakeRequest({ cookie: 'vy_consent_state=a1d1p0' }),
+    fetchImpl,
+  );
+  assert.equal(capturedBody.test_event_code, 'TEST917');
+
+  await sendMetaCapiEvent(
+    { META_CAPI_ACCESS_TOKEN: 'secret-token' },
+    validPayload(),
+    fakeRequest({ cookie: 'vy_consent_state=a1d1p0' }),
+    fetchImpl,
+  );
+  assert.equal(capturedBody.test_event_code, undefined);
+});
+
 test('sendMetaCapiEvent: aceita o secret salvo sob o nome antigo (META_CAPI_TOKEN, do Muse)', async () => {
   let capturedUrl;
   const fetchImpl = (url) => { capturedUrl = url; return Promise.resolve(new Response(null, { status: 200 })); };
