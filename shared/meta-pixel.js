@@ -3,7 +3,7 @@
 // O site institucional não disparava nada para a Meta: o pixel só vivia no
 // Brendi (pedido.brendi.com.br). Este módulo instala o MESMO pixel aqui, para
 // as audiências de site (Visitantes/Menu/Natal/Delivery 30d) começarem a
-// popular. Não crie outro pixel e não gere token CAPI: o Brendi já tem CAPI.
+// popular. Não crie outro pixel.
 //
 // Como funciona:
 // - O loader oficial (stub fbq) vive no <head> de index.html, SEM init —
@@ -21,14 +21,25 @@
 //   nome aqui misturaria clique no site com checkout real (decisão de 07/12/2026).
 // - Purchase NÃO é disparado aqui: a compra acontece no Brendi/iFood/99,
 //   fora do site.
+// - CAPI (functions/api/meta-capi.js, decisão de 09/12/2026): todo evento
+//   acima também é reenviado pelo nosso próprio domínio (mesmo event_id,
+//   para a Meta deduplicar), SOMENTE para PageView/ViewContent/Lead/
+//   InteressePedido/InteresseItem — nunca para InitiateCheckout/Purchase,
+//   que continuam exclusivos do CAPI do Brendi, no mesmo dataset. Isso
+//   recupera o evento quando um bloqueador de anúncios, o ITP do iOS ou a
+//   prevenção de rastreamento do Edge impede fbevents.js de rodar; não
+//   envia nada sem consentimento de publicidade (checado nos dois lados).
 //
 // Node-safe: tudo que toca window/document é guardado, para os testes
 // (node:test) e o prerender (renderToString) não quebrarem.
+
+import { CAPI_EVENT_NAMES } from './meta-capi-event.js';
 
 export const META_PIXEL_ID = '1385099743118536';
 export const META_PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
 export const META_PIXEL_NO_SCRIPT_URL =
   `https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`;
+export const META_CAPI_ENDPOINT = '/api/meta-capi';
 
 const DEDUPE_WINDOW_MS = 1500;
 
@@ -201,11 +212,50 @@ function recentlyTracked(win, key) {
 export const ORDER_INTEREST_EVENT = 'InteressePedido';
 export const ITEM_INTEREST_EVENT = 'InteresseItem';
 
+function randomEventId(win) {
+  try {
+    if (typeof win.crypto?.randomUUID === 'function') return win.crypto.randomUUID();
+  } catch {
+    /* Segue para o fallback abaixo. */
+  }
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+/**
+ * Relay server-side (Meta CAPI) do mesmo evento, pelo nosso próprio domínio.
+ * Não depende de fbevents.js ter carregado: continua funcionando mesmo
+ * quando um bloqueador de anúncios, o ITP do iOS ou a prevenção de
+ * rastreamento do Edge impedem o script da Meta de rodar no navegador.
+ * O mesmo event_id vai para os dois lados, para a Meta deduplicar.
+ */
+function sendCapiEvent(win, eventName, customData, eventId) {
+  if (!CAPI_EVENT_NAMES.includes(eventName)) return;
+  try {
+    if (typeof win.fetch !== 'function' || !win.location) return;
+    win.fetch(META_CAPI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: win.location.href,
+        custom_data: customData || {},
+      }),
+    }).catch(() => {});
+  } catch {
+    /* Melhor esforço: uma falha aqui nunca deve travar a navegação. */
+  }
+}
+
 function track(win, eventName, params, custom = false) {
   if (!win || win.__vyMetaPixelId !== META_PIXEL_ID) return false;
+  const eventId = randomEventId(win);
+  sendCapiEvent(win, eventName, params, eventId);
   if (typeof win.fbq !== 'function') return false;
   try {
-    win.fbq(custom ? 'trackCustom' : 'track', eventName, params);
+    win.fbq(custom ? 'trackCustom' : 'track', eventName, params, { eventID: eventId });
     return true;
   } catch {
     return false;
@@ -332,9 +382,11 @@ export function initMetaPixel(win) {
   }
   ensureFbqStub(w);
   loadPixelScript(w);
+  const pageViewEventId = randomEventId(w);
+  sendCapiEvent(w, 'PageView', {}, pageViewEventId);
   try {
     w.fbq('init', META_PIXEL_ID);
-    w.fbq('track', 'PageView');
+    w.fbq('track', 'PageView', {}, { eventID: pageViewEventId });
   } catch {
     return 'unavailable';
   }

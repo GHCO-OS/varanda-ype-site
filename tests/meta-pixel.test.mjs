@@ -15,6 +15,7 @@ import {
 
 function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}) {
   const calls = [];
+  const fetchCalls = [];
   const store = {};
   if (consent === 'ads') {
     store.vy_consent_v2 = JSON.stringify({ version: 2, analytics: true, advertising: true, personalization: false });
@@ -29,7 +30,7 @@ function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}
   return {
     win: {
       localStorage: { getItem: (key) => store[key] ?? null, setItem: (k, v) => { store[k] = v; } },
-      location: { pathname },
+      location: { pathname, href: `https://varandaype.com${pathname}` },
       document: {
         querySelector: () => null,
         createElement: () => ({ setAttribute() {} }),
@@ -39,8 +40,10 @@ function fakeWin({ consent = null, pathname = '/menu', pixelsInState = [] } = {}
       },
       addEventListener: (type, fn) => { listeners[type] = fn; },
       fbq,
+      fetch: (url, init) => { fetchCalls.push([url, init]); return Promise.resolve(new Response(null, { status: 202 })); },
     },
     calls,
+    fetchCalls,
     listeners,
     fireConsent: (detail) => {
       // Espelha saveConsent(): grava a escolha ANTES de disparar o evento.
@@ -159,6 +162,32 @@ test('trackMetaViewContent: deduplica a rota consecutiva e aceita rota nova', ()
   assert.equal(trackMetaViewContent('/menu', win), false);
   assert.equal(trackMetaViewContent('/natal', win), true);
   assert.equal(calls.filter((c) => c[1] === 'ViewContent').length, 2);
+});
+
+test('CAPI relay: mesmo event_id do fbq, só para eventos permitidos, nunca sem consentimento', () => {
+  const { win, calls, fetchCalls } = fakeWin({ consent: 'ads', pathname: '/' });
+  initMetaPixel(win);
+  const pageViewFetch = fetchCalls.find(([, init]) => JSON.parse(init.body).event_name === 'PageView');
+  const pageViewFbq = calls.find((c) => c[0] === 'track' && c[1] === 'PageView');
+  assert.ok(pageViewFetch);
+  assert.equal(JSON.parse(pageViewFetch[1].body).event_id, pageViewFbq[3].eventID);
+  assert.equal(pageViewFetch[0], '/api/meta-capi');
+  assert.equal(JSON.parse(pageViewFetch[1].body).event_source_url, 'https://varandaype.com/');
+
+  onWhatsAppClick('reserva', 'hero', win);
+  const leadFetch = fetchCalls.find(([, init]) => JSON.parse(init.body).event_name === 'Lead');
+  const leadFbq = calls.find((c) => c[1] === 'Lead');
+  assert.ok(leadFetch);
+  assert.equal(JSON.parse(leadFetch[1].body).event_id, leadFbq[3].eventID);
+
+  // Nunca envia InitiateCheckout/Purchase: o CAPI desses eventos é exclusivo do Brendi.
+  assert.ok(!fetchCalls.some(([, init]) => ['InitiateCheckout', 'Purchase'].includes(JSON.parse(init.body).event_name)));
+});
+
+test('CAPI relay: sem consentimento (awaiting-consent) nunca chama fetch', () => {
+  const { win, fetchCalls } = fakeWin();
+  initMetaPixel(win);
+  assert.equal(fetchCalls.length, 0);
 });
 
 test('initMetaPixel: sem window/document é no-op (prerender/teste)', () => {

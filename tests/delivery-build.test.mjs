@@ -25,9 +25,10 @@ test('SSG canonical, one GTM, no React/fonts, native destinations and minimal pa
   // opening hours, then the 2026-12-02 LGPD consent banner fix) without anyone revisiting
   // the number, so CI stayed red for unrelated reasons. Raised to 6144 on 2026-12-05 to
   // match current size (~5.7 KB) with headroom; raised to 8192 on 2026-12-07 for the
-  // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client —
-  // bump again deliberately if it's exceeded.
-  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8192);
+  // Meta Pixel module (shared/meta-pixel.js) imported by the delivery client; raised to
+  // 8500 on 2026-12-09 for the Meta CAPI relay (shared/meta-capi-event.js) added to the
+  // same module — bump again deliberately if it's exceeded.
+  assert.ok(gzipSync(fs.readFileSync('dist/delivery-assets/client.js')).length<8500);
 });
 test('HomePage preserves existing content and links to vacancies',()=>{
   const after=fs.readFileSync('src/App.jsx','utf8');
