@@ -5,7 +5,7 @@ import { MarmitariaPage } from "./Marmitaria.jsx";
 const DeliveryRouter = React.lazy(() => import('./delivery/DeliveryRouter.jsx'));
 const MarketingRouter = React.lazy(() => import('./marketing/MarketingRouter.jsx'));
 import { destinations } from '../shared/delivery.js';
-import { hasConsentChoice, saveConsent } from './marketing/consent.js';
+import { hasSeenTrackingNotice, isTrackingOptedOut, markTrackingNoticeSeen, setTrackingOptOut } from './marketing/consent.js';
 import { initMetaPixel, trackMetaViewContent } from '../shared/meta-pixel.js';
 import { initClarity } from '../shared/clarity.js';
 import { fullMenuSections, menuItemImages } from '../shared/menu-data.js';
@@ -134,48 +134,80 @@ function FloatingWhatsapp({ route }) {
   );
 }
 
-// Consent Mode: the index.html inline script denies optional storage by default.
-// Bare accept/reject — no explanatory copy or granular picker. The full
-// Política de Cookies (/cookies/) and Privacidade (/privacidade/) pages carry
-// the explanation.
+// Rastreamento automático (auto-on, decisão do dono do site em 09/12/2026,
+// risco LGPD assumido): a medição já está ligada desde o carregamento da
+// página. Este diálogo é só um AVISO — não trava nada. Quem continua
+// navegando concorda com a captura de dados (Meta Pixel, Google e
+// Microsoft Clarity); quem não quer, desliga tudo de verdade com
+// "Não quero ser rastreado". O aviso aparece uma vez, até ser dispensado.
 //
-// No persistent floating control: once the visitor decides, the dialog is
-// gone from the screen entirely — no small pill competing with the
-// WhatsApp button and the mobile quick-action bar (decisão de 2026-12-09).
-// To change the choice later, the footer's "Gerenciar cookies" link
-// dispatches 'vy:open-cookie-settings', which reopens this same dialog.
+// No persistent floating control: once the visitor dismisses the notice,
+// the dialog is gone from the screen entirely — no small pill competing
+// with the WhatsApp button and the mobile quick-action bar (decisão de
+// 2026-12-09). To change the choice later, the footer's "Privacidade e
+// rastreamento" button dispatches 'vy:open-cookie-settings', which reopens
+// this same dialog — com a opção de voltar a ser rastreado, se estiver
+// desligado.
 function CookieConsent({ inline = false }) {
   const [visible, setVisible] = useState(false);
+  const [optedOut, setOptedOut] = useState(false);
 
   useEffect(() => {
-    if (!hasConsentChoice(window)) setVisible(true);
-    const reopen = () => setVisible(true);
+    if (!hasSeenTrackingNotice(window) && !isTrackingOptedOut(window)) setVisible(true);
+    const reopen = () => {
+      setOptedOut(isTrackingOptedOut(window));
+      setVisible(true);
+    };
     window.addEventListener('vy:open-cookie-settings', reopen);
     return () => window.removeEventListener('vy:open-cookie-settings', reopen);
   }, []);
 
-  function decide(value) {
-    const saved = saveConsent(value, window);
-    trackEvent(saved.analytics || saved.advertising ? "consent_accept" : "consent_reject", {
+  function dismiss() {
+    markTrackingNoticeSeen(window);
+    setVisible(false);
+  }
+
+  function optOut() {
+    const saved = setTrackingOptOut(true, window);
+    trackEvent("consent_reject", {
       consent_analytics: saved.analytics,
       consent_advertising: saved.advertising,
       consent_personalization: saved.personalization,
     });
     window.dispatchEvent(new CustomEvent('vy:consent-changed', { detail: saved }));
+    setOptedOut(true);
+    setVisible(false);
+  }
+
+  function optIn() {
+    const saved = setTrackingOptOut(false, window);
+    trackEvent("consent_accept", {
+      consent_analytics: saved.analytics,
+      consent_advertising: saved.advertising,
+      consent_personalization: saved.personalization,
+    });
+    window.dispatchEvent(new CustomEvent('vy:consent-changed', { detail: saved }));
+    setOptedOut(false);
     setVisible(false);
   }
 
   if (!visible) return null;
 
   return (
-    <div className={`cookie-consent${inline ? " cookie-consent-inline" : ""}`} role="dialog" aria-label="Controle de dados">
-      <p>Usamos cookies para lembrar suas preferências e mostrar promoções mais certeiras para você. Pode aceitar tudo ou manter só o essencial.</p>
+    <div className={`cookie-consent${inline ? " cookie-consent-inline" : ""}`} role="dialog" aria-label="Aviso de rastreamento">
+      <p>Ao continuar navegando, você concorda com a captura de dados para melhorar sua experiência e nossos anúncios (Meta Pixel, Google e Microsoft Clarity). Saiba mais na <a href="/privacidade/">Política de Privacidade</a>.</p>
       <div className="cookie-consent-actions">
-        <button type="button" className="cookie-accept" onClick={() => decide({ analytics: true, advertising: true, personalization: true })}>
-          Aceitar tudo
-        </button>
-        <button type="button" className="cookie-reject" onClick={() => decide({ analytics: false, advertising: false, personalization: false })}>
-          Só o essencial
+        {optedOut ? (
+          <button type="button" className="cookie-accept" onClick={optIn}>
+            Voltar a ser rastreado
+          </button>
+        ) : (
+          <button type="button" className="cookie-reject" onClick={optOut}>
+            Não quero ser rastreado
+          </button>
+        )}
+        <button type="button" className="cookie-accept" onClick={dismiss}>
+          Entendi
         </button>
       </div>
     </div>
@@ -2071,7 +2103,7 @@ export function HomePage() {
               className="footer-privacy-link footer-cookie-settings"
               onClick={() => window.dispatchEvent(new CustomEvent('vy:open-cookie-settings'))}
             >
-              Gerenciar cookies
+              Privacidade e rastreamento
             </button>
             <p>Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia</p>
             <p><a className="footer-email-link" href="mailto:comercial@varandaype.com">comercial@varandaype.com</a></p>
@@ -2105,7 +2137,7 @@ export function PrivacyPage() {
     ],
     [
       "Medição de audiência e anúncios",
-      "O site usa um único Google Tag Manager para organizar Google Analytics 4, tags do Google Ads e Meta Pixel quando configurados. Essas ferramentas podem tratar dados de uso pseudonimizados, como páginas vistas, origem, dispositivo e interações. A análise, a publicidade e a personalização dependem da escolha feita no aviso de cookies e do Google Consent Mode v2. Os dados também são tratados por Google e Meta conforme suas políticas.",
+      "A medição está ligada desde que o site abre: usamos Google Tag Manager para organizar Google Analytics 4, tags do Google Ads, Meta Pixel (com envio server-side pela nossa própria API) e Microsoft Clarity. Essas ferramentas podem tratar dados de uso pseudonimizados, como páginas vistas, origem, dispositivo e interações. Ao continuar navegando no site, você concorda com essa captura de dados. Se preferir não ser rastreado, use o botão \"Não quero ser rastreado\" no aviso que aparece ao entrar, ou o controle \"Privacidade e rastreamento\" no rodapé — ele desliga a medição e apaga os cookies de rastreamento. Os dados também são tratados por Google, Meta e Microsoft conforme as políticas delas.",
     ],
     [
       "Outras ferramentas de terceiros",
@@ -2113,11 +2145,11 @@ export function PrivacyPage() {
     ],
     [
       "Direcionamento e medição de delivery",
-      "Nas páginas de pedido, registramos origem, página, intenção e canal escolhido somente quando a análise está permitida. Usamos IDs aleatórios de visitante, sessão e evento, além de first touch, last touch e touchpoints intermediários. A sessão é renovada após 30 minutos. IDs publicitários, como GCLID e FBCLID, exigem autorização de publicidade. Os links de pedido funcionam mesmo com rejeição ou falha do tracking. Clique é intenção, nunca compra. Purchase só poderá existir com confirmação real de pedido.",
+      "Nas páginas de pedido, registramos origem, página, intenção e canal escolhido. Usamos IDs aleatórios de visitante, sessão e evento, além de first touch, last touch e touchpoints intermediários. A sessão é renovada após 30 minutos. IDs publicitários, como GCLID e FBCLID, são tratados por padrão, salvo opt-out. Os links de pedido funcionam mesmo com rejeição ou falha do tracking. Clique é intenção, nunca compra. Purchase só poderá existir com confirmação real de pedido.",
     ],
     [
       "Cookies e como controlar",
-      "Ao entrar no site, você pode aceitar tudo, rejeitar ou escolher separadamente análise, publicidade e personalização. Cookies necessários mantêm o site funcional. As preferências podem ser revistas nas páginas de pedido ou removendo os dados do site no navegador. Consulte também a Política de Cookies.",
+      "A medição e os anúncios já começam ligados quando você entra no site. Para desligar, use o botão \"Não quero ser rastreado\" no aviso inicial ou o controle \"Privacidade e rastreamento\" no rodapé do site. Cookies necessários mantêm o site funcional. As preferências podem ser revistas no mesmo controle ou removendo os dados do site no navegador. Consulte também a Política de Cookies.",
     ],
     [
       "Seus direitos (LGPD)",
@@ -2148,7 +2180,7 @@ export function PrivacyPage() {
           <h1>Política de Privacidade</h1>
           <p>
             Como o Varanda Ypê trata os dados de quem visita este site e fala com
-            a casa. Atualizada em setembro de 2026.
+            a casa. Atualizada em dezembro de 2026.
           </p>
         </div>
       </section>
@@ -2179,13 +2211,13 @@ export function PrivacyPage() {
 
 export function CookiesPage() {
   const items = [
-    ["Necessários", "Mantêm segurança, funcionamento e a preferência de consentimento. Não podem ser desativados pelo painel."],
-    ["Análise", "Quando autorizada, registra páginas, intenção, origem de campanha e cliques para entender o desempenho. Usa identificadores aleatórios vy_vid e vy_sid."],
-    ["Publicidade", "Quando autorizada, permite tratar click IDs e acionar tags publicitárias configuradas no GTM para mensuração e remarketing."],
-    ["Personalização", "Quando autorizada, permite adaptar experiências e públicos de marketing conforme a configuração das plataformas."],
-    ["Prazo", "A sessão usa uma janela de 30 minutos. O identificador anônimo de visitante pode persistir por até 12 meses; eventos obedecem à retenção operacional e legal aplicável."],
+    ["Necessários", "Mantêm segurança, funcionamento e a preferência de rastreamento. Não podem ser desativados pelo painel."],
+    ["Análise", "Ativa por padrão: registra páginas, intenção, origem de campanha e cliques para entender o desempenho. Usa identificadores aleatórios vy_vid e vy_sid. Desative no controle \"Privacidade e rastreamento\" do rodapé."],
+    ["Publicidade", "Ativa por padrão: permite tratar click IDs e acionar tags publicitárias configuradas no GTM para mensuração e remarketing. Desative no controle \"Privacidade e rastreamento\" do rodapé."],
+    ["Personalização", "Ativa por padrão: permite adaptar experiências e públicos de marketing conforme a configuração das plataformas. Desative no controle \"Privacidade e rastreamento\" do rodapé."],
+    ["Prazo", "A sessão usa uma janela de 30 minutos. O identificador anônimo de visitante pode persistir por até 12 meses; eventos obedecem à retenção operacional e legal aplicável. A escolha de não ser rastreado vale por 1 ano."],
   ];
-  return <main className="satellite-page"><header className="menu-page-header"><a className="brand" href="/"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/privacidade/">Privacidade</a></header><section className="satellite-hero"><div className="section-inner"><nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Cookies</span></nav><p className="section-label">Transparência</p><h1>Política de Cookies</h1><p>Controle claro sobre medição, publicidade e personalização. Atualizada em setembro de 2026.</p></div></section><section className="satellite-content section-cream"><div className="section-inner satellite-section-grid">{items.map(([title, copy]) => <article key={title}><h2>{title}</h2><p>{copy}</p></article>)}</div></section></main>;
+  return <main className="satellite-page"><header className="menu-page-header"><a className="brand" href="/"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/privacidade/">Privacidade</a></header><section className="satellite-hero"><div className="section-inner"><nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Cookies</span></nav><p className="section-label">Transparência</p><h1>Política de Cookies</h1><p>Controle claro sobre medição, publicidade e personalização. Atualizada em dezembro de 2026.</p></div></section><section className="satellite-content section-cream"><div className="section-inner satellite-section-grid">{items.map(([title, copy]) => <article key={title}><h2>{title}</h2><p>{copy}</p></article>)}</div></section></main>;
 }
 
 export function RotisseriaPage() {

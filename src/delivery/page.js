@@ -44,7 +44,7 @@ export function deliveryMarkup(operation = 'hub') {
     </nav>
     <p class="router-note">${item ? 'Cardápio, valores e entrega disponíveis no canal escolhido.' : 'Restaurante e Marmitaria têm cardápios e canais próprios.'}</p>
     ${item ? '' : '<p class="router-note router-rotisseria-note">Aos domingos: <a href="/rotisseria/">Rotisseria &amp; Assados</a>, por peso, das 11h às 15h.</p>'}
-    <footer><a href="/privacidade/">Privacidade</a><details><summary>Preferências de medição</summary><p>Usamos a preferência de cookies do site. Você pode aceitar ou rejeitar a medição e os anúncios.</p><div class="router-consent"><button type="button" data-consent="denied">Rejeitar</button><button type="button" data-consent="granted">Aceitar</button></div><p data-consent-status role="status"></p></details></footer>
+    <footer><a href="/privacidade/">Privacidade</a><details><summary>Preferências de medição</summary><p>A medição está ativa por padrão. Você pode desligar a medição e os anúncios aqui.</p><div class="router-consent"><button type="button" data-consent="denied">Não quero ser rastreado</button><button type="button" data-consent="granted">Voltar a ser rastreado</button></div><p data-consent-status role="status"></p></details></footer>
     <pre data-debug hidden></pre>
     <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>
