@@ -53,11 +53,13 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // delivery/retirada vs. salão, no order-benefits strip, no discovery-links or payments
   // blocks on the home, no Pinterest, Empresas parked for 2027), and the 2026-12-09
   // footer "Gerenciar cookies" link (reopens the consent dialog via
-  // vy:open-cookie-settings instead of a permanent floating pill).
+  // vy:open-cookie-settings instead of a permanent floating pill), and the 2026-12-10
+  // happy-hour-promo-banner section (the home page had no link at all to the existing
+  // /happy-hour/ page — this gives it the same promo-banner treatment as Natal).
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'99c75f7621494125613bb8a2b6ceecf1bc033b11d17c523bdc744d9c09af7d67');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'a0b4995eea524a87a400e2210b14e9d9a5503693942e0dcd61767590b1624e6d');
 });

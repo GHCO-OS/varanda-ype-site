@@ -1980,6 +1980,21 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="happy-hour-promo-banner" aria-labelledby="happy-hour-promo-title">
+        <div className="section-inner natal-promo-grid">
+          <Img src="/promos/happy-hour-qua-qui-varanda-ype.png" alt="Happy Hour do Varanda Ypê, quarta e quinta das 18h às 21h, com bebidas e espetinhos" width={260} height={462} />
+          <div>
+            <p className="section-label">Toda quarta e quinta, 18h às 21h</p>
+            <h2 id="happy-hour-promo-title">Happy Hour: cerveja gelada e espetinhos</h2>
+            <p>Amstel, drinks e espetinhos clássicos a partir de R$ 10,00 para começar a noite com a turma, no Jardim Aurélia.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="/happy-hour/" onClick={() => trackEvent("happy_hour_click", { location: "home_banner" })}>Ver o Happy Hour</a>
+              <a className="button button-secondary" href={reserveWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { operation: "happy_hour", cta_position: "home_banner", location: "home_banner" })}>Reservar pelo WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="gallery section-cream seam-hero" id="cardapio">
         <div className="section-inner">
           <Reveal as="div" className="section-heading">
