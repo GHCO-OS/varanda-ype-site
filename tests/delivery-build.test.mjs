@@ -55,11 +55,13 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   // footer "Gerenciar cookies" link (reopens the consent dialog via
   // vy:open-cookie-settings instead of a permanent floating pill), and the 2026-12-10
   // happy-hour-promo-banner section (the home page had no link at all to the existing
-  // /happy-hour/ page — this gives it the same promo-banner treatment as Natal).
+  // /happy-hour/ page — this gives it the same promo-banner treatment as Natal), revised
+  // same day to drop the promo-art image in favor of real, readable text (a price list)
+  // instead of leaving the offer prices baked into a flat picture.
   assert.ok(section(after).includes('<a href="/trabalhe-conosco/">Trabalhe Conosco</a>'));
   const preserved = section(after).replace('            <a href="/trabalhe-conosco/">Trabalhe Conosco</a>\n', '');
   assert.ok(section(after).includes('<AmbienceGallery />'));
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'a0b4995eea524a87a400e2210b14e9d9a5503693942e0dcd61767590b1624e6d');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'b060dd445f23738c377d8839aaff259d9c3f1cc3a1b15d731d7b10cc756c6847');
 });
