@@ -2434,6 +2434,28 @@ function NatalGuarnicaoCard({ name, desc, image, price }) {
   );
 }
 
+const NATAL_ORDER_DEADLINE = new Date("2026-12-21T23:59:59-03:00");
+
+// Computed client-side (not baked into the prerendered HTML) so the urgency
+// message stays accurate every day without a new deploy — returns null until
+// the first effect runs, so there's nothing to correct after hydration.
+function NatalDeadlineBadge() {
+  const [daysLeft, setDaysLeft] = useState(null);
+  useEffect(() => {
+    const update = () => setDaysLeft(Math.ceil((NATAL_ORDER_DEADLINE.getTime() - Date.now()) / 86400000));
+    update();
+    const id = setInterval(update, 60 * 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+  if (daysLeft === null || daysLeft < 0) return null;
+  const text = daysLeft === 0
+    ? "Último dia para encomendar a Ceia de Natal!"
+    : daysLeft === 1
+    ? "Falta só 1 dia para encomendar a Ceia de Natal!"
+    : `Faltam ${daysLeft} dias para encomendar a Ceia de Natal!`;
+  return <p className="natal-deadline-badge" role="status">{text}</p>;
+}
+
 export function NatalPage() {
   const pageUrl = "https://varandaype.com/natal/";
   const shareImageUrl = `https://varandaype.com${natalCostelaPhoto.src}`;
@@ -2554,6 +2576,7 @@ export function NatalPage() {
             <p className="section-label">Um brinde ao Natal das famílias</p>
             <h1>Ceia de Natal 2026</h1>
             <p>Tudo pronto, é só servir: ceias completas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas para a mesa da sua família.</p>
+            <NatalDeadlineBadge />
             <div className="natal-quickfacts" aria-label="Prazos da encomenda">
               <div><strong>Pedidos até</strong><span>21 de dezembro</span></div>
               <div><strong>Retirada</strong><span>24 de dezembro, 11h às 16h</span></div>
