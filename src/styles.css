@@ -4443,6 +4443,40 @@ h2 {
 body:has(.natal-page) { min-width: 0; }
 .natal-deadline-badge { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 10px 18px; border-radius: 999px; color: #fff; background: #ee1d2d; font: 800 .92rem/1.2 "Montserrat", Arial, sans-serif; box-shadow: 0 10px 24px rgba(238,29,45,.3); }
 .natal-deadline-badge::before { content: "⏳"; }
+.natal-signature-section { background: var(--green-deep); color: var(--cream-soft); }
+.natal-signature-section .section-label { color: var(--gold); }
+.natal-signature-section h2 { color: var(--cream-soft); }
+.natal-signature-section .rotisseria-lead { color: var(--muted); }
+.natal-signature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 28px; align-items: start; }
+.natal-signature-card { padding: 30px; border-radius: 20px; box-shadow: 0 16px 44px rgba(0,0,0,.28); }
+.natal-signature-card h3 { margin: 4px 0 2px; font: 900 clamp(1.5rem, 3vw, 1.9rem)/1.1 "Fraunces", Georgia, serif; }
+.natal-signature-card .natal-ceia-serves { color: inherit; opacity: .75; }
+.natal-signature-tag { margin: 0; font: 800 .74rem/1 "Montserrat", Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.natal-signature-rose { background: linear-gradient(165deg, #fdf1f5, #fbe3ec); color: #6b2142; }
+.natal-signature-rose .natal-signature-tag { color: #a44c29; }
+.natal-signature-rose .natal-ceia-serves { color: #6b2142; }
+.natal-signature-burgundy { background: linear-gradient(165deg, var(--burgundy), #431017); color: var(--cream-soft); }
+.natal-signature-burgundy .natal-signature-tag { color: var(--gold); }
+.natal-signature-items { margin: 14px 0 20px; padding: 16px 20px; list-style: disc; display: grid; gap: 8px; border-radius: 14px; background: rgba(255,255,255,.5); }
+.natal-signature-rose .natal-signature-items { background: rgba(255,255,255,.55); }
+.natal-signature-card > p:not(.natal-ceia-serves):not(.natal-signature-tag):not(.natal-signature-note) { margin: 10px 0 18px; opacity: .9; }
+.natal-signature-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.natal-signature-options div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,.14); }
+.natal-signature-rose .natal-signature-options div { background: rgba(255,255,255,.6); }
+.natal-signature-options strong:last-child { font-size: 1.15rem; white-space: nowrap; }
+.natal-signature-table { display: grid; margin: 18px 0 12px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.08); }
+.natal-signature-table-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 90px; gap: 10px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.natal-signature-table-row:last-child { border-bottom: none; }
+.natal-signature-table-head { font: 800 .72rem/1 "Montserrat", Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); background: rgba(0,0,0,.18); }
+.natal-signature-table-row span[role="cell"] { display: flex; flex-direction: column; font-weight: 700; }
+.natal-signature-table-row span[role="cell"]:not(:first-child) { align-items: center; justify-content: center; font: 900 .95rem "Fraunces", Georgia, serif; }
+.natal-signature-table-row em { font: 700 .68rem/1 "Montserrat", Arial, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); margin-bottom: 2px; }
+.natal-signature-note { margin: 0 0 18px; font-size: .82rem; opacity: .75; font-style: italic; }
+@media (max-width: 760px) {
+  .natal-signature-grid { grid-template-columns: 1fr; }
+  .natal-signature-card { padding: 20px; }
+  .natal-signature-table-row { grid-template-columns: minmax(0, 1fr) 70px 70px; padding: 10px; }
+}
 .natal-quickfacts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; margin: 20px 0; }
 .natal-quickfacts div { display: contents; }
 .natal-quickfacts strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--gold); }

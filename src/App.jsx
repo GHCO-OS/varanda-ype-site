@@ -14,6 +14,7 @@ import { buildSearchableSections, searchMenu } from '../shared/search.js';
 import { validateJobApplication, jobApplicationOptions, jobApplicationConsent } from '../shared/job-application-event.js';
 import {
   natalWhatsappUrl, natalWhatsappCatalogUrl, natalOrderInfo, natalCeias, natalCostelaPhoto,
+  natalCeiaDonaRoseira, natalCeiaChefElis,
   natalAssadosBovinos, natalChorizo, natalAvesSuinos, natalAvesSuinosPorPeca,
   natalGuarnicoesQuentes, natalGuarnicoesFrias, natalMassasRisotos, natalSobremesas, natalFaqs,
 } from '../shared/natal-data.js';
@@ -2484,6 +2485,24 @@ export function NatalPage() {
     hasMenuSection: [
       {
         "@type": "MenuSection",
+        name: "Propostas exclusivas",
+        hasMenuItem: [
+          ...natalCeiaDonaRoseira.options.map((option) => ({
+            "@type": "MenuItem",
+            name: `${natalCeiaDonaRoseira.name} - ${option.label}`,
+            description: `${option.detail} · ${natalCeiaDonaRoseira.items.join(" · ")}`,
+            offers: { "@type": "Offer", price: priceToNumber(option.price), priceCurrency: "BRL" },
+          })),
+          ...natalCeiaChefElis.prices.map((price) => ({
+            "@type": "MenuItem",
+            name: `${natalCeiaChefElis.name} - ${price.label}`,
+            description: natalCeiaChefElis.items.map((item) => item.name).join(" · "),
+            offers: { "@type": "Offer", price: priceToNumber(price.price), priceCurrency: "BRL" },
+          })),
+        ],
+      },
+      {
+        "@type": "MenuSection",
         name: "Ceias prontas",
         hasMenuItem: natalCeias.flatMap((ceia) =>
           ceia.options.map((option) => ({
@@ -2593,6 +2612,7 @@ export function NatalPage() {
       </section>
       <nav className="natal-jump rotisseria-jump" aria-label="Nesta página">
         <div className="section-inner">
+          <a href="#exclusivas">Propostas exclusivas</a>
           <a href="#ceias">Ceias prontas</a>
           <a href="#assados-bovinos">Assados bovinos</a>
           <a href="#aves-suinos">Aves e suínos</a>
@@ -2602,6 +2622,61 @@ export function NatalPage() {
           <a href="#como-encomendar">Como encomendar</a>
         </div>
       </nav>
+
+      <section className="satellite-content natal-signature-section" id="exclusivas" aria-labelledby="exclusivas-title">
+        <div className="section-inner">
+          <p className="section-label">Só até o Natal</p>
+          <h2 id="exclusivas-title">Propostas exclusivas</h2>
+          <p className="rotisseria-lead">Dois menus fechados, pensados só para a ceia: um assinado pela Chef Elisângela e outro a base de peixe, da Dona Roseira.</p>
+          <div className="natal-signature-grid">
+            <article className="natal-signature-card natal-signature-rose">
+              <p className="natal-signature-tag">{natalCeiaDonaRoseira.tagline}</p>
+              <h3>{natalCeiaDonaRoseira.name}</h3>
+              <p className="natal-ceia-serves">{natalCeiaDonaRoseira.serves}</p>
+              <ul className="natal-signature-items">
+                {natalCeiaDonaRoseira.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <div className="natal-signature-options">
+                {natalCeiaDonaRoseira.options.map((option) => (
+                  <div key={option.label}>
+                    <span><strong>{option.label}</strong><br />{option.detail}</span>
+                    <strong>R$ {option.price}</strong>
+                  </div>
+                ))}
+              </div>
+              <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp(natalCeiaDonaRoseira.name)}>Encomendar {natalCeiaDonaRoseira.name}</a>
+            </article>
+            <article className="natal-signature-card natal-signature-burgundy">
+              <p className="natal-signature-tag">{natalCeiaChefElis.tagline}</p>
+              <h3>{natalCeiaChefElis.name}</h3>
+              <p className="natal-ceia-serves">{natalCeiaChefElis.serves}</p>
+              <p>{natalCeiaChefElis.subtitle}</p>
+              <div className="natal-signature-table" role="table" aria-label={`Itens da ${natalCeiaChefElis.name} por quantidade de pessoas`}>
+                <div className="natal-signature-table-row natal-signature-table-head" role="row">
+                  <span role="columnheader">Item</span>
+                  {natalCeiaChefElis.servings.map((serving) => <span role="columnheader" key={serving}>{serving}</span>)}
+                </div>
+                {natalCeiaChefElis.items.map((item) => (
+                  <div className="natal-signature-table-row" role="row" key={item.name}>
+                    <span role="cell"><em>{item.section}</em>{item.name}</span>
+                    {item.amounts.map((amount, index) => <span role="cell" key={index}>{amount}</span>)}
+                  </div>
+                ))}
+              </div>
+              <p className="natal-signature-note">{natalCeiaChefElis.note}</p>
+              <div className="natal-signature-options">
+                {natalCeiaChefElis.prices.map((price) => (
+                  <div key={price.label}>
+                    <span>{price.label}</span>
+                    <strong>R$ {price.price}</strong>
+                  </div>
+                ))}
+              </div>
+              <a className="button button-primary" href={natalWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp(natalCeiaChefElis.name)}>Encomendar {natalCeiaChefElis.name}</a>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="satellite-content section-cream" id="ceias" aria-labelledby="ceias-title">
         <div className="section-inner">

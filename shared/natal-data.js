@@ -42,6 +42,45 @@ export const natalCeias = [
   },
 ];
 
+// Signature ceias: composed, limited menus (not simple weight-priced items),
+// set apart on the page as "propostas exclusivas" instead of in the regular grid.
+export const natalCeiaDonaRoseira = {
+  name: "Ceia Dona Roseira",
+  tagline: "Proposta exclusiva",
+  serves: "Serve 3 pessoas",
+  items: [
+    "600 g de peixe grelhado, peso pronto",
+    "750 g de talharim ao molho de quatro queijos ou arroz à grega",
+    "500 g de salada de grão-de-bico",
+    "1 refrigerante PET 2 L",
+  ],
+  options: [
+    { label: "Só salmão", detail: "600 g de salmão", price: "329,90" },
+    { label: "Mista", detail: "300 g de salmão + 300 g de tilápia", price: "289,90" },
+    { label: "Só tilápia", detail: "600 g de tilápia", price: "239,90" },
+  ],
+};
+
+export const natalCeiaChefElis = {
+  name: "Ceia Chef Elis",
+  tagline: "Menu assinado",
+  subtitle: "Entrada, dois principais, massa e sobremesa.",
+  serves: "Para 2 ou 4 pessoas",
+  servings: ["2 pessoas", "4 pessoas"],
+  items: [
+    { section: "Entrada", name: "Antepasto de berinjela", amounts: ["500 g", "1 kg"] },
+    { section: "Principal", name: "Salmão grelhado com ervas", amounts: ["300 g", "600 g"] },
+    { section: "Principal", name: "Costela bovina no bafo", amounts: ["500 g", "1 kg"] },
+    { section: "Massa", name: "Talharim ao molho de quatro queijos", amounts: ["500 g", "1 kg"] },
+    { section: "Sobremesa", name: "Torta à escolha", amounts: ["1 torta", "1 torta + 1 pudim"] },
+  ],
+  note: "Torta de morango, limão ou maracujá, com peso médio de 1,1 kg. Salmão e costela pesados prontos.",
+  prices: [
+    { label: "Para 2 pessoas", price: "299,90" },
+    { label: "Para 4 pessoas", price: "579,90" },
+  ],
+};
+
 // Weight-priced items: prices correspond to ["250 g", "500 g", "1 kg"].
 export const natalAssadosBovinos = [
   {
