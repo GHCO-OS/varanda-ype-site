@@ -128,9 +128,9 @@ const pages = [
   {
     route: "/natal",
     file: path.join("natal", "index.html"),
-    title: "Ceia de Natal pronta em Campinas 2026 | Varanda Ypê",
+    title: "Ceia de Natal 2026 | Encomendas encerradas | Varanda Ypê",
     description:
-      "Ceia a Dois e Ceia da Família, assados por peso, aves, massas e sobremesas. Encomende até 22 de dezembro e retire no dia 24, no Jardim Aurélia, em Campinas.",
+      "As encomendas da Ceia de Natal 2026 do Varanda Ypê foram encerradas. Para mais informações, fale pelo WhatsApp (19) 3199-1971.",
     canonical: "https://varandaype.com/natal/",
     preload: { srcset: natalCostelaPhoto.srcSet, sizes: natalCostelaPhoto.sizes },
     image: "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp",
