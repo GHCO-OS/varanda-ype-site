@@ -15,7 +15,7 @@ export const natalWhatsappUrl =
 export const natalWhatsappCatalogUrl = "https://wa.me/p/29542203712085175/551931991971";
 
 export const natalOrderInfo = {
-  prazo: "21 de dezembro de 2026, segunda-feira",
+  prazo: "22 de dezembro de 2026, terça-feira",
   retirada: "24 de dezembro de 2026, quinta-feira, das 11h às 16h",
   sinal: "50% do valor para pedidos acima de R$ 100,00",
   endereco: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP",
@@ -191,10 +191,10 @@ export const natalSobremesas = [
 ];
 
 export const natalFaqs = [
-  ["Até quando posso encomendar a Ceia de Natal?", "Os pedidos ficam abertos até 21 de dezembro de 2026, segunda-feira. Recomendamos encomendar com antecedência, já que a produção é por reserva."],
+  ["Até quando posso encomendar a Ceia de Natal?", "Os pedidos ficam abertos até 22 de dezembro de 2026, terça-feira. Recomendamos encomendar com antecedência, já que a produção é por reserva."],
   ["Quando faço a retirada?", "A retirada é no dia 24 de dezembro de 2026, quinta-feira, das 11h às 16h, direto no Varanda Ypê."],
   ["Preciso pagar um sinal?", "Sim, para pedidos acima de R$ 100,00 pedimos um sinal de 50% do valor para confirmar a reserva."],
   ["Posso alterar ou cancelar meu pedido?", "Pode, sim. Entre em contato com nossa equipe pelo WhatsApp. As solicitações são tratadas conforme as condições informadas no pedido e a legislação aplicável."],
-  ["As massas e risotos também têm prazo até 21 de dezembro?", "Sim, massas e risotos são sob encomenda antecipada, igual ao restante da ceia — combine a data de retirada com nossa equipe no momento do pedido."],
+  ["As massas e risotos também têm prazo até 22 de dezembro?", "Sim, massas e risotos são sob encomenda antecipada, igual ao restante da ceia — combine a data de retirada com nossa equipe no momento do pedido."],
   ["Como faço meu pedido?", "Pelo WhatsApp (19) 3199-1971. Nossa equipe te ajuda a montar a ceia, escolher as guarnições e confirmar o sinal."],
 ];

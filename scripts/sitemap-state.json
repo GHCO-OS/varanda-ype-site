@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "c1c7e625d824c12a6fcf04d77e1ba9d998d225e30298e0bc5f5d234a47a994be",
-    "lastmod": "2026-12-10"
+    "hash": "e9a98ecd97f7ae3c14eb341011d9ea0029769c7bda133efdcb6f9a55ca4ed476",
+    "lastmod": "2026-12-22"
   },
   "/menu/": {
     "hash": "259b81f2efab0b1a997f1c5c4067635bfb9d5ddd9ab2ed69c20724f280a0ab8f",
@@ -16,20 +16,20 @@
     "lastmod": "2026-12-08"
   },
   "/restaurante-jardim-aurelia/": {
-    "hash": "f88948ee830e27d14988a08d6be8fb969a3038e0f8fcbaeb0780bd8c3c673df3",
-    "lastmod": "2026-12-08"
+    "hash": "45cc994e968abd2677516d844f97a42173ef8bd414258d05f560f2c1cac7e632",
+    "lastmod": "2026-12-22"
   },
   "/almoco-jardim-aurelia/": {
     "hash": "be7938a5e9748f7ed455e4f57a583475971fe45b994813340768f8524f0f152b",
     "lastmod": "2026-12-08"
   },
   "/restaurante-com-espaco-kids-campinas/": {
-    "hash": "7349ffa5c2c10c90c621fd631fc9395caebfd8b45d03be389044775ecef5b0a3",
-    "lastmod": "2026-12-08"
+    "hash": "6e05b465f3ec6bbc2845462f8c6731bfc4b8c6ed1803bf284125d4278edc5067",
+    "lastmod": "2026-12-22"
   },
   "/porcoes-chopp-jardim-aurelia/": {
-    "hash": "4699219c477dd2685d6922234d3cda0d499819051acae61d33b62114ec8aeb87",
-    "lastmod": "2026-12-08"
+    "hash": "c574166e456707fb3bf2511cbaac84936a41a3ecacdce10fa18892d264c5fbbe",
+    "lastmod": "2026-12-22"
   },
   "/pratos-executivos-campinas/": {
     "hash": "9a5d06bf4475f8c71f377f8639dc818dc8234ca541847de1668a16341465b099",
@@ -40,8 +40,8 @@
     "lastmod": "2026-12-08"
   },
   "/jantinha-campinas/": {
-    "hash": "75b8ad1f172b8249d4278a27ebb2957ea4972bcf7033cab1d7c31950b1b6bb5a",
-    "lastmod": "2026-12-08"
+    "hash": "39fed3e3a25bbd2fac32de6bfef579b07a6d15edd8c51e8df8b92b5579b56d87",
+    "lastmod": "2026-12-22"
   },
   "/pratos-familia-campinas/": {
     "hash": "037f444c3210e68f7e6233193353da6765ebabfb99c29ddddd311bf16b24477a",
@@ -88,11 +88,11 @@
     "lastmod": "2026-12-08"
   },
   "/horarios/": {
-    "hash": "1966e82a1d291fb76150c2c2338a7f3b0ada24e7b69663aea01316f2e0d0ab4e",
-    "lastmod": "2026-12-08"
+    "hash": "6c759675f5aca3692d5c911c4a1e611af34e8f9ffddd4021ae3d4977fecddb1b",
+    "lastmod": "2026-12-22"
   },
   "/natal/": {
-    "hash": "3ef6a66fc4737918803d0537f62cda92ba8516951243930dcc67bf6d5ddc2e8c",
-    "lastmod": "2026-12-15"
+    "hash": "d64223d655aa54a0f9827b1aaa0f0c891c23fa34b629caba2ed77a48824224bd",
+    "lastmod": "2026-12-22"
   }
 }

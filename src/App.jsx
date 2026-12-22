@@ -277,7 +277,7 @@ export const productPages = [
     orderLabel: "Ver jantinha",
     metaTitle: "Jantinha R$ 35,90 em Campinas | Varanda Ypê",
     metaDescription:
-      "Jantinha Expressa por R$ 35,90: 2 espetos, arroz, feijão, farofa e vinagrete. Jante no salão (quarta a sábado, 18h às 22h30) ou peça delivery, em Campinas.",
+      "Jantinha Expressa por R$ 35,90: 2 espetos, arroz, feijão, farofa e vinagrete. Jante no salão (terça a sábado, 18h às 22h30) ou peça delivery, em Campinas.",
     sections: [
       [
         "Jantinha completa e sem complicar",
@@ -293,7 +293,7 @@ export const productPages = [
       ],
     ],
     faqs: [
-      ["Quando tem jantinha no Varanda Ypê?", "A jantinha e os espetinhos são opções do período noturno. O jantar presencial funciona de quarta a sábado, das 18h às 22h30."],
+      ["Quando tem jantinha no Varanda Ypê?", "A jantinha e os espetinhos são opções do período noturno. O jantar presencial funciona de terça a sábado, das 18h às 22h30."],
       ["O que vem na Jantinha Expressa?", "A Jantinha Expressa vem com 2 espetos, arroz, feijão, farofa e vinagrete ou saladinha."],
       ["Quanto custa a Jantinha Expressa?", "A Jantinha Expressa custa R$ 35,90."],
       ["Onde fica o Varanda Ypê?", "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas."],
@@ -481,7 +481,7 @@ const discoveryPages = [
     ],
     faqs: [
       ["Onde fica o Varanda Ypê?", "Na Av. Brigadeiro Rafael Tobias de Aguiar, 1121, Jardim Aurélia, Campinas."],
-      ["O restaurante serve almoço e jantar?", "Sim. O almoço presencial acontece aos sábados e domingos, das 11h às 15h. O jantar presencial funciona às quartas, quintas, sextas e sábados, das 18h às 22h30. A marmitaria atende todos os dias no almoço."],
+      ["O restaurante serve almoço e jantar?", "Sim. O almoço presencial acontece aos sábados e domingos, das 11h às 15h. O jantar presencial funciona de terça a sábado, das 18h às 22h30. A marmitaria atende todos os dias no almoço."],
       ["Como consultar o cardápio?", "O cardápio completo está disponível no site, com pratos, porções, espetinhos e bebidas."],
     ],
   },
@@ -543,7 +543,7 @@ const discoveryPages = [
       ],
       [
         "Quando funciona o salão com espaço kids?",
-        "O almoço no salão é aos sábados e domingos, das 11h às 15h. O jantar é de quarta a sábado, das 18h às 22h30.",
+        "O almoço no salão é aos sábados e domingos, das 11h às 15h. O jantar é de terça a sábado, das 18h às 22h30.",
       ],
       [
         "Onde fica o Varanda Ypê?",
@@ -560,10 +560,10 @@ const discoveryPages = [
     imageAlt: "Porção de calabresa com fritas do Varanda Ypê",
     sections: [
       ["Porções para compartilhar", "O cardápio inclui fritas, mandioca, calabresa, torresmo, iscas, linguiça e outras opções para dividir. Preços e disponibilidade podem ser consultados no cardápio online."],
-      ["Espetinhos no jantar", "À noite, a casa serve espetinhos clássicos e especiais, além de pratos, lanches e acompanhamentos. O jantar presencial funciona de quarta a sábado, das 18h às 22h30."],
+      ["Espetinhos no jantar", "À noite, a casa serve espetinhos clássicos e especiais, além de pratos, lanches e acompanhamentos. O jantar presencial funciona de terça a sábado, das 18h às 22h30."],
       ["Bebidas para acompanhar", "Chopp, cervejas, refrigerantes, sucos e drinks completam a experiência de boteco brasileiro no Jardim Aurélia."],
     ],
-    faqs: [["Quando são servidos os espetinhos?", "Os espetinhos são servidos no período noturno, de quarta a sábado."], ["Qual é o horário do jantar?", "Quarta, quinta, sexta e sábado, das 18h às 22h30."], ["O cardápio de porções está online?", "Sim. O site apresenta as porções, tamanhos e preços para consulta."]],
+    faqs: [["Quando são servidos os espetinhos?", "Os espetinhos são servidos no período noturno, de terça a sábado."], ["Qual é o horário do jantar?", "Terça, quarta, quinta, sexta e sábado, das 18h às 22h30."], ["O cardápio de porções está online?", "Sim. O site apresenta as porções, tamanhos e preços para consulta."]],
   },
 ];
 
@@ -1082,7 +1082,7 @@ const deliveryHours = [
 
 const salaoHours = [
   ["Almoço", "Sábado e domingo, 11h às 15h"],
-  ["Jantar", "Quarta a sábado, 18h às 22h30"],
+  ["Jantar", "Terça a sábado, 18h às 22h30"],
   ["Happy Hour", "Quarta e quinta, 18h às 21h"],
 ];
 
@@ -1970,7 +1970,7 @@ export function HomePage() {
         <div className="section-inner natal-promo-grid">
           <NatalCostelaImage sizes="(max-width: 640px) 220px, 260px" />
           <div>
-            <p className="section-label">Encomendas abertas até 21 de dezembro</p>
+            <p className="section-label">Encomendas abertas até 22 de dezembro</p>
             <h2 id="natal-promo-title">A Ceia de Natal 2026 já está no cardápio</h2>
             <p>Costela, cupim, frango assado, massas, risotos e sobremesas prontos para a sua mesa. Reserve a sua e retire no dia 24, direto na casa.</p>
             <div className="hero-actions">
@@ -2100,7 +2100,7 @@ export function HomePage() {
           </div>
           <div>
             <h3>Horários</h3>
-            <p>Salão: almoço aos sábados e domingos, 11h às 15h; jantar de quarta a sábado, 18h às 22h30.</p>
+            <p>Salão: almoço aos sábados e domingos, 11h às 15h; jantar de terça a sábado, 18h às 22h30.</p>
             <p>Delivery e retirada: <a href="/horarios/">veja os horários da semana</a>.</p>
             <h3 className="footer-subhead">Pagamento</h3>
             <p>Cartões, Pix, Google Pay e Apple Pay. Vales-refeição e alimentação conforme credenciamento. iFood e 99Food têm regras próprias de voucher.</p>
@@ -2543,7 +2543,7 @@ export function NatalPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Ceia de Natal 2026 | Varanda Ypê",
-    description: "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, massas, risotos e sobremesas. Encomendas até 21 de dezembro, retirada no dia 24.",
+    description: "Ceia de Natal do Varanda Ypê em Campinas: ceias prontas, assados por peso, massas, risotos e sobremesas. Encomendas até 22 de dezembro, retirada no dia 24.",
     url: pageUrl,
     image: shareImageUrl,
     isPartOf: { "@type": "WebSite", name: "Varanda Ypê", url: "https://varandaype.com/" },
@@ -2597,7 +2597,7 @@ export function NatalPage() {
             <p>Tudo pronto, é só servir: ceias completas, assados por peso, aves e suínos, guarnições, massas, risotos e sobremesas para a mesa da sua família.</p>
             <NatalDeadlineBadge />
             <div className="natal-quickfacts" aria-label="Prazos da encomenda">
-              <div><strong>Pedidos até</strong><span>21 de dezembro</span></div>
+              <div><strong>Pedidos até</strong><span>22 de dezembro</span></div>
               <div><strong>Retirada</strong><span>24 de dezembro, 11h às 16h</span></div>
               <div><strong>Sinal</strong><span>50% acima de R$ 100</span></div>
             </div>
@@ -2775,7 +2775,7 @@ export function NatalPage() {
             <div className="natal-steps">
               <article>
                 <strong>1</strong>
-                <div><h3>Pedidos até</h3><p>21 de dezembro de 2026, segunda-feira.</p></div>
+                <div><h3>Pedidos até</h3><p>22 de dezembro de 2026, terça-feira.</p></div>
               </article>
               <article>
                 <strong>2</strong>
@@ -2823,7 +2823,7 @@ export function HorariosPage() {
   const pageUrl = "https://varandaype.com/horarios/";
   const rows = [
     ["Almoço presencial", "Sábado e domingo", "11h às 15h"],
-    ["Jantar presencial", "Quarta, quinta, sexta e sábado", "18h às 22h30"],
+    ["Jantar presencial", "Terça a sábado", "18h às 22h30"],
     ["Marmitaria · segunda", "Segunda-feira", "11h às 14h"],
     ["Marmitaria · terça a domingo", "Terça a domingo", "11h às 14h30"],
     ["Delivery · segunda", "Segunda-feira", "11h às 14h"],
@@ -2834,7 +2834,7 @@ export function HorariosPage() {
   const schema = { "@context": "https://schema.org", "@type": "WebPage", name: "Horários do Varanda Ypê | Restaurante, marmitaria e delivery", description: "Consulte os horários atualizados do Varanda Ypê em Campinas: almoço, jantar, marmitaria e delivery.", url: pageUrl, image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png", about: { "@type": "Restaurant", name: "Varanda Ypê", address: { "@type": "PostalAddress", streetAddress: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" },
       openingHoursSpecification: [
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "11:00", "closes": "15:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:30" }
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:30" }
       ] } };
   return <main className="hours-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
