@@ -3,7 +3,6 @@ import path from "node:path";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
-import { natalCostelaPhoto } from "../shared/natal-data.js";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -126,15 +125,12 @@ const pages = [
     image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
   },
   {
-    route: "/natal",
-    file: path.join("natal", "index.html"),
-    title: "Ceia de Natal 2026 | Encomendas encerradas | Varanda Ypê",
+    route: "/reveillon",
+    file: path.join("reveillon", "index.html"),
+    title: "Réveillon 2027 em Campinas | Cardápio da virada em breve | Varanda Ypê",
     description:
-      "As encomendas da Ceia de Natal 2026 do Varanda Ypê foram encerradas. Para mais informações, fale pelo WhatsApp (19) 3199-1971.",
-    canonical: "https://varandaype.com/natal/",
-    preload: { srcset: natalCostelaPhoto.srcSet, sizes: natalCostelaPhoto.sizes },
-    image: "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp",
-    imageAlt: "Costela sem osso assada, referência do cardápio de Natal do Varanda Ypê",
+      "Réveillon do Varanda Ypê no Jardim Aurélia, Campinas: em breve o cardápio da virada. Peça o aviso pelo WhatsApp (19) 3199-1971.",
+    canonical: "https://varandaype.com/reveillon/",
   },
   {
     route: "/marmitaria",
@@ -201,8 +197,6 @@ const OG_IMAGE_DIMS = {
   "https://varandaype.com/rotisseria/rotisseria-assados-varanda-ype.jpg": [1200, 630],
   "https://varandaype.com/promos/happy-hour-qua-qui-varanda-ype.png": [941, 1672],
   "https://varandaype.com/horarios/horarios-varanda-ype-semana.png": [1080, 1920],
-  "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.webp": [1200, 800],
-  "https://varandaype.com/natal/costela-sem-osso-assada-varanda-ype-natal-2026-0b1c5894-sem-fundo.png": [1200, 800],
 };
 
 function absImage(src) {

@@ -47,6 +47,7 @@ const INTENT_LABELS = {
   reserva: 'Reserva de mesa',
   pedido: 'Pedido',
   natal: 'Ceia de Natal',
+  reveillon: 'Réveillon',
   empresa: 'Pedido para empresa',
   rotisseria: 'Rotisseria',
   marmitas: 'Marmitas',
@@ -98,6 +99,7 @@ export function routeCategory(route) {
     delivery: 'delivery',
     pedir: 'delivery',
     natal: 'natal',
+    reveillon: 'reveillon',
     marmitaria: 'marmitaria',
     rotisseria: 'rotisseria',
     'happy-hour': 'happy-hour',
@@ -125,6 +127,7 @@ export function inferWhatsAppIntent(href, label, route) {
   }
   if (/reserv/.test(text)) return 'reserva';
   if (/empresa/.test(text)) return 'empresa';
+  if (/r[eé]veillon|virada/.test(text)) return 'reveillon';
   if (/natal|ceia/.test(text)) return 'natal';
   if (/marmita/.test(text)) return 'marmitas';
   if (/rotisseria|frango assado/.test(text)) return 'rotisseria';
@@ -132,6 +135,7 @@ export function inferWhatsAppIntent(href, label, route) {
   if (/pedido|pedir|card[aá]pio/.test(text)) return 'pedido';
   const segment = String(route || '').split('/').filter(Boolean)[0] || '';
   if (segment === 'natal') return 'natal';
+  if (segment === 'reveillon') return 'reveillon';
   if (segment === 'rotisseria') return 'rotisseria';
   if (segment === 'empresa') return 'empresa';
   if (segment === 'marmitaria') return 'marmitas';

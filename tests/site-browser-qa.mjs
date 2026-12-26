@@ -49,7 +49,7 @@ async function checkPage(base, pathname) {
   row.errors = [...errors];
   const passed = row.status === 200 && row.content.h1 === 1 && row.content.brokenImages.length === 0 && row.layouts.every(view => view.overflow <= 1) && row.errors.length === 0;
   if (!passed) report.failures.push(row);
-  if (['/', '/menu/', '/natal/', '/grelhados-campinas/', '/happy-hour/', '/horarios/', '/news/'].includes(pathname)) {
+  if (['/', '/menu/', '/reveillon/', '/grelhados-campinas/', '/happy-hour/', '/horarios/', '/news/'].includes(pathname)) {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: width > 1000 ? 1000 : 844 });
       await page.screenshot({ path: path.join(output, `${pathname.replaceAll('/', '-') || 'home'}-${width}.jpg`), type: 'jpeg', quality: 80, fullPage: true });
@@ -64,7 +64,7 @@ try {
   for (const pathname of await sitemap(main, '/sitemap.xml')) await checkPage(main, pathname);
   for (const pathname of await sitemap(news, '/news/sitemap-0.xml')) await checkPage(news, pathname);
 
-  for (const pathname of ['/', '/menu/', '/natal/', '/trabalhe-conosco/', '/marmitaria/']) {
+  for (const pathname of ['/', '/menu/', '/reveillon/', '/trabalhe-conosco/', '/marmitaria/']) {
     let release;
     const held = new Promise(resolve => { release = resolve; });
     await page.route('**/assets/index-*.js', async route => { await held; await route.continue(); });
@@ -105,28 +105,6 @@ try {
   await page.locator('.menu-category-picker select').selectOption('la-carte');
   assert.equal(await page.locator('.online-menu-section').count(), 1);
   report.interactions.push('menu search, empty state, reset and categories');
-
-  await page.goto(`${main}/natal/`, { waitUntil: 'networkidle' });
-  await page.locator('a[href="#guarnicoes"]').first().click();
-  const top = await page.locator('#guarnicoes').evaluate(el => el.getBoundingClientRect().top);
-  assert.ok(top >= 60 && top < 150, `Christmas category target hidden: ${top}`);
-  assert.equal(await page.locator('.natal-image-note').count(), 33);
-  const opaque = await page.evaluate(async () => {
-    const bad = [];
-    for (const image of [...document.images].filter(image => image.alt)) {
-      image.loading = 'eager';
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 48;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(image, 0, 0, 48, 48);
-      const data = ctx.getImageData(0, 0, 48, 48).data;
-      if (!data.some((value, index) => index % 4 === 3 && value < 245)) bad.push(image.alt);
-    }
-    return bad;
-  });
-  assert.deepEqual(opaque, []);
-  report.interactions.push('Christmas anchors, all 33 notices and transparent photos');
 
   await page.route('**/news/search-index.json', async route => {
     await new Promise(resolve => setTimeout(resolve, 700));

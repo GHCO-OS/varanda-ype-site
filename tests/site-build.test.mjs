@@ -54,20 +54,17 @@ test('restaurant structured hours match the confirmed lunch and dinner schedule'
   assert.ok(restaurant);
   const hours = restaurant.openingHoursSpecification;
   const dinner = hours.find(period => period.opens === '18:00');
-  assert.deepEqual(dinner.dayOfWeek, ['Wednesday', 'Thursday', 'Friday', 'Saturday']);
+  assert.deepEqual(dinner.dayOfWeek, ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
   assert.equal(dinner.closes, '22:30');
   for (const day of ['Saturday', 'Sunday']) {
     assert.ok(hours.some(period => period.dayOfWeek === day && period.opens === '11:00' && period.closes === '15:00'));
   }
 });
 
-test('Christmas menu never advertises the removed extra-soda offer', () => {
-  const html = fs.readFileSync('dist/natal/index.html', 'utf8');
-  const data = fs.readFileSync('shared/natal-data.js', 'utf8');
-  assert.ok(!html.includes('Refrigerante PET 2 L adicional'));
-  assert.ok(!html.includes('Nossas ceias já acompanham refrigerante; para complementar'));
-  assert.ok(!data.includes('natalCeiaAddon'));
-  assert.ok(!/(?<!\d)19[,.]90(?!\d)/.test(html));
-  assert.ok(html.includes('1 Coca-Cola PET 1 L'));
-  assert.ok(html.includes('1 refrigerante PET 2 L: Coca-Cola Original'));
+test('Réveillon page replaces Christmas and publishes no menu or price yet', () => {
+  const html = fs.readFileSync('dist/reveillon/index.html', 'utf8');
+  assert.ok(html.includes('Em breve nosso cardápio da virada estará disponível'));
+  assert.ok(!html.includes('R$'));
+  assert.ok(!fs.existsSync('dist/natal/index.html'));
+  assert.match(fs.readFileSync('public/_redirects', 'utf8'), /^\/natal\/ \/reveillon\/ 302$/m);
 });
