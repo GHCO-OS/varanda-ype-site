@@ -127,9 +127,9 @@ const pages = [
   {
     route: "/reveillon",
     file: path.join("reveillon", "index.html"),
-    title: "Réveillon 2027 em Campinas | Cardápio da virada em breve | Varanda Ypê",
+    title: "Réveillon 2027 em Campinas | Ceia e cardápio para encomenda | Varanda Ypê",
     description:
-      "Réveillon do Varanda Ypê no Jardim Aurélia, Campinas: em breve o cardápio da virada. Peça o aviso pelo WhatsApp (19) 3199-1971.",
+      "Ceia de Réveillon no Jardim Aurélia, Campinas: ceias para 2 ou 4, peixes, assados e sobremesas. Encomendas até 29/12, retirada 31/12.",
     canonical: "https://varandaype.com/reveillon/",
   },
   {

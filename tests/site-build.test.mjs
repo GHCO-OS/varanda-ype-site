@@ -61,10 +61,11 @@ test('restaurant structured hours match the confirmed lunch and dinner schedule'
   }
 });
 
-test('Réveillon page replaces Christmas and publishes no menu or price yet', () => {
+test('Réveillon page replaces Christmas and publishes the menu with its photos', () => {
   const html = fs.readFileSync('dist/reveillon/index.html', 'utf8');
-  assert.ok(html.includes('Em breve nosso cardápio da virada estará disponível'));
-  assert.ok(!html.includes('R$'));
+  assert.ok(html.includes('Encomendas até 29/12, até 18h'));
+  assert.ok(html.includes('Ceia Mar &amp; Massa') && html.includes('Ceia da Casa'));
+  for (const [, src] of html.matchAll(/src="(\/reveillon\/[^"]+)"/g)) assert.ok(fs.statSync(`dist${src}`).size > 0, src);
   assert.ok(!fs.existsSync('dist/natal/index.html'));
   assert.match(fs.readFileSync('public/_redirects', 'utf8'), /^\/natal\/ \/reveillon\/ 302$/m);
 });

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "./Reveal.jsx";
 import { Fireworks } from "./Fireworks.jsx";
+import { reveillonCeias, reveillonOrder, reveillonOrderUrl, reveillonSections } from '../shared/reveillon-data.js';
 import { AmbienceGallery } from "./AmbienceGallery.jsx";
 import { MarmitariaPage } from "./Marmitaria.jsx";
 const DeliveryRouter = React.lazy(() => import('./delivery/DeliveryRouter.jsx'));
@@ -1791,6 +1792,43 @@ export function ProductPage({ page }) {
 }
 
 
+// Aviso de fim de ano em texto, usado na home e em /horarios.
+function YearEndHours({ children }) {
+  return (
+    <section className="yearend" aria-labelledby="fim-de-ano-title">
+      <div className="section-inner">
+        <p className="section-label">Horários de fim de ano</p>
+        <h2 id="fim-de-ano-title">Aberto até 31 de dezembro</h2>
+        <div className="yearend-grid">
+          <article>
+            <p className="yearend-date">Até 30/12</p>
+            <h3>Funcionamento normal</h3>
+            <ul>
+              <li>Jantar: terça a sábado, das 18h às 22h30</li>
+              <li>Almoço: sábado e domingo, das 11h às 15h</li>
+            </ul>
+          </article>
+          <article>
+            <p className="yearend-date">31/12 · quinta</p>
+            <h3>Só almoço da marmitaria</h3>
+            <ul>
+              <li>Marmitas das 11h às 14h30</li>
+              <li>Retirada das encomendas de Réveillon</li>
+              <li>Salão fechado para mesas</li>
+            </ul>
+          </article>
+          <article className="yearend-closed">
+            <p className="yearend-date">1º a 4 de janeiro</p>
+            <h3>Fechados</h3>
+            <p>Voltamos no dia 5 de janeiro!</p>
+          </article>
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -1944,24 +1982,19 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="reveillon-promo-banner" aria-labelledby="fim-de-ano-title">
-        <div className="section-inner">
-          <p className="section-label">Horários de fim de ano</p>
-          <h2 id="fim-de-ano-title">Aberto até 31 de dezembro</h2>
-          <p>Até 30/12: jantar de terça a sábado, das 18h às 22h30, e almoço aos sábados e domingos, das 11h às 15h. Em 31/12: só a marmitaria no almoço (11h às 14h30) e a retirada das encomendas de Réveillon; salão fechado para mesas. De 1º a 4 de janeiro estaremos fechados. Voltamos no dia 5 de janeiro!</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="/horarios/" onClick={() => trackEvent("hours_click", { location: "home_fim_de_ano" })}>Ver horários</a>
-          </div>
+      <YearEndHours>
+        <div className="hero-actions">
+          <a className="button button-secondary-onlight" href="/horarios/" onClick={() => trackEvent("hours_click", { location: "home_fim_de_ano" })}>Ver todos os horários</a>
         </div>
-      </section>
+      </YearEndHours>
 
       <section className="reveillon-promo-banner" aria-labelledby="reveillon-promo-title">
         <div className="section-inner">
           <p className="section-label">Virada 2026 / 2027</p>
           <h2 id="reveillon-promo-title">Réveillon no Varanda Ypê</h2>
-          <p>Em breve nosso cardápio da virada estará disponível.</p>
+          <p>Cardápio da virada disponível. Encomendas até 29/12, retirada em 31/12.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/reveillon/" onClick={() => trackEvent("reveillon_click", { location: "home_banner" })}>Ver o Réveillon</a>
+            <a className="button button-primary" href="/reveillon/" onClick={() => trackEvent("reveillon_click", { location: "home_banner" })}>Ver o cardápio</a>
           </div>
         </div>
       </section>
@@ -2370,24 +2403,30 @@ export function RotisseriaPage() {
 }
 
 const whatsappChannelUrl = "https://whatsapp.com/channel/0029VbAcHLXFSAsxCt6lly0a";
-const reveillonWhatsappUrl =
-  "https://wa.me/551931991971?text=Ol%C3%A1%21%20Quero%20receber%20o%20card%C3%A1pio%20de%20R%C3%A9veillon%20do%20Varanda%20Yp%C3%AA.";
+const reveillonWhatsappUrl = reveillonOrderUrl();
 
 export function ReveillonPage() {
   const pageUrl = "https://varandaype.com/reveillon/";
+  // Começa aberto (HTML pré-renderizado) e fecha no navegador depois do prazo.
+  const [closed, setClosed] = useState(false);
+  useEffect(() => setClosed(Date.now() > Date.parse(reveillonOrder.deadline)), []);
   const pageSchema = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Réveillon 2026/2027 | Varanda Ypê",
-    description: "Em breve: cardápio da virada do Varanda Ypê, no Jardim Aurélia, em Campinas.",
+    "@type": "Menu",
+    name: "Cardápio de Réveillon 2026/2027 | Varanda Ypê",
     url: pageUrl,
     inLanguage: "pt-BR",
-    isPartOf: { "@type": "WebSite", name: "Varanda Ypê", url: "https://varandaype.com/" },
-    about: {
-      "@type": "FoodEstablishment",
-      name: "Varanda Ypê",
-      address: "Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP",
-    },
+    hasMenuSection: reveillonSections.map((section) => ({
+      "@type": "MenuSection",
+      name: section.title,
+      hasMenuItem: section.items.map((dish) => ({
+        "@type": "MenuItem",
+        name: dish.name,
+        description: dish.desc,
+        image: `https://varandaype.com${dish.image}`,
+        offers: dish.prices.map(([size, price]) => ({ "@type": "Offer", name: size, price: price.replace(",", "."), priceCurrency: "BRL" })),
+      })),
+    })),
   };
   const trackWhatsapp = (position) => () =>
     trackEvent("whatsapp_click", {
@@ -2397,6 +2436,9 @@ export function ReveillonPage() {
       cta_position: position,
       location: "reveillon_page",
     });
+  const order = (name, position) => !closed && (
+    <a className="button button-primary reveillon-order" href={reveillonOrderUrl(name)} target="_blank" rel="noreferrer" onClick={trackWhatsapp(position)}>Encomendar</a>
+  );
 
   return (
     <main className="satellite-page product-page reveillon-page">
@@ -2419,30 +2461,74 @@ export function ReveillonPage() {
           </nav>
           <p className="section-label">Virada 2026 / 2027</p>
           <h1 id="reveillon-title">Réveillon <em>Varanda Ypê</em></h1>
-          <p className="reveillon-soon">Em breve nosso cardápio da virada estará disponível</p>
-          <p>Estamos preparando a mesa para você receber o ano novo com a família e os amigos.</p>
+          <p className="reveillon-soon">{closed ? "Encomendas de Réveillon encerradas" : `Encomendas até ${reveillonOrder.prazo}`}</p>
+          <p>Peixes grelhados, massas da Varanda, assados e acompanhamentos para compartilhar. Retirada em {reveillonOrder.retirada}.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={reveillonWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("hero")}>Quero receber o cardápio</a>
-            <a className="button button-secondary" href={whatsappChannelUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_channel_click", { location: "reveillon_page" })}>Seguir o canal no WhatsApp</a>
+            <a className="button button-primary" href={reveillonWhatsappUrl} target="_blank" rel="noreferrer" onClick={trackWhatsapp("hero")}>{closed ? "Falar com a casa" : "Encomendar pelo WhatsApp"}</a>
+            <a className="button button-secondary" href="#ceias">Ver ceias completas</a>
           </div>
         </div>
       </section>
-      <section className="reveillon-highlights" aria-label="Destaques da virada">
-        <div className="section-inner reveillon-grid">
-          <article>
-            <h2>Cardápio da virada</h2>
-            <p>Os pratos, valores e prazos serão publicados nesta página.</p>
-          </article>
-          <article>
-            <h2>Saiba primeiro</h2>
-            <p>Siga o canal “Família Varanda | Restaurante” e acompanhe o lançamento.</p>
-          </article>
-          <article>
-            <h2>Fale com a casa</h2>
-            <p>Tire dúvidas pelo WhatsApp (19) 3199-1971.</p>
-          </article>
+      <nav className="reveillon-nav" aria-label="Categorias do cardápio">
+        <a href="#ceias">Ceias</a>
+        {reveillonSections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}
+      </nav>
+      <section className="reveillon-section" id="ceias">
+        <div className="section-inner">
+          <h2>Ceias completas</h2>
+          <div className="reveillon-ceias">
+            {reveillonCeias.map((ceia) => (
+              <article className="reveillon-ceia" key={ceia.name}>
+                <div className="reveillon-ceia-photos">
+                  {ceia.images.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
+                </div>
+                <h3>{ceia.name}</h3>
+                <div className="reveillon-serves">
+                  {ceia.serves.map(([label, list]) => (
+                    <div key={label}>
+                      <h4>{label}</h4>
+                      <ul>{list.map((line) => <li key={line}>{line}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+                <table>
+                  <thead><tr><th scope="col">{ceia.choice}</th><th scope="col">2 pessoas</th><th scope="col">4 pessoas</th></tr></thead>
+                  <tbody>{ceia.prices.map(([choice, two, four]) => <tr key={choice}><th scope="row">{choice}</th><td>R$ {two}</td><td>R$ {four}</td></tr>)}</tbody>
+                </table>
+                <p className="reveillon-note">{ceia.note}</p>
+                {order(ceia.name, "ceia")}
+              </article>
+            ))}
+          </div>
+          <div className="reveillon-gift">
+            <img src="/reveillon/barquetes.webp" alt="Barquetes crocantes" loading="lazy" decoding="async" />
+            <p><strong>Presente da casa:</strong> toda ceia completa vai com barquetes crocantes, para você rechear com a nossa maionese e servir como entradinha. Entregues separadamente.</p>
+          </div>
         </div>
       </section>
+      {reveillonSections.map((section) => (
+        <section className="reveillon-section" id={section.id} key={section.id}>
+          <div className="section-inner">
+            <h2>{section.title}</h2>
+            <div className="reveillon-grid">
+              {section.items.map((dish) => (
+                <article key={dish.slug}>
+                  <img src={dish.image} alt={`${dish.name}, imagem de referência`} loading="lazy" decoding="async" />
+                  <div>
+                    {dish.tag && <span className="reveillon-tag">{dish.tag}</span>}
+                    <h3>{dish.name}</h3>
+                    <p>{dish.desc}</p>
+                    <ul className="reveillon-prices">{dish.prices.map(([size, price]) => <li key={size}><span>{size}</span> R$ {price}</li>)}</ul>
+                    {order(dish.name, section.id)}
+                  </div>
+                </article>
+              ))}
+            </div>
+            {section.note && <p className="reveillon-note">{section.note}</p>}
+          </div>
+        </section>
+      ))}
+      <p className="section-inner reveillon-note reveillon-foot">Imagens meramente ilustrativas. Reservas antecipadas, conforme disponibilidade de produção. Av. Brigadeiro Rafael Tobias de Aguiar, 1121 - Jardim Aurélia, Campinas/SP.</p>
     </main>
   );
 }
@@ -2466,9 +2552,10 @@ export function HorariosPage() {
       ] } };
   return <main className="hours-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <header className="menu-page-header"><a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/menu/">Cardápio</a><a className="delivery-header-button" href="/delivery/">Pedir</a></header>
+    <header className="menu-page-header"><a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/menu/">Cardápio</a><a className="delivery-header-button" href="/delivery/">Delivery</a></header>
     <section className="hours-hero"><div className="section-inner"><nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Horários</span></nav><p className="section-label">Funcionamento da casa</p><h1>Horários claros para você se programar</h1><p>Veja quando funciona o atendimento presencial, a marmitaria e o delivery do Varanda Ypê no Jardim Aurélia.</p></div></section>
-    <section className="hours-content"><div className="section-inner"><p className="hours-note"><strong>Fim de ano:</strong> funcionamento normal até 30/12. Em 31/12, só a marmitaria no almoço (11h às 14h30) e a retirada das encomendas de Réveillon; salão fechado para mesas. Fechados de 1º a 4 de janeiro. Voltamos no dia 5 de janeiro.</p><figure className="hours-art"><Img src="/horarios/fim-de-ano-2026-varanda-ype.jpg" alt="Horários de fim de ano do Varanda Ypê: aberto até 31 de dezembro, fechado de 1º a 4 de janeiro, volta em 5 de janeiro" width={1080} height={1920} /></figure><div className="hours-table" role="list">{rows.map(([service, days, time]) => <article key={service} role="listitem"><div><span className="hours-service">{service}</span><small>{days}</small></div><strong>{time}</strong></article>)}</div><p className="hours-note"><strong>Como funciona:</strong> os horários do salão, da marmitaria e do delivery são diferentes. Itens, retirada e disponibilidade podem variar conforme o dia; confirme no canal de pedido antes de sair.</p><div className="hours-actions"><a className="button button-primary" href="/delivery/">Ver canais de delivery</a><a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "hours_page" })}>Como chegar</a></div><figure className="hours-art"><Img src="/horarios/horarios-varanda-ype-semana.png" alt="Arte com os horários semanais do Varanda Ypê" width={1080} height={1920} /><figcaption>Horários da casa — consulte a página para informações atualizadas.</figcaption></figure></div></section>
+    <YearEndHours />
+    <section className="hours-content"><div className="section-inner"><h2 className="hours-title">Horários da casa o ano todo</h2><div className="hours-table" role="list">{rows.map(([service, days, time]) => <article key={service} role="listitem"><div><span className="hours-service">{service}</span><small>{days}</small></div><strong>{time}</strong></article>)}</div><p className="hours-note"><strong>Como funciona:</strong> os horários do salão, da marmitaria e do delivery são diferentes. Itens, retirada e disponibilidade podem variar conforme o dia; confirme no canal de pedido antes de sair.</p><div className="hours-actions"><a className="button button-primary" href="/delivery/">Ver canais de delivery</a><a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "hours_page" })}>Como chegar</a></div></div></section>
   </main>;
 }
 

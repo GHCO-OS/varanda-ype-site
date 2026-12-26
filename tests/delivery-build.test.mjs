@@ -64,5 +64,7 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   assert.ok(!section(after).toLowerCase().includes('burger'));
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
   // 2026-12-25: Christmas nav link and banner replaced by the Réveillon ones.
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'7b37d4b44c2b03d95d60ec56c3d845625950c318402745e725cc437e17bafcd4');
+  // 2026-12-26: banner now announces the published Réveillon menu.
+  // 2026-12-26: plus the year-end hours cards (YearEndHours).
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'5aeed8deb08d17c53971feba6576ef9c577163bea4a69695fd0c38780cf58a9b');
 });
