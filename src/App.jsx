@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "./Reveal.jsx";
+import { Fireworks } from "./Fireworks.jsx";
 import { AmbienceGallery } from "./AmbienceGallery.jsx";
 import { MarmitariaPage } from "./Marmitaria.jsx";
 const DeliveryRouter = React.lazy(() => import('./delivery/DeliveryRouter.jsx'));
@@ -2398,7 +2399,7 @@ export function ReveillonPage() {
       </header>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
       <section className="reveillon-hero" aria-labelledby="reveillon-title">
-        <div className="reveillon-sky" aria-hidden="true"><span /><span /><span /></div>
+        <Fireworks />
         <div className="section-inner reveillon-hero-inner">
           <nav className="breadcrumbs" aria-label="Navegação estrutural">
             <a href="/">Início</a>
