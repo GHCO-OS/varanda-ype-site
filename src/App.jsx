@@ -1944,6 +1944,17 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="reveillon-promo-banner" aria-labelledby="fim-de-ano-title">
+        <div className="section-inner">
+          <p className="section-label">Horários de fim de ano</p>
+          <h2 id="fim-de-ano-title">Aberto até 31 de dezembro</h2>
+          <p>Até 30/12: jantar de terça a sábado, das 18h às 22h30, e almoço aos sábados e domingos, das 11h às 15h. Em 31/12: só a marmitaria no almoço (11h às 14h30) e a retirada das encomendas de Réveillon; salão fechado para mesas. De 1º a 4 de janeiro estaremos fechados. Voltamos no dia 5 de janeiro!</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="/horarios/" onClick={() => trackEvent("hours_click", { location: "home_fim_de_ano" })}>Ver horários</a>
+          </div>
+        </div>
+      </section>
+
       <section className="reveillon-promo-banner" aria-labelledby="reveillon-promo-title">
         <div className="section-inner">
           <p className="section-label">Virada 2026 / 2027</p>
@@ -2457,7 +2468,7 @@ export function HorariosPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <header className="menu-page-header"><a className="brand" href="/" aria-label="Voltar para a home do Varanda Ypê"><Img src="/logo-icon-96.png" alt="" width={52} height={52} priority /><span>Varanda Ypê</span></a><a className="header-cta" href="/menu/">Cardápio</a><a className="delivery-header-button" href="/delivery/">Pedir</a></header>
     <section className="hours-hero"><div className="section-inner"><nav className="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>›</span><span>Horários</span></nav><p className="section-label">Funcionamento da casa</p><h1>Horários claros para você se programar</h1><p>Veja quando funciona o atendimento presencial, a marmitaria e o delivery do Varanda Ypê no Jardim Aurélia.</p></div></section>
-    <section className="hours-content"><div className="section-inner"><div className="hours-table" role="list">{rows.map(([service, days, time]) => <article key={service} role="listitem"><div><span className="hours-service">{service}</span><small>{days}</small></div><strong>{time}</strong></article>)}</div><p className="hours-note"><strong>Como funciona:</strong> os horários do salão, da marmitaria e do delivery são diferentes. Itens, retirada e disponibilidade podem variar conforme o dia; confirme no canal de pedido antes de sair.</p><div className="hours-actions"><a className="button button-primary" href="/delivery/">Ver canais de delivery</a><a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "hours_page" })}>Como chegar</a></div><figure className="hours-art"><Img src="/horarios/horarios-varanda-ype-semana.png" alt="Arte com os horários semanais do Varanda Ypê" width={1080} height={1920} /><figcaption>Horários da casa — consulte a página para informações atualizadas.</figcaption></figure></div></section>
+    <section className="hours-content"><div className="section-inner"><p className="hours-note"><strong>Fim de ano:</strong> funcionamento normal até 30/12. Em 31/12, só a marmitaria no almoço (11h às 14h30) e a retirada das encomendas de Réveillon; salão fechado para mesas. Fechados de 1º a 4 de janeiro. Voltamos no dia 5 de janeiro.</p><figure className="hours-art"><Img src="/horarios/fim-de-ano-2026-varanda-ype.jpg" alt="Horários de fim de ano do Varanda Ypê: aberto até 31 de dezembro, fechado de 1º a 4 de janeiro, volta em 5 de janeiro" width={1080} height={1920} /></figure><div className="hours-table" role="list">{rows.map(([service, days, time]) => <article key={service} role="listitem"><div><span className="hours-service">{service}</span><small>{days}</small></div><strong>{time}</strong></article>)}</div><p className="hours-note"><strong>Como funciona:</strong> os horários do salão, da marmitaria e do delivery são diferentes. Itens, retirada e disponibilidade podem variar conforme o dia; confirme no canal de pedido antes de sair.</p><div className="hours-actions"><a className="button button-primary" href="/delivery/">Ver canais de delivery</a><a className="button button-secondary-onlight" href={googleMapsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("directions_click", { location: "hours_page" })}>Como chegar</a></div><figure className="hours-art"><Img src="/horarios/horarios-varanda-ype-semana.png" alt="Arte com os horários semanais do Varanda Ypê" width={1080} height={1920} /><figcaption>Horários da casa — consulte a página para informações atualizadas.</figcaption></figure></div></section>
   </main>;
 }
 
