@@ -3,8 +3,10 @@
 export const reveillonOrder = {
   // Fim do prazo de encomendas, horário de Brasília.
   deadline: "2026-12-29T18:00:00-03:00",
-  prazo: "29/12, até 18h",
+  prazo: "29/12, às 18h",
   retirada: "31/12, das 12h às 16h",
+  // Fim do desconto de reserva antecipada, horário de Brasília.
+  discountDeadline: "2026-12-28T23:00:00-03:00",
 };
 
 export const reveillonOrderUrl = (item) =>

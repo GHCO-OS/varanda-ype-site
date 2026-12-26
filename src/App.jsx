@@ -2409,7 +2409,11 @@ export function ReveillonPage() {
   const pageUrl = "https://varandaype.com/reveillon/";
   // Começa aberto (HTML pré-renderizado) e fecha no navegador depois do prazo.
   const [closed, setClosed] = useState(false);
-  useEffect(() => setClosed(Date.now() > Date.parse(reveillonOrder.deadline)), []);
+  const [discount, setDiscount] = useState(true);
+  useEffect(() => {
+    setClosed(Date.now() > Date.parse(reveillonOrder.deadline));
+    setDiscount(Date.now() <= Date.parse(reveillonOrder.discountDeadline));
+  }, []);
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "Menu",
@@ -2454,6 +2458,9 @@ export function ReveillonPage() {
       <section className="reveillon-hero" aria-labelledby="reveillon-title">
         <Fireworks />
         <div className="section-inner reveillon-hero-inner">
+          {discount && (
+            <p className="reveillon-discount"><strong>5% de desconto na reserva antecipada</strong> Pedidos a partir de R$ 200,00, até 28/12 às 23h. <small>Limitado a R$ 15,00 por pedido.</small></p>
+          )}
           <nav className="breadcrumbs" aria-label="Navegação estrutural">
             <a href="/">Início</a>
             <span>›</span>
