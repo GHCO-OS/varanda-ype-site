@@ -8,8 +8,10 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/delivery-pages.mjs && node scripts/marketing-pages.mjs && node scripts/sitemap-lastmod.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/landing.mjs",
+    "build:site": "vite build && node scripts/prerender.mjs && node scripts/delivery-pages.mjs && node scripts/marketing-pages.mjs && node scripts/sitemap-lastmod.mjs",
+    "test": "node --test tests/competitive-intel.test.mjs tests/delivery-storage.test.mjs tests/delivery.test.mjs tests/job-application.test.mjs tests/landing.test.mjs tests/marketing.test.mjs tests/meta-capi.test.mjs tests/meta-pixel.test.mjs tests/search.test.mjs tests/sitemap-lastmod.test.mjs",
+    "test:site": "node --test tests/delivery-build.test.mjs tests/marketing-build.test.mjs tests/site-build.test.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "campaign:url": "node scripts/build-campaign-url.mjs",
     "competitive:scan": "node scripts/competitive-scan.mjs",

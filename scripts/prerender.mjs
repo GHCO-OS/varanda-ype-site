@@ -125,14 +125,6 @@ const pages = [
     image: "https://varandaype.com/horarios/horarios-varanda-ype-semana.png",
   },
   {
-    route: "/reveillon",
-    file: path.join("reveillon", "index.html"),
-    title: "Réveillon 2027 em Campinas | Ceia e cardápio para encomenda | Varanda Ypê",
-    description:
-      "Ceia de Réveillon no Jardim Aurélia, Campinas: ceias para 2 ou 4, peixes, assados e sobremesas. Encomendas até 29/12, retirada 31/12.",
-    canonical: "https://varandaype.com/reveillon/",
-  },
-  {
     route: "/marmitaria",
     file: path.join("marmitaria", "index.html"),
     title: "Marmitaria e marmitex em Campinas | Varanda Ypê",

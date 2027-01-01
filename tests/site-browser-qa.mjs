@@ -49,7 +49,7 @@ async function checkPage(base, pathname) {
   row.errors = [...errors];
   const passed = row.status === 200 && row.content.h1 === 1 && row.content.brokenImages.length === 0 && row.layouts.every(view => view.overflow <= 1) && row.errors.length === 0;
   if (!passed) report.failures.push(row);
-  if (['/', '/menu/', '/reveillon/', '/grelhados-campinas/', '/happy-hour/', '/horarios/', '/news/'].includes(pathname)) {
+  if (['/', '/menu/', '/grelhados-campinas/', '/happy-hour/', '/horarios/', '/news/'].includes(pathname)) {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: width > 1000 ? 1000 : 844 });
       await page.screenshot({ path: path.join(output, `${pathname.replaceAll('/', '-') || 'home'}-${width}.jpg`), type: 'jpeg', quality: 80, fullPage: true });
@@ -64,7 +64,7 @@ try {
   for (const pathname of await sitemap(main, '/sitemap.xml')) await checkPage(main, pathname);
   for (const pathname of await sitemap(news, '/news/sitemap-0.xml')) await checkPage(news, pathname);
 
-  for (const pathname of ['/', '/menu/', '/reveillon/', '/trabalhe-conosco/', '/marmitaria/']) {
+  for (const pathname of ['/', '/menu/', '/trabalhe-conosco/', '/marmitaria/']) {
     let release;
     const held = new Promise(resolve => { release = resolve; });
     await page.route('**/assets/index-*.js', async route => { await held; await route.continue(); });

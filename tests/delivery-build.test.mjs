@@ -65,6 +65,7 @@ test('HomePage preserves existing content and links to vacancies',()=>{
   assert.ok(!section(after).toLowerCase().includes('tripadvisor'));
   // 2026-12-25: Christmas nav link and banner replaced by the Réveillon ones.
   // 2026-12-26: banner now announces the published Réveillon menu.
+  // 2027-01-01: Réveillon link and banner removed.
   // 2026-12-26: plus the year-end hours cards (YearEndHours).
-  assert.equal(createHash('sha256').update(preserved).digest('hex'),'5aeed8deb08d17c53971feba6576ef9c577163bea4a69695fd0c38780cf58a9b');
+  assert.equal(createHash('sha256').update(preserved).digest('hex'),'6b24cb0f5395f5205f9ec0d50e628d197542e95fc0fd44240b4298a708b0a7e4');
 });

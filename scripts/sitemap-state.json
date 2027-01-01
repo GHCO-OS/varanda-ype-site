@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "c26edfd2d6f4406276d19fb20d7ccf34b46e56ef073517f06e1c5390871ace6e",
-    "lastmod": "2026-12-26"
+    "hash": "2ceaa51f489182e55bff50f3da55698dfe8f589c850d477b5441f30430599056",
+    "lastmod": "2027-01-01"
   },
   "/menu/": {
     "hash": "259b81f2efab0b1a997f1c5c4067635bfb9d5ddd9ab2ed69c20724f280a0ab8f",
@@ -88,11 +88,7 @@
     "lastmod": "2026-12-08"
   },
   "/horarios/": {
-    "hash": "fd24976b799671d8c6899694ebca420f4c29881f089d1bd44f13aa3dfb102489",
-    "lastmod": "2026-12-26"
-  },
-  "/reveillon/": {
-    "hash": "2933e05f7d07dbd41c1ac0031040644b906cea9be04a598ba8b00cf9af9796e5",
-    "lastmod": "2026-12-26"
+    "hash": "89d2202db37349b2e87c58776f4bfbdb75b3e1f60e075e527ead921dc1850d94",
+    "lastmod": "2027-01-01"
   }
 }
